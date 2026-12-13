@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { deflateRawSync } from "node:zlib";
 
-import { checkSurface, docxText, loadConfig, normalize, readSurface } from "../profile/check.mjs";
+import { checkGitHub, checkSurface, docxText, loadConfig, normalize, readSurface } from "../profile/check.mjs";
 
 /** Build a one-file zip in memory, enough to stand in for a .docx. */
 function zipOf(name, content, compress = true) {
@@ -80,6 +80,57 @@ test("reports a missing or altered role on a surface that must list them", () =>
   const altered = complete.replace("2018 - 2021", "2019 - 2021");
   assert.deepEqual(checkSurface(config, surface, altered).failures.map((f) => f.check),
     ["role dates: Business Intelligence Architect"]);
+});
+
+test("checks the certifications a surface features, and only those", () => {
+  const record = {
+    ...config,
+    certifications: [
+      { title: "Microsoft Certified: Fabric Data Engineer Associate", short: "Fabric Data Engineer", featured: true },
+      { title: "An older certificate", featured: false },
+    ],
+  };
+  const surface = { ...plain, expects: ["certifications"] };
+  assert.deepEqual(checkSurface(record, surface, "Microsoft Certified: Fabric Data Engineer Associate").failures, []);
+  assert.deepEqual(checkSurface(record, surface, "Microsoft Certified: Azure Fundamentals").failures.map((f) => f.check),
+    ["certification: Microsoft Certified: Fabric Data Engineer Associate"]);
+});
+
+/** A stand-in for the GitHub API: answers from a fixed table, and fails like GitHub for anything else. */
+const fakeGitHub = (table) => (path) => {
+  if (!(path in table)) throw new Error("HTTP 404");
+  return table[path];
+};
+
+const githubRecord = {
+  ...config,
+  checks: {
+    ...config.checks,
+    metrics: [...config.checks.metrics,
+      { id: "stars", label: "MirrorArc GitHub stars", pattern: "(\\d+)\\+ GitHub stars", allowed: ["90"], repo: "cz1993/MirrorArc" }],
+  },
+};
+const healthyGitHub = {
+  "users/cz1993": { name: "Ci Zhu", bio: null, company: null, location: null, blog: "https://ci-zhu.com/" },
+  ...Object.fromEntries(config.projects.map((p) => [
+    `repos/${new URL(p.url).pathname.slice(1)}`,
+    { private: false, archived: false, description: "A public project.", stargazers_count: 97 },
+  ])),
+};
+
+test("accepts a GitHub profile and repositories that agree with the record", () => {
+  assert.deepEqual(checkGitHub(githubRecord, fakeGitHub(healthyGitHub)).failures, []);
+});
+
+test("flags GitHub drift: another website, a star floor not met, a missing repository, retired wording", () => {
+  const table = {
+    ...healthyGitHub,
+    "users/cz1993": { ...healthyGitHub["users/cz1993"], blog: "https://old-site.example", bio: "Migrated with zero disruption." },
+    "repos/cz1993/MirrorArc": { ...healthyGitHub["repos/cz1993/MirrorArc"], stargazers_count: 80 },
+  };
+  delete table["repos/cz1993/MetricGraph"];
+  assert.deepEqual(checkGitHub(githubRecord, fakeGitHub(table)).failures.map((f) => f.check).sort(),
+    ["GitHub website", "MirrorArc GitHub stars", "repository: MetricGraph", "wording: zero-disruption"]);
 });
 
 test("the site content in this repository agrees with the record", () => {

@@ -1,8 +1,10 @@
 // Profile integrity check.
-// Compares every profile surface (site content, resume, live site) with the
-// fact record in profile/facts.json plus an optional private overlay.
+// Compares every profile surface (site content, resume, live site, GitHub) with
+// the fact record in profile/facts.json plus an optional private overlay.
 // Standard library only. Usage: node profile/check.mjs [--live]
+// --live adds the live site and GitHub; GitHub is read through the GitHub CLI.
 
+import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, isAbsolute, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -81,6 +83,7 @@ export function loadConfig({ root = resolve(here, ".."), overlay = true } = {}) 
   const { privateDir } = JSON.parse(readFileSync(pointer, "utf8"));
   const extra = JSON.parse(readFileSync(resolve(privateDir, "private.json"), "utf8"));
   config.facts.push(...(extra.facts ?? []));
+  config.certifications = [...(config.certifications ?? []), ...(extra.certifications ?? [])];
   config.surfaces.push(...(extra.surfaces ?? []).map((s) => ({ ...s, base: privateDir })));
   config.checks.metrics.push(...(extra.checks?.metrics ?? []));
   config.checks.forbid.push(...(extra.checks?.forbid ?? []));
@@ -108,6 +111,11 @@ function expectations(config, surface) {
       wanted.push({ what: `school: ${item.school}`, needle: item.school });
       wanted.push({ what: `credential: ${item.credential}`, needle: item.credential });
       wanted.push({ what: `education dates: ${item.school}`, needle: `${item.start}–${item.end}` });
+    }
+  }
+  if (surface.expects?.includes("certifications")) {
+    for (const item of config.certifications ?? []) {
+      if (item.featured) wanted.push({ what: `certification: ${item.title}`, needle: item.short ?? item.title });
     }
   }
   return wanted;
@@ -151,6 +159,63 @@ export function checkSurface(config, surface, rawText) {
   return { failures, seen };
 }
 
+/** Read GitHub's API through the GitHub CLI, so its saved sign-in is used and never handled here. */
+export function githubApi(path) {
+  return JSON.parse(execFileSync("gh", ["api", path], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }));
+}
+
+const githubPath = (url) => new URL(url).pathname.replace(/^\/|\/$/g, "");
+const siteAddress = (url) => url.replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/\/$/, "").toLowerCase();
+
+/** Compare the GitHub profile and the record's project repositories with the record. */
+export function checkGitHub(config, api = githubApi) {
+  const failures = [];
+  const profile = api(`users/${githubPath(config.identity.links.github)}`);
+  if (profile.name !== config.identity.name) {
+    failures.push({ check: "GitHub name", detail: `shows "${profile.name}"; the record says "${config.identity.name}"` });
+  }
+  if (profile.blog && siteAddress(profile.blog) !== siteAddress(config.identity.links.site)) {
+    failures.push({ check: "GitHub website", detail: `shows "${profile.blog}"; the record says ${config.identity.links.site}` });
+  }
+  const texts = [profile.name, profile.bio, profile.company, profile.location, profile.blog];
+
+  const repos = new Map();
+  const readRepo = (path) => {
+    if (!repos.has(path)) {
+      try {
+        repos.set(path, api(`repos/${path}`));
+      } catch {
+        repos.set(path, null);
+      }
+    }
+    return repos.get(path);
+  };
+
+  for (const project of (config.projects ?? []).filter((p) => p.url?.startsWith("https://github.com/"))) {
+    const repo = readRepo(githubPath(project.url));
+    if (!repo) {
+      failures.push({ check: `repository: ${project.name}`, detail: `${project.url} could not be read` });
+      continue;
+    }
+    if (repo.private) failures.push({ check: `repository: ${project.name}`, detail: "is private, but the profile links to it" });
+    if (repo.archived) failures.push({ check: `repository: ${project.name}`, detail: "is archived" });
+    texts.push(repo.description);
+  }
+
+  // A figure tied to a repository (such as "90+ GitHub stars") is a floor the live count must meet.
+  for (const metric of config.checks.metrics.filter((m) => m.repo)) {
+    const repo = readRepo(metric.repo);
+    const floor = Math.max(...metric.allowed.map(Number));
+    if (!repo) failures.push({ check: metric.label, detail: `${metric.repo} could not be read` });
+    else if (repo.stargazers_count < floor) {
+      failures.push({ check: metric.label, detail: `${metric.repo} has ${repo.stargazers_count} stars; surfaces may claim ${floor}+` });
+    }
+  }
+
+  const text = checkSurface(config, { id: "github", expects: [] }, texts.filter(Boolean).join("\n"));
+  return { failures: [...failures, ...text.failures], seen: text.seen };
+}
+
 async function main() {
   const live = process.argv.includes("--live");
   const { config, privateDir } = loadConfig();
@@ -174,6 +239,14 @@ async function main() {
       } catch (error) {
         results.push({ surface, failures: [{ check: "fetch", detail: error.message }], seen: {} });
       }
+    }
+
+    const github = { id: "github", label: "GitHub profile and project repositories" };
+    try {
+      results.push({ surface: github, ...checkGitHub(config) });
+    } catch (error) {
+      const reason = error.message.split("\n")[0];
+      results.push({ surface: github, failures: [{ check: "read", detail: `GitHub could not be read through the GitHub CLI (${reason})` }], seen: {} });
     }
   }
 

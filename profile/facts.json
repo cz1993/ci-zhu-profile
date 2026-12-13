@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updated": "2026-12-13",
-  "about": "The one record of Ci Zhu's public profile facts. Every public surface (site, resume, LinkedIn, GitHub) is checked against it by profile/check.mjs. Only facts already published on ci-zhu.com belong here; anything else goes in the private overlay.",
+  "about": "The one record of Ci Zhu's public profile facts. The site content, live site, resume and GitHub are checked against it by profile/check.mjs. LinkedIn is not checked: it trails the resume by design. Only facts already published on ci-zhu.com belong here; anything else goes in the private overlay.",
 
   "identity": {
     "name": "Ci Zhu",
@@ -9,7 +9,8 @@
     "region": "Greater Toronto Area, Canada",
     "links": {
       "site": "https://ci-zhu.com",
-      "github": "https://github.com/cz1993"
+      "github": "https://github.com/cz1993",
+      "linkedin": "https://www.linkedin.com/in/ci-zhu/"
     }
   },
 
@@ -70,7 +71,8 @@
       { "id": "team-size", "label": "Team size", "pattern": "teams? of (\\d+(?:[–-]\\d+)?)", "allowed": ["7", "8", "7–8"] },
       { "id": "business-units", "label": "Business units (LG databases)", "pattern": "(\\d+|two|three|four|five|six) business units", "allowed": ["4", "four"] },
       { "id": "departments", "label": "Departments (Enercare 8, LG 7)", "pattern": "(\\d+|five|six|seven|eight|nine|ten) departments", "allowed": ["8", "eight", "7", "seven"] },
-      { "id": "experience-years", "label": "Years of experience", "pattern": "(\\d+)\\+? years", "allowed": ["10", "5"] }
+      { "id": "experience-years", "label": "Years of experience", "pattern": "(\\d+)\\+? years", "allowed": ["10", "5"] },
+      { "id": "linkedin-address", "label": "LinkedIn address", "pattern": "linkedin\\.com/in/([\\w-]+)", "allowed": ["ci-zhu"] }
     ],
     "forbid": [
       { "id": "zero-disruption", "pattern": "zero (?:business )?disruption", "why": "Replaced by 'protect reporting continuity'; an absolute claim cannot be supported." },

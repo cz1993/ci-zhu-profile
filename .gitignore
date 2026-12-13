@@ -2,6 +2,8 @@
 
 # dependencies
 /node_modules
+# npm's download cache, kept inside the project by .npmrc
+.npm-cache/
 /.pnp
 .pnp.*
 .yarn/*

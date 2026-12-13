@@ -10,7 +10,7 @@ figure changed in one place is caught everywhere else.
 | File | What it holds |
 |---|---|
 | `facts.json` | The record: roles and dates, education, each claim with its status and its wording limits, projects and their status, and the rules the check applies. Public facts only. |
-| `check.mjs` | The integrity check. Reads each surface, compares it with the record, prints what differs. Standard library only. |
+| `check.mjs` | The integrity check. Reads each surface, compares it with the record, prints what differs. Standard library only; GitHub is read through the GitHub CLI. |
 | `private.example.json` | The shape of the private overlay. |
 | `local.json` | Not committed. Points to the folder that holds the private overlay. |
 | `../tests/profile-check.test.mjs` | Tests for the check itself. |
@@ -22,8 +22,10 @@ already publishes. Everything else lives in a private overlay outside the
 repository:
 
 - the resume files and the figures that appear only on a resume;
+- certifications, and which of them the resume shows;
 - wording that must not appear on a given surface;
-- claim boundaries (what is supported and what is not) and open questions.
+- claim boundaries (what is supported and what is not) and open questions;
+- earlier resume versions, in a dated `Resume History` folder with a short log.
 
 `local.json` contains one line, `{ "privateDir": "<folder>" }`. Without it the
 check runs on the public record alone.
@@ -34,17 +36,18 @@ check runs on the public record alone.
 npm run profile:check
 ```
 
-Add the live site (needs network):
+Add the live site and GitHub (needs network and a signed-in GitHub CLI):
 
 ```bash
 node profile/check.mjs --live
 ```
 
-The check reports three kinds of problem:
+The check reports four kinds of problem:
 
 1. **A figure differs.** A surface states a number the record does not allow, for example a different licence count.
 2. **Retired wording.** A surface uses a phrase the owner has withdrawn.
-3. **A role or credential is missing or altered.** Titles, date ranges, schools and credentials must appear on every surface that lists them.
+3. **A role or credential is missing or altered.** Titles, date ranges, schools, credentials and the certifications a surface features must appear on every surface that lists them.
+4. **GitHub disagrees** (with `--live`). The profile's name or website differs from the record, a project repository in the record is missing, private or archived, or a star count claimed as a floor (such as "90+") no longer holds.
 
 It also prints which figures each surface states, so a figure missing from one
 surface is visible. It exits with an error when any problem is found.
@@ -55,16 +58,18 @@ Test the check itself with `npm run test:profile`.
 
 1. **Change the record first.** Edit `facts.json` (or the private overlay for resume-only facts). Give a new claim a status: `confirmed`, `self-reported`, `project-reported` or `volatile`, and a note on how it may be worded.
 2. **Add a rule when the claim carries a number.** One entry under `checks.metrics`: a pattern that finds the number in running text, and the values allowed.
-3. **Edit the surfaces.** Site copy is in `content/site.ts` and `content/case-details.ts`; the resume is a Word file listed in the private overlay.
+3. **Edit the surfaces.** Site copy is in `content/site.ts` and `content/case-details.ts`; the resume is a Word file listed in the private overlay. Before replacing the resume, copy the outgoing file into `Resume History` as `YYYY-MM-DD <file name>` and add a row to its log.
 4. **Run the check** and fix what it reports.
-5. **Update what the check cannot read.** LinkedIn and the GitHub profile are edited by hand; compare them with `facts.json` when a role, date or headline changes.
+5. **Update LinkedIn by hand.** It trails the resume by design and is not checked.
 
 To retire a phrase, add it under `checks.forbid` with the reason. To add a
 surface, add it under `surfaces` with its kind (`text` or `docx`), its paths,
-and whether it must list roles and education.
+and whether it must list roles, education or certifications. To tie a figure
+to a GitHub repository, give its metric a `repo` (`owner/name`); the allowed
+value is then also a floor the live star count must meet.
 
 ## Limits
 
 - The check matches wording patterns. A figure phrased in a new way is not seen until its pattern is widened; the figures table shows a blank when that happens.
 - It confirms that surfaces agree with the record, not that the record is true. Statuses in `facts.json` say how each claim is supported.
-- LinkedIn and the GitHub profile are not read automatically.
+- LinkedIn is not read. GitHub is read only with `--live`, through the GitHub CLI's own sign-in; the check never handles a token.

@@ -34,6 +34,9 @@ npm install
 npm run dev
 ```
 
+Run npm from the project root: `.npmrc` keeps npm's download cache in
+`.npm-cache/` here, so dependencies and their cache stay inside this folder.
+
 The local site runs at the URL printed by vinext, normally
 `http://localhost:3001`.
 
