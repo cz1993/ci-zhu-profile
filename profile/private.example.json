@@ -1,0 +1,18 @@
+{
+  "about": "Copy to a private folder outside this repository as private.json, then point profile/local.json at that folder. Paths are relative to the private folder.",
+  "surfaces": [
+    { "id": "resume", "label": "Resume", "kind": "docx", "paths": ["../Resume.docx"], "expects": ["roles", "education"] }
+  ],
+  "facts": [
+    { "id": "example-fact", "statement": "A claim that appears on a resume but not on the public site.", "status": "project-reported", "note": "How it may be worded." }
+  ],
+  "checks": {
+    "metrics": [
+      { "id": "example-fact", "label": "Example figure", "pattern": "(\\d+)\\+ examples", "allowed": ["12"] }
+    ],
+    "forbid": [
+      { "id": "example-wording", "pattern": "phrase to keep out", "why": "Reason it was withdrawn.", "surfaces": ["resume"] }
+    ]
+  },
+  "open": ["A question for the owner that the check should keep showing until it is answered."]
+}

@@ -13,6 +13,8 @@
     "deploy": "vinext deploy --name ci-zhu-profile",
     "check": "vinext check",
     "test": "npm run build && node --test tests/rendered-html.test.mjs",
+    "profile:check": "node profile/check.mjs",
+    "test:profile": "node --test tests/profile-check.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate"
   },

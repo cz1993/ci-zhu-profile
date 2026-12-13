@@ -65,6 +65,10 @@ and must not be committed or copied into public assets. Page structure and
 interactions live in `app/profile-shell.tsx`, with the visual system in
 `app/globals.css`.
 
+The facts behind the profile, and a check that the site and other profile
+surfaces still agree with them, are in [`profile/`](profile/README.md). Run
+`npm run profile:check` after any content change.
+
 ## License
 
 All rights reserved. The source is public for portfolio review and learning;
