@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { seo } from "@/content/site";
 
 const siteUrl = new URL("https://ci-zhu.com");
 
@@ -25,14 +26,14 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: {
-    default: "Ci Zhu — Data + AI Operator",
+    default: seo.title,
     template: "%s — Ci Zhu",
   },
   description:
-    "Ci Zhu is a data and AI leader building governed platforms, applied AI systems, and open-source tools from Toronto.",
+    seo.description,
   openGraph: {
-    title: "Ci Zhu — Build systems. Ship intelligence.",
-    description: "Data + AI operator. Enterprise builder. Open-source founder.",
+    title: seo.socialTitle,
+    description: seo.socialDescription,
     type: "website",
     siteName: "Ci Zhu",
     url: "/",
@@ -40,8 +41,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ci Zhu — Build systems. Ship intelligence.",
-    description: "Data + AI operator. Enterprise builder. Open-source founder.",
+    title: seo.socialTitle,
+    description: seo.socialDescription,
     images: ["/og.png"],
   },
 };

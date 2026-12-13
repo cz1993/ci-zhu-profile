@@ -1,181 +1,573 @@
+// Selected public editorial copy. Long-form case bodies live in case-details.ts.
+
 export const profile = {
-  name: "Ci Zhu",
-  monogram: "CZ",
-  role: "Data + AI operator",
-  location: "Toronto, Canada",
-  headline: "I turn enterprise complexity into governed, scalable intelligence.",
-  intro:
-    "A hands-on data and AI leader with 10 years of experience moving from architecture to adoption — building the platforms, teams, and operating systems that make transformation stick.",
-  links: {
-    linkedin: "https://www.linkedin.com/in/ci-zhu/",
-    github: "https://github.com/cz1993",
-    mirrorArc: "https://github.com/cz1993/MirrorArc",
-    mirrorArcDemo: "https://cz1993.github.io/MirrorArc/",
-    mirrorArcProject: "https://cz1993.github.io/MirrorArc/project/",
+  "name": "Ci Zhu",
+  "monogram": "CZ",
+  "role": "Data & AI leader",
+  "location": "Greater Toronto Area, Canada",
+  "headline": "Build systems and teams,",
+  "headlineAccent": "Ship intelligence.",
+  "intro": "Enterprise scale. Engineering depth. About a decade connecting data, business decisions, and practical AI.",
+  "primaryCta": {
+    "label": "Explore my work",
+    "href": "#work"
   },
+  "secondaryCta": {
+    "label": "Start a conversation",
+    "href": "https://www.linkedin.com/in/ci-zhu/"
+  },
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/ci-zhu/",
+    "github": "https://github.com/cz1993",
+    "website": "https://ci-zhu.com/",
+    "mirrorArc": "https://github.com/cz1993/MirrorArc",
+    "mirrorArcDemo": "https://cz1993.github.io/MirrorArc/",
+    "mirrorArcProject": "https://cz1993.github.io/MirrorArc/project/",
+    "metricGraph": "https://github.com/cz1993/MetricGraph",
+    "metricGraphDemo": "https://cz1993.github.io/MetricGraph/",
+    "vcrs": "https://github.com/cz1993/vibe-coding-repository-standard"
+  },
+  "contactHeading": "Let’s turn complexity into a system that works.",
+  "contactBody": "Data strategy. Platform modernization. Practical AI.",
+  "portraitAlt": "Ci Zhu"
 };
 
 export const audienceModes = {
-  recruiter: {
-    label: "Recruiter",
-    eyebrow: "Leadership signal",
-    headline: "Data strategy with an engineer's reflexes.",
-    description:
-      "I lead teams, design platforms, and stay close enough to the work to turn ambitious roadmaps into measurable operating results.",
+  "recruiter": {
+    "label": "Leadership",
+    "eyebrow": "Teams, platforms, and delivery",
+    "headline": "Technical depth, with responsibility for the whole outcome.",
+    "description": "I align teams, platforms, and business priorities—then carry the change through delivery."
   },
-  builder: {
-    label: "Builder",
-    eyebrow: "Technical signal",
-    headline: "Architecture is only real when people can use it.",
-    description:
-      "My work spans multi-agent systems, reusable agent skills, Azure AI, RAG, governed knowledge, MLOps, data engineering, and the hard last mile of enterprise adoption.",
+  "builder": {
+    "label": "Engineering",
+    "eyebrow": "How the systems work",
+    "headline": "Useful systems survive contact with reality.",
+    "description": "I build across Microsoft Fabric, data engineering, analytics, and applied AI—with clear interfaces, evidence, and review."
   },
-  investor: {
-    label: "VC / Founder",
-    eyebrow: "Founder signal",
-    headline: "I look for the operating wedge inside the technology.",
-    description:
-      "I build at the intersection of enterprise pain, governed AI, and repeatable delivery — with an eye toward products that compound expertise instead of generating more noise.",
-  },
-} as const;
+  "investor": {
+    "label": "Business",
+    "eyebrow": "Decisions and outcomes",
+    "headline": "Make the data useful. Make the change stick.",
+    "description": "I connect platform choices to cost, adoption, delivery quality, and better business decisions."
+  }
+};
 
 export const proof = [
-  { value: "10 yrs", label: "Data + AI delivery" },
-  { value: "10–15%", label: "Data platform cost reduction" },
-  { value: "25+", label: "Source systems integrated" },
-  { value: "10+", label: "Production agent skills developed" },
+  {
+    "id": "team",
+    "value": "8",
+    "label": "Departments empowered with data",
+    "context": "Data strategy, service and field, sales, supply chain, finance, marketing, billing and collection, and builder operations."
+  },
+  {
+    "id": "cost",
+    "value": "10–15%",
+    "label": "Lower data-platform costs",
+    "context": "Azure SQL, compute, and Microsoft Fabric optimization."
+  },
+  {
+    "id": "deployment",
+    "value": "30%",
+    "label": "Shorter cycles. Stronger release quality.",
+    "context": "AI-driven review enforces best practices. A standard workflow streamlines deployment requests through release."
+  },
+  {
+    "id": "integration",
+    "value": "25+",
+    "label": "Systems and external platforms integrated",
+    "context": "Career-wide: ERP, CRM, payments, third-party databases, APIs, and SFTP. Batch and streaming."
+  }
 ];
 
 export const caseStudies = [
   {
-    id: "fabric",
-    index: "01",
-    title: "Enterprise data platform, rebuilt for scale",
-    tag: "Microsoft Fabric",
-    summary:
-      "Led the assessment, architecture, and change program for an enterprise migration to Microsoft Fabric across five core business units.",
-    outcome:
-      "Reduced Azure SQL and compute costs by 10–15% through platform consolidation, capacity management, and performance tuning.",
-    stack: ["Fabric", "Lakehouse", "Medallion", "Power BI", "FinOps"],
+    "id": "fabric",
+    "index": "01",
+    "title": "Microsoft Fabric, in stages",
+    "tag": "Platform modernization",
+    "organization": "Enercare",
+    "status": "Professional experience",
+    "summary": "Led platform design, rollout, and adoption. Kept reporting continuity, data access, and cost at the centre of the transition.",
+    "outcome": "10–15% lower data-platform costs across Azure SQL, compute, and Microsoft Fabric; approximately 600 legacy Power BI Pro licenses retired.",
+    "stack": [
+      "Microsoft Fabric",
+      "Azure SQL",
+      "Power BI",
+      "Lakehouse",
+      "Azure DevOps"
+    ]
   },
   {
-    id: "rag",
-    index: "02",
-    title: "Knowledge systems that answer with context",
-    tag: "Applied AI",
-    summary:
-      "Built a RAG-based knowledge system with Azure AI Foundry and AI Search to bring campaign, product, and process intelligence into customer-service workflows.",
-    outcome:
-      "Turned scattered operational knowledge into precise, in-workflow support designed to improve response time and customer experience.",
-    stack: ["Azure AI Foundry", "AI Search", "RAG", "Agents", "Governance"],
+    "id": "commerce",
+    "index": "02",
+    "title": "The data behind online commerce",
+    "tag": "Retail & e-commerce",
+    "organization": "LG Electronics",
+    "status": "Professional experience",
+    "summary": "Led BI for the Shopify employee and partner store. Partnered with Online Business Solutions on the 2022 Magento consumer launch.",
+    "outcome": "Connected orders, payments, customers, and marketing data for reporting and analysis.",
+    "stack": [
+      "Shopify",
+      "Magento",
+      "SQL Server",
+      "Salesforce Marketing Cloud",
+      "Google Analytics 4"
+    ]
   },
   {
-    id: "forecast",
-    index: "03",
-    title: "Forecasting through a volatile supply chain",
-    tag: "Machine Learning",
-    summary:
-      "Built and deployed demand forecasting during COVID-era volatility, connecting analytical performance to inventory and logistics decisions.",
-    outcome:
-      "Achieved 10.8 MAPE while helping balance product availability against shortage and overstock risk.",
-    stack: ["Forecasting", "Python", "Supply Chain", "ML", "Decision Systems"],
+    "id": "integration",
+    "index": "03",
+    "title": "Connected data. Less manual work.",
+    "tag": "Data engineering & business intelligence",
+    "organization": "LG Electronics",
+    "status": "Professional experience",
+    "summary": "Built SQL and SSIS foundations across business units. Connected fragmented systems and automated recurring reporting.",
+    "outcome": "Integrated 20+ systems and platforms, processed 100+ data files daily, and recovered approximately 60 hours per week across six Product Managers through reporting automation.",
+    "stack": [
+      "SQL Server",
+      "SSIS",
+      "SSAS",
+      "SAP BusinessObjects",
+      "Tableau"
+    ]
   },
   {
-    id: "integrations",
-    index: "04",
-    title: "Integration across the enterprise data estate",
-    tag: "Data Integration",
-    summary:
-      "Integrated 25+ source systems across ERP, CRM, commerce, payments, logistics, vendors, and channels—including Salesforce, SAP, Magento, Shopify, Zuora, Stripe, IFS, and Samsara.",
-    outcome:
-      "Built the pipelines, models, and monitoring that turned heterogeneous operational data into reliable inputs for reporting, analytics, and AI.",
-    stack: ["ERP + CRM", "Commerce", "Payments", "Logistics", "Data Integration"],
+    "id": "forecast",
+    "index": "04",
+    "title": "Forecasting through disruption",
+    "tag": "Applied machine learning",
+    "organization": "LG Electronics",
+    "status": "Professional experience",
+    "summary": "Built and deployed demand forecasting during COVID-era supply-chain volatility to support inventory and logistics decisions.",
+    "outcome": "Reported MAPE of 10.8. Supported decisions balancing availability, shortages, and overstock.",
+    "stack": [
+      "Demand forecasting",
+      "Machine learning",
+      "Supply-chain analytics",
+      "Business intelligence"
+    ]
   },
+  {
+    "id": "rag",
+    "index": "05",
+    "title": "Knowledge at the point of service",
+    "tag": "Applied AI",
+    "organization": "Enercare",
+    "status": "Enterprise application developed",
+    "summary": "Led a retrieval-augmented generation application using Azure AI Foundry and AI Search for customer-service teams.",
+    "outcome": "Developed a source-grounded application for campaign, product, and process questions.",
+    "stack": [
+      "Azure AI Foundry",
+      "Azure AI Search",
+      "Retrieval-augmented generation",
+      "AI agents"
+    ]
+  },
+  {
+    "id": "agent-skills",
+    "index": "06",
+    "title": "Reusable expertise. Reviewed delivery.",
+    "tag": "AI-assisted engineering",
+    "organization": "Enercare & public engineering projects",
+    "status": "Developed capabilities",
+    "summary": "Built versioned agent skills for catalogs, relationship mapping, and transformation logic. Added AI-driven review and a standard deployment workflow.",
+    "outcome": "Reported 30% shorter deployment cycles, with stronger review and release discipline. The percentage measures cycle time.",
+    "stack": [
+      "Agent skills",
+      "Data catalogs",
+      "Relationship mapping",
+      "Azure DevOps",
+      "Git"
+    ]
+  }
 ];
 
 export const experience = [
   {
-    years: "2024—NOW",
-    company: "Enercare",
-    role: "Senior Manager, Data Strategy & Analytics",
-    detail:
-      "Leading an eight-person cross-functional team across enterprise data infrastructure, Fabric transformation, applied AI, governance, and platform economics.",
+    "id": "enercare",
+    "years": "2024–Present",
+    "company": "Enercare",
+    "role": "Senior Manager, Data Strategy and Analytics",
+    "detail": "Leading enterprise data strategy, Fabric modernization, and applied AI. Delivering data services across eight departments.",
+    "paragraphs": [
+      "Built a shared delivery team spanning engineers, contractors, and dotted-line Power BI developers.",
+      "Led platform design, staged migration, and business adoption. The team implemented and validated the workloads.",
+      "Delivered retrieval-based AI, reusable agent skills, and Azure DevOps pipelines. Reported results: 10–15% lower platform costs across Azure SQL, compute, and Fabric; approximately 600 legacy Pro licenses retired; 30% shorter deployment cycles with AI-driven review and a standard release process."
+    ],
+    "teamComposition": "4 full-time engineers, 2 contractors, and 2 dotted-line Power BI developers.",
+    "roles": [],
+    "recognition": []
   },
   {
-    years: "2017—2023",
-    company: "LG Electronics",
-    role: "Senior Manager, Digital Transformation & Data Science",
-    detail:
-      "Progressed from BI developer to senior manager; led analytics teams and delivered forecasting, automation, enterprise SaaS integration, and decision systems. Recipient of the LG Excellence and LG Ovation awards.",
-  },
-  {
-    years: "2013",
-    company: "University of Waterloo",
-    role: "Teaching Assistant, Calculus",
-    detail:
-      "Led tutorials, exam reviews, and targeted mathematical support — an early foundation for translating complex systems clearly.",
-  },
+    "id": "lg",
+    "years": "2017–2023",
+    "company": "LG Electronics",
+    "role": "Business Intelligence Developer → Senior Manager",
+    "detail": "Four roles. Growing responsibility for data architecture, analytics, and people leadership.",
+    "roles": [
+      {
+        "years": "2022–2023",
+        "title": "Senior Manager, Digital Transformation and Data Science",
+        "summary": "Led forecasting, commerce, marketing, retail-channel, and financial analytics."
+      },
+      {
+        "years": "2021–2022",
+        "title": "Manager, Digital Transformation and Data Science",
+        "summary": "Led the analytics team and aligned the roadmap with business and IT leaders."
+      },
+      {
+        "years": "2018–2021",
+        "title": "Business Intelligence Architect",
+        "summary": "Designed data models and integrations. Led BI for the employee and partner store."
+      },
+      {
+        "years": "2017–2018",
+        "title": "Business Intelligence Developer",
+        "summary": "Built SQL, ETL, and reporting foundations."
+      }
+    ],
+    "paragraphs": [
+      "Led three direct developer reports and four dotted-line departmental analysts.",
+      "Integrated 20+ systems and platforms at LG, processed 100+ files daily, and automated reporting that recovered approximately 60 hours a week across six Product Managers."
+    ],
+    "recognition": [
+      "LG Excellence Award",
+      "LG Ovation Award"
+    ],
+    "teamComposition": ""
+  }
 ];
+
+export const leadership = {
+  "title": "How I lead",
+  "intro": "Clear direction. Strong teams. Lasting change.",
+  "principles": [
+    {
+      "title": "Align the ambition",
+      "body": "Connect business priorities, platform strategy, and investment decisions."
+    },
+    {
+      "title": "Build strong teams",
+      "body": "Give people clear ownership, room to grow, and a shared standard of excellence."
+    },
+    {
+      "title": "Make change stick",
+      "body": "Turn strategy into adoption through trust, accountability, and disciplined delivery."
+    }
+  ]
+};
 
 export const skillGroups = [
   {
-    title: "AI systems",
-    items: ["Multi-agent systems", "Agent skills", "RAG", "Azure AI Foundry", "AI Search", "LLMOps"],
+    "title": "Enterprise data platforms",
+    "items": [
+      "Microsoft Fabric",
+      "Azure SQL / SQL Server",
+      "Lakehouse and warehouse architecture",
+      "ETL / ELT",
+      "SSIS",
+      "Data modeling",
+      "Power BI",
+      "SSAS",
+      "Azure DevOps"
+    ],
+    "description": "Architecture, integration, performance, and delivery."
   },
   {
-    title: "Data platforms",
-    items: ["Microsoft Fabric", "Lakehouse", "Data engineering", "Power BI", "SQL", "Dimensional modeling"],
+    "title": "Analytics & business applications",
+    "items": [
+      "Retail and e-commerce analytics",
+      "Demand forecasting",
+      "Customer segmentation",
+      "Marketing intelligence",
+      "Financial and supply-chain reporting",
+      "Reporting automation"
+    ],
+    "description": "Models and insight for real business decisions."
   },
   {
-    title: "Operating craft",
-    items: ["Platform strategy", "FinOps", "Team building", "Change leadership", "Governance", "Executive alignment"],
+    "title": "Applied AI & engineering",
+    "items": [
+      "Retrieval-augmented generation",
+      "Azure AI Foundry",
+      "Azure AI Search",
+      "Agent skills",
+      "AI-assisted development",
+      "Multi-agent workflows",
+      "Knowledge and KPI tools"
+    ],
+    "description": "Practical applications, reusable workflows, and inspectable systems."
   },
+  {
+    "title": "Leadership & delivery",
+    "items": [
+      "Cross-functional team leadership",
+      "Platform roadmaps",
+      "Stakeholder communication",
+      "Change management",
+      "Training and adoption",
+      "Cost management",
+      "Delivery sequencing"
+    ],
+    "description": "Strategy, team development, and lasting adoption."
+  }
 ];
 
 export const aiEngineering = [
   {
-    index: "A—01",
-    title: "Multi-agent systems",
-    summary:
-      "I design coordinated agent teams as operational systems: explicit roles, bounded authority, observable handoffs, and independent review contexts.",
-    detail:
-      "The engineering focus is on separation of duties, least-privilege tools, approval currency, bounded retry loops, failure contingencies, and evidence that survives beyond a single session.",
-    tags: ["Orchestration", "Role separation", "Tool use", "Guardrails"],
+    "index": "A–01",
+    "title": "AI in the workflow",
+    "summary": "Start with the business task.",
+    "detail": "Led retrieval-based knowledge applications with Azure AI Foundry and AI Search for customer-service work.",
+    "tags": [
+      "Retrieval-based knowledge",
+      "Customer-service workflows",
+      "Azure AI"
+    ]
   },
   {
-    index: "A—02",
-    title: "Agent skill engineering",
-    summary:
-      "I have developed 10+ production agent skills that turn expert data and cloud workflows into reusable, discoverable capabilities.",
-    detail:
-      "Examples include database assessment, data-lineage and dependency scanning, and Azure cost intelligence—with explicit trigger rules, progressive context, validation gates, and safe fallbacks.",
-    tags: ["DB assessment", "Lineage scanning", "Azure cost intelligence", "Skill design"],
+    "index": "A–02",
+    "title": "Reusable agent skills",
+    "summary": "Turn expertise into repeatable workflows.",
+    "detail": "Versioned skills for data catalogs, relationship mapping, and transformation logic—with explicit inputs and reviewable outputs.",
+    "tags": [
+      "Agent skills",
+      "Data engineering",
+      "Reusable workflows"
+    ]
   },
   {
-    index: "A—03",
-    title: "Applied LLM systems",
-    summary:
-      "I build agents that meet people inside real enterprise workflows, grounded in governed evidence rather than disconnected model output.",
-    detail:
-      "Work includes RAG knowledge systems, Azure AI Foundry and AI Search, plus LLM-assisted catalog, relationship, and transformation-logic generation for data teams and business users.",
-    tags: ["RAG", "AI Search", "Foundry", "Knowledge systems"],
+    "index": "A–03",
+    "title": "Coordinated development",
+    "summary": "Separate the work. Strengthen the review.",
+    "detail": "Focused roles for exploration, implementation, and independent review. Clear handoffs and maintainable context.",
+    "tags": [
+      "Multi-agent workflows",
+      "Review",
+      "Maintainability"
+    ]
   },
   {
-    index: "A—04",
-    title: "Evaluation + delivery",
-    summary:
-      "I treat evaluation, observability, cost, and deployment discipline as part of the AI architecture—not an afterthought.",
-    detail:
-      "That means CI/CD/CT patterns, measurable acceptance gates, review loops, capacity economics, and a safe path from experiment to governed production.",
-    tags: ["Evals", "MLOps", "Observability", "AI governance"],
-  },
+    "index": "A–04",
+    "title": "Evidence and control",
+    "summary": "Keep the limits visible.",
+    "detail": "Preserve sources, distinguish suggestions from approved definitions, and label synthetic data clearly.",
+    "tags": [
+      "Sources",
+      "Human review",
+      "Clear boundaries"
+    ]
+  }
 ];
 
 export const aiPrinciples = [
-  "Agents are software systems, not chat personas.",
-  "Skills encode repeatable judgment, not just prompts.",
-  "Governance and evaluation belong inside the architecture.",
+  "Start with the task, not the model.",
+  "Keep sources and decisions inspectable.",
+  "Make the current limits visible."
 ];
+
+export const projects = [
+  {
+    "id": "mirrorarc",
+    "name": "MirrorArc",
+    "type": "Open-source toolkit",
+    "status": "Technical alpha",
+    "statusDetail": "Public repository and educational demo.",
+    "title": "Knowledge with a source trail.",
+    "summary": "Connect original files, Markdown, and working knowledge. See where information came from, how it connects, and when it needs refreshing.",
+    "problem": "Sources, summaries, and decisions lose context when their relationships disappear.",
+    "contribution": "Architecture, workflow design, and implementation with AI-assisted development.",
+    "approach": [
+      "Keep original records authoritative.",
+      "Expose source relationships and lifecycle state.",
+      "Connect catalog, metadata, and document views."
+    ],
+    "boundary": "Technical alpha. The Ontario electricity workspace is educational: no live grid data, forecasting, alerts, or energy-sector affiliation.",
+    "links": [
+      {
+        "label": "Explore the demo",
+        "href": "https://cz1993.github.io/MirrorArc/"
+      },
+      {
+        "label": "Read the repository",
+        "href": "https://github.com/cz1993/MirrorArc"
+      },
+      {
+        "label": "Project overview",
+        "href": "https://cz1993.github.io/MirrorArc/project/"
+      }
+    ],
+    "technology": [
+      "Python",
+      "Markdown",
+      "Source mirroring",
+      "Knowledge relationships"
+    ],
+    "reflection": "Make existing knowledge easier to inspect and maintain."
+  },
+  {
+    "id": "metricgraph",
+    "name": "MetricGraph",
+    "type": "Public engineering project",
+    "status": "Working synthetic-data demo",
+    "statusDetail": "Synthetic demo. Enterprise connectivity in development.",
+    "title": "Know what a KPI means.",
+    "summary": "Connect KPI definitions to calculations, owners, versions, and usage. Make conflicting measures and change impact easier to understand.",
+    "problem": "Reports multiply faster than agreement on what the numbers mean.",
+    "contribution": "Domain modeling, architecture, interface design, and implementation.",
+    "approach": [
+      "Separate business definitions from technical measures.",
+      "Track versions, variants, ownership, and approvals.",
+      "Show relationships and change impact."
+    ],
+    "boundary": "Synthetic metadata and browser-session interactions only. No validated live Fabric tenant connection or live DAX execution.",
+    "links": [
+      {
+        "label": "Explore the synthetic demo",
+        "href": "https://cz1993.github.io/MetricGraph/"
+      },
+      {
+        "label": "Read the repository",
+        "href": "https://github.com/cz1993/MetricGraph"
+      }
+    ],
+    "technology": [
+      "Microsoft Fabric / Power BI metadata",
+      "React",
+      "TypeScript",
+      "Relational registry",
+      "Graph exploration"
+    ],
+    "reflection": "Start with a business question. Make the definition traceable."
+  },
+  {
+    "id": "vcrs",
+    "name": "Vibe Coding Repository Standard",
+    "shortName": "VCRS",
+    "type": "Open-source reference toolkit",
+    "status": "Public preview",
+    "statusDetail": "Codex-first reference implementation.",
+    "title": "Keep AI-assisted code understandable.",
+    "summary": "A reference toolkit for focused agent instructions, current documentation, and changes people can review.",
+    "problem": "Fast code generation can outpace shared understanding.",
+    "contribution": "Workflow design, repository practices, and reference implementation.",
+    "approach": [
+      "Inventory the repository before restructuring.",
+      "Keep permanent instructions small.",
+      "Separate implementation and review."
+    ],
+    "boundary": "Independent community project. No vendor endorsement, official-standard status, or validated universal agent compatibility.",
+    "links": [
+      {
+        "label": "Explore the toolkit",
+        "href": "https://github.com/cz1993/vibe-coding-repository-standard"
+      }
+    ],
+    "technology": [
+      "Repository standards",
+      "Agent workflows",
+      "Python validator",
+      "Documentation practices"
+    ],
+    "reflection": "Faster generation should preserve clear understanding."
+  }
+];
+
+
+export const education = [
+  {
+    "id": "smith",
+    "years": "2020–2021",
+    "school": "Smith School of Business at Queen’s University",
+    "degree": "Master of Management in Artificial Intelligence",
+    "program": "Artificial intelligence and management",
+    "statement": "AI expertise connected to management decisions.",
+    "logo": "/smith-school-logo.png",
+    "logoAlt": "Smith School of Business at Queen’s University"
+  },
+  {
+    "id": "waterloo",
+    "years": "2011–2015",
+    "school": "University of Waterloo",
+    "degree": "Honours Mathematics — Mathematical Optimization",
+    "program": "Operations Research Specialization; Joint Honours Statistics",
+    "statement": "Mathematical rigor for complex decisions.",
+    "logo": "/university-of-waterloo-logo.png",
+    "logoAlt": "University of Waterloo"
+  }
+];
+
+export const academicThroughline = {
+  "title": "Rigor meets application.",
+  "detail": "Mathematical optimization, statistics, and AI management."
+};
+
+export const currentQuests = [
+  {
+    "state": "TECHNICAL ALPHA",
+    "title": "MirrorArc",
+    "detail": "Source-preserving knowledge for people and agents."
+  },
+  {
+    "state": "SYNTHETIC DEMO",
+    "title": "MetricGraph",
+    "detail": "KPI discovery and governance with synthetic data."
+  },
+  {
+    "state": "PUBLIC PREVIEW",
+    "title": "Vibe Coding Repository Standard",
+    "detail": "Focused instructions and reviewable AI-assisted code."
+  }
+];
+
+export const navigation = [
+  {
+    "label": "Work",
+    "href": "#work"
+  },
+  {
+    "label": "Experience",
+    "href": "#experience"
+  },
+  {
+    "label": "Leadership",
+    "href": "#leadership"
+  },
+  {
+    "label": "AI engineering",
+    "href": "#ai-engineering"
+  },
+  {
+    "label": "Projects",
+    "href": "#projects"
+  },
+  {
+    "label": "Education",
+    "href": "#education"
+  },
+  {
+    "label": "Notes",
+    "href": "/notes"
+  }
+];
+
+export const seo = {
+  "title": "Ci Zhu | Data & AI Leader, Platform Modernization & Applied AI",
+  "description": "Explore Ci Zhu’s work in data platforms, analytics leadership, applied AI, and public tools for knowledge, KPI governance, and engineering.",
+  "socialTitle": "Ci Zhu — Data platforms, business decisions, and applied AI",
+  "socialDescription": "Enterprise leadership and hands-on building across data engineering, business analytics, and practical AI systems."
+};
+
+export const footer = {
+  "name": "Ci Zhu",
+  "location": "Greater Toronto Area, Canada",
+  "linkLabels": {
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
+  }
+};
+
 
 export const notes = [
   {
@@ -254,64 +646,3 @@ export const notes = [
     ],
   },
 ];
-
-export const currentQuests = [
-  {
-    state: "SHIPPING",
-    title: "MirrorArc v1",
-    detail: "A local-first, governed documentation layer that connects changing sources to durable knowledge for people and AI agents.",
-  },
-  {
-    state: "PUBLISHING",
-    title: "Field notes",
-    detail: "Practical writing on enterprise AI, Fabric economics, knowledge systems, and the craft of transformation.",
-  },
-  {
-    state: "SEEKING",
-    title: "Design partners",
-    detail: "Teams with document-heavy operations, strong provenance needs, and an appetite for disciplined AI adoption.",
-  },
-];
-
-export const education = [
-  {
-    id: "waterloo",
-    logo: "/university-of-waterloo-logo.png",
-    logoAlt: "University of Waterloo",
-    years: "2011—2015",
-    school: "University of Waterloo",
-    degree: "Honours Mathematics",
-    program: "Mathematical Optimization • Operations Research • Joint Honours Statistics",
-    lens: "FOUNDATIONAL LENS",
-    statement:
-      "Waterloo taught me to model decisions before optimizing systems—and to stay rigorous when the objective, constraints, or other players change.",
-    topics: ["Mathematical Optimization", "Non-linear Optimization", "Graph Theory", "Game Theory", "Statistics"],
-    highlights: [
-      "Ranked #2 in a three-player Prisoner’s Dilemma strategy competition.",
-      "Served as a Calculus teaching assistant, leading tutorials, exam reviews, and one-to-one problem solving.",
-    ],
-  },
-  {
-    id: "smith",
-    logo: "/smith-school-logo.png",
-    logoAlt: "Smith School of Business at Queen’s University",
-    years: "2020—2021",
-    school: "Smith School of Business",
-    degree: "Master of Management in Artificial Intelligence",
-    program: "Queen’s University",
-    lens: "APPLIED AI + BUSINESS",
-    statement:
-      "The MMAI experience connected model design to adoption, economics, and executive decisions—the bridge between technical possibility and business value.",
-    topics: ["Machine Learning", "Deep Learning", "Reinforcement Learning", "Natural Language Processing", "AI Strategy"],
-    highlights: [
-      "Applied NLP techniques and prior industry experience in a capstone project with BLG, a Canadian law firm.",
-      "Experimented with GPT-2 in academic projects before ChatGPT’s public launch.",
-    ],
-  },
-];
-
-export const academicThroughline = {
-  title: "Optimize decisions. Learn from systems. Build for people.",
-  detail:
-    "Mathematics gave me a language for constraints, trade-offs, networks, and strategic behavior. The MMAI program added modern learning systems and the management discipline to deploy them responsibly. That combination still shapes how I engineer AI today.",
-};

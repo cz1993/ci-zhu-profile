@@ -41,3 +41,6 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+
+# Local editorial handoff; selected public copy is maintained in content/.
+/asset/Ci_Zhu_Website_Content_Package_2026-09-10.zip

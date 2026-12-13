@@ -31,8 +31,8 @@ test("server-renders the complete public profile", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Ci Zhu — Data \+ AI Operator<\/title>/i);
-  assert.match(html, /Build systems\./);
+  assert.match(html, /<title>Ci Zhu \| Data &amp; AI Leader, Platform Modernization &amp; Applied AI<\/title>/i);
+  assert.match(html, /Build systems and teams,/);
   assert.match(html, /Ship intelligence\./);
   assert.match(html, /MirrorArc/);
   assert.match(html, /University of Waterloo/);
@@ -81,7 +81,7 @@ test("keeps public repository metadata and content centralized", async () => {
   assert.match(packageJson, /"name": "ci-zhu-profile"/);
   assert.match(packageJson, /"deploy": "vinext deploy --name ci-zhu-profile"/);
   assert.match(content, /github\.com\/cz1993\/MirrorArc/);
-  assert.match(layout, /Ci Zhu — Data \+ AI Operator/);
+  assert.match(layout, /default: seo.title/);
   assert.match(layout, /https:\/\/ci-zhu\.com/);
   assert.match(readme, /\[ci-zhu\.com\]\(https:\/\/ci-zhu\.com\)/);
   assert.match(worker, /PRIMARY_HOSTNAME = "ci-zhu\.com"/);

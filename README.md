@@ -1,4 +1,4 @@
-# Ci Zhu — Data + AI Operator
+# Ci Zhu — Data & AI Leader
 
 The source for Ci Zhu's interactive personal profile: a portfolio of enterprise
 data delivery, AI engineering, open-source work, and applied academic training.
@@ -11,10 +11,10 @@ domain.
 
 ## Highlights
 
-- Audience-aware profile views for recruiters, builders, and founders
-- Enterprise outcomes and a decade of Data + AI delivery
-- Multi-agent systems and production agent-skill engineering
-- MirrorArc open-source project and live demo
+- Audience-aware profile views for leadership, engineering, and business
+- Six professional cases across enterprise data platforms, analytics, and applied AI
+- Leadership, change management, and four AI engineering capabilities
+- MirrorArc technical alpha, MetricGraph synthetic demo, and VCRS public preview
 - University of Waterloo and Smith School of Business education
 - Responsive layouts, accessible navigation, and reduced-motion support
 
@@ -59,7 +59,9 @@ hostnames redirect to it before rendering.
 
 ## Content management
 
-Most profile content is centralized in `content/site.ts`. Page structure and
+Public profile copy is centralized in `content/site.ts`; expanded case bodies are in
+`content/case-details.ts`. Editorial source packages remain outside the public application
+and must not be committed or copied into public assets. Page structure and
 interactions live in `app/profile-shell.tsx`, with the visual system in
 `app/globals.css`.
 
