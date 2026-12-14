@@ -30,9 +30,13 @@ export const edges = paths.flatMap(path => {
 // Rotate around the vertical axis, then pitch and project onto the screen.
 // The labels and the endpoints use the same camera so they stay registered.
 export function project(n: MapNode, yaw: number, pitch: number) {
-  const x = n.x - .5, y = n.y - .5;
+  // Undo the resting perspective first. This keeps the initial positions
+  // aligned with the SVG fallback, including the tap targets on small screens.
+  const distance = 2;
+  const restingScale = (distance + n.z) / distance;
+  const x = (n.x - .5) * restingScale, y = (n.y - .5) * restingScale;
   const depth = x * Math.sin(yaw) + n.z * Math.cos(yaw);
-  const scale = 2 / (2 + depth * Math.cos(pitch) - y * Math.sin(pitch));
+  const scale = distance / (distance + depth * Math.cos(pitch) - y * Math.sin(pitch));
   return [
     .5 + (x * Math.cos(yaw) - n.z * Math.sin(yaw)) * scale,
     .5 + (y * Math.cos(pitch) + depth * Math.sin(pitch)) * scale,
