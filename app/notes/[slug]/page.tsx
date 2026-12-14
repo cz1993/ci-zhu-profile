@@ -1,53 +1,39 @@
-import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { notes, profile } from "@/content/site";
+import { notes } from "@/content/site";
+import { Byline, Related, Sections } from "@/app/reading";
+import { pageMetadata, ReadingData } from "@/app/search";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return notes.map((note) => ({ slug: note.slug }));
+  return notes.map(note => ({ slug: note.slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function getNote({ params }: Props) {
   const { slug } = await params;
-  const note = notes.find((item) => item.slug === slug);
-  if (!note) return {};
-  const pathname = `/notes/${note.slug}`;
-  return {
-    title: note.title,
-    description: note.excerpt,
-    alternates: { canonical: pathname },
-    openGraph: {
-      title: note.title,
-      description: note.excerpt,
-      url: pathname,
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: "Ci Zhu — Build systems. Ship intelligence." }],
-    },
-  };
+  return notes.find(note => note.slug === slug) ?? notFound();
 }
 
-export default async function NotePage({ params }: Props) {
-  const { slug } = await params;
-  const note = notes.find((item) => item.slug === slug);
-  if (!note) notFound();
+export async function generateMetadata(props: Props) {
+  const note = await getNote(props);
+  return pageMetadata(`/notes/${note.slug}`, note.title, note.excerpt, true);
+}
 
+export default async function NotePage(props: Props) {
+  const note = await getNote(props);
+  const next = notes[(notes.indexOf(note) + 1) % notes.length];
   return (
-    <main className="article-page">
-      <div className="noise" aria-hidden="true" />
-      <article className="article-wrap">
-        <Link className="back-link" href="/notes">← All field notes</Link>
-        <header className="article-header">
-          <div className="article-meta"><span>{note.number}</span><span>{note.date}</span><span>{note.readTime}</span></div>
+    <main id="main" className="reading container">
+      <ReadingData path={`/notes/${note.slug}`} title={note.title} description={note.excerpt} type="BlogPosting" modified={note.modified} />
+      <a className="text-link" href="/notes">All field notes</a>
+      <article>
+        <header>
           <h1>{note.title}</h1><p>{note.excerpt}</p>
+          <Byline note={note}/>
         </header>
-        <div className="article-body">
-          {note.sections.map((section) => (
-            <section key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>
-          ))}
-          <div className="article-cta"><span>Continue the conversation</span><a href={profile.links.linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a></div>
-        </div>
+        <Sections sections={note.sections}/>
       </article>
+      <Related caseId={note.caseId} note={next}/>
     </main>
   );
 }

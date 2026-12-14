@@ -36,7 +36,7 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
-    if (REDIRECT_HOSTNAMES.has(url.hostname)) {
+    if (REDIRECT_HOSTNAMES.has(url.hostname) || (url.hostname === PRIMARY_HOSTNAME && url.protocol === "http:")) {
       url.protocol = "https:";
       url.host = PRIMARY_HOSTNAME;
 
