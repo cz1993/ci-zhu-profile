@@ -4,7 +4,7 @@ export const profile = {
   name: "Ci Zhu",
   role: "Data & AI Leader",
   location: "Greater Toronto Area, Canada",
-  intro: "I lead data strategy and analytics at Enercare, where my team builds data platforms and AI tools for eight departments.",
+  intro: "I lead data strategy across eight departments. My work spans reporting platforms, demand forecasts and AI assistants that show the sources behind an answer.",
   about: "I’ve spent about a decade working in data and 5+ years leading teams. I started as a business intelligence developer at LG Electronics. Today I lead a team of 8 at Enercare.",
   links: {
     linkedin: "https://www.linkedin.com/in/ci-zhu/",
@@ -13,6 +13,9 @@ export const profile = {
   }
 };
 
+export const notesIndex = "/notes";
+export const workSection = "#work";
+
 export const navigation = [
   {
     label: "Overview",
@@ -20,7 +23,7 @@ export const navigation = [
   },
   {
     label: "Work",
-    href: "#work"
+    href: workSection
   },
   {
     label: "Experience",
@@ -32,38 +35,55 @@ export const navigation = [
   },
   {
     label: "Field notes",
-    href: "/notes"
+    href: notesIndex
   }
 ];
 
 export const proof = [
   {
-    id: "systems",
-    value: "25+",
-    label: "Systems integrated",
-    context: "Across my career",
-    href: "/work/integration"
-  },
-  {
     id: "cost",
     value: "10–15%",
-    label: "Lower platform costs",
-    context: "Enercare · Azure and Fabric",
+    label: "Lower data platform costs",
+    context: "About 600 legacy licences retired",
     href: "/work/fabric"
+  },
+  {
+    id: "hours",
+    value: "≈60 hrs",
+    label: "Saved each week on reporting",
+    context: "Across six product managers",
+    href: "/work/integration"
   },
   {
     id: "deployment",
     value: "30%",
     label: "Shorter deployment cycles",
-    context: "Enercare · Azure DevOps",
+    context: "After standardizing releases",
     href: "/work/agent-skills"
+  }
+] as const;
+
+export const scope = [
+  {
+    id: "team",
+    value: "8",
+    label: "Departments served",
+    context: "One shared data team of 8",
+    href: "#experience"
   },
   {
-    id: "hours",
-    value: "≈60 hrs",
-    label: "Saved each week",
-    context: "LG · Reporting automation",
+    id: "systems",
+    value: "20+",
+    label: "Systems connected",
+    context: "100+ files daily in one integration program",
     href: "/work/integration"
+  },
+  {
+    id: "licences",
+    value: "≈600",
+    label: "Legacy licences retired",
+    context: "Power BI Pro during a staged migration",
+    href: "/work/fabric"
   }
 ] as const;
 
@@ -71,7 +91,7 @@ export const audienceModes = [
   {
     label: "Leadership",
     headline: "Building a shared data team",
-    description: "At Enercare, I set the roadmap and lead adoption across eight departments. The team implements and validates each workload.",
+    description: "I set the roadmap and lead adoption across eight departments. The team implements and validates each workload.",
     team: [
       { count: 4, role: "Full-time engineers" },
       { count: 2, role: "Contractors" },
@@ -90,7 +110,7 @@ export const audienceModes = [
   {
     label: "Business",
     headline: "Giving product managers their time back",
-    description: "At LG Electronics, six product managers spent hours preparing recurring reports. Automating that work recovered approximately 60 hours a week across the group.",
+    description: "Six product managers spent hours preparing recurring reports. Automating that work recovered approximately 60 hours a week across the group.",
     href: "/work/integration",
     link: "Read the automation case"
   }
@@ -99,10 +119,9 @@ export const audienceModes = [
 export const caseStudies = [
   {
     id: "fabric",
-    organization: "Enercare",
     title: "Moving to Microsoft Fabric in stages",
     tag: "Data platforms",
-    summary: "I led Enercare’s move to Microsoft Fabric in stages to protect reporting continuity while teams learned the new platform.",
+    summary: "I led a phased move to Microsoft Fabric to protect reporting continuity while teams learned the new platform.",
     outcome: "I reported 10–15% lower data-platform costs across Azure SQL, compute and Microsoft Fabric. We retired approximately 600 legacy Power BI Pro licences.",
     related: "integration",
     stack: [
@@ -115,11 +134,10 @@ export const caseStudies = [
   },
   {
     id: "rag",
-    organization: "Enercare",
     title: "A knowledge assistant for customer service",
     tag: "Applied AI",
     status: "Pilot with human review",
-    summary: "At Enercare, I led a pilot that used Azure AI Foundry and Azure AI Search to help service representatives check campaign, product and process information.",
+    summary: "I led a pilot that used Azure AI Foundry and Azure AI Search to help service representatives check campaign, product and process information.",
     outcome: "We deployed the assistant as a pilot with human review. Representatives could check the source material behind a suggested answer.",
     related: "agent-skills",
     stack: [
@@ -131,10 +149,9 @@ export const caseStudies = [
   },
   {
     id: "integration",
-    organization: "LG Electronics",
-    title: "Automating reporting at LG Electronics",
+    title: "Automating reports for product managers",
     tag: "Data engineering",
-    summary: "I connected 20+ systems and platforms at LG Electronics and automated recurring reports for six product managers.",
+    summary: "I connected 20+ systems and platforms and automated recurring reports for six product managers.",
     outcome: "The workflows processed 100+ files daily. I estimate that reporting automation recovered approximately 60 hours a week across six product managers.",
     related: "commerce",
     stack: [
@@ -147,11 +164,10 @@ export const caseStudies = [
   },
   {
     id: "commerce",
-    organization: "LG Electronics",
     title: "Connecting Shopify and Magento data",
     tag: "Commerce analytics",
-    summary: "I led business intelligence for LG’s Shopify employee and partner store and worked with Online Business Solutions on the Magento consumer launch.",
-    outcome: "LG teams could analyse orders, payments and customer activity alongside marketing data across the purchase journey.",
+    summary: "I led business intelligence for a Shopify employee and partner store. I later worked with the commerce team to launch a Magento store for consumers.",
+    outcome: "Teams could analyse orders, payments and customer activity alongside marketing data across the purchase journey.",
     related: "forecast",
     stack: [
       "Shopify",
@@ -163,10 +179,9 @@ export const caseStudies = [
   },
   {
     id: "forecast",
-    organization: "LG Electronics",
     title: "Forecasting demand during supply disruptions",
     tag: "Machine learning",
-    summary: "I built and deployed a demand forecasting model at LG Electronics to help teams plan inventory and logistics during the COVID-19 pandemic.",
+    summary: "I built and deployed a demand forecasting model to help teams plan inventory and logistics during the COVID-19 pandemic.",
     outcome: "The model had a reported MAPE of 10.8. It helped teams weigh the risks of shortages and excess stock.",
     related: "integration",
     stack: [
@@ -178,11 +193,10 @@ export const caseStudies = [
   },
   {
     id: "agent-skills",
-    organization: "Enercare",
-    title: "Shortening the release cycle with Azure DevOps",
+    title: "Release pipelines and reusable agent skills",
     tag: "Engineering delivery",
-    summary: "I introduced Azure DevOps pipelines and a standard release process at Enercare. Later, I developed reusable agent skills for data engineering and review.",
-    outcome: "I reported 30% shorter deployment cycles after introducing Azure DevOps pipelines and the standard release process. This result predates the multi-agent work.",
+    summary: "I introduced Azure DevOps pipelines and a standard release process. Later, I developed reusable agent skills for data engineering and review.",
+    outcome: "I reported 30% shorter deployment cycles after introducing Azure DevOps pipelines and the standard release process. This result predates the multi-agent work. The later agent skills gave reviewers a shared set of inputs and checks for recurring tasks.",
     related: "rag",
     stack: [
       "Agent skills",
@@ -250,11 +264,11 @@ export const experience = [
 export const leadership = [
   {
     title: "Set priorities with the people using the data",
-    body: "At LG, I worked with business and IT leaders to decide which analytics problems to solve first. Demand forecasting gave inventory teams a way to weigh shortages against overstock."
+    body: "I worked with business and IT leaders to decide which analytics problems to solve first. Demand forecasting gave inventory teams a way to weigh shortages against overstock."
   },
   {
     title: "Give the team clear ownership",
-    body: "I led the architecture and rollout plan for Microsoft Fabric at Enercare. Engineers owned implementation and workload validation, while I worked with business teams on adoption."
+    body: "I led the architecture and rollout plan for Microsoft Fabric. Engineers owned implementation and workload validation, while I worked with business teams on adoption."
   },
   {
     title: "Plan for the day after a change",
@@ -317,15 +331,15 @@ export const skillGroups = [
 export const aiEngineering = [
   {
     title: "Retrieval with human review",
-    detail: "In the Enercare pilot, Azure AI Search retrieved relevant material for customer-service questions. Representatives could review the evidence before using a suggested answer."
+    detail: "In the customer service pilot, Azure AI Search retrieved relevant material for customer-service questions. Representatives could review the evidence before using a suggested answer."
   },
   {
     title: "Reusable agent skills",
-    detail: "I turn recurring work on data catalogues, relationship maps and transformations into versioned instructions with defined inputs and reviewable outputs."
+    detail: "I give agents a defined task, the inputs they can use and a way to check the output. I version these instructions for data catalogues, relationship maps and transformations."
   },
   {
     title: "Independent review",
-    detail: "I separate exploration, implementation and review so the person checking a change can compare it with the original request. VCRS documents this approach."
+    detail: "I separate research, implementation and review. A second reviewer checks the change against the original request and the test results. I document these practices in the Vibe Coding Repository Standard."
   },
   {
     title: "Traceable sources",
@@ -453,7 +467,7 @@ export const education = [
 
 export const seo = {
   title: "Ci Zhu | Data & AI Leader in Greater Toronto",
-  description: "Ci Zhu leads data strategy and analytics at Enercare. Explore case studies on Microsoft Fabric, reporting automation at LG Electronics and applied AI.",
+  description: "Ci Zhu leads data and AI teams in Greater Toronto. Explore work in data architecture, reporting automation, demand forecasting and AI agents.",
   notesTitle: "Field notes on data platforms and applied AI",
   notesDescription: "Ci Zhu writes about Microsoft Fabric migration, knowledge governance and the decisions behind deploying AI in enterprise workflows."
 };
@@ -500,7 +514,7 @@ export const notes = [
         heading: "Start with a report people depend on",
         paragraphs: [
           "Pick a report that a team uses to make a recurring decision. Ask who checks the numbers, when the data has to be ready and what the team will do if a refresh fails. Those answers define a useful first migration test.",
-          "At Enercare, we started with parallel Power BI workspaces. That gave us a way to move reporting in stages and protect reporting continuity while people learned the new environment."
+          "We started with parallel Power BI workspaces. That gave us a way to move reporting in stages and protect reporting continuity while people learned the new environment."
         ]
       },
       {

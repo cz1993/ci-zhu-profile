@@ -1,18 +1,38 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
-import { audienceModes } from "@/content/site";
+import { useState } from "react";
+import { Icon } from "./icons";
+import { audienceModes, proof, scope } from "@/content/site";
+import { useHydrated } from "./use-hydrated";
 
-function useMounted() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  return mounted;
+export function Highlights() {
+  const [scale, setScale] = useState(false);
+  const mounted = useHydrated();
+  return (
+    <section className="metrics" id="highlights" aria-label="Career highlights">
+      <div className="container highlight-row">
+        {mounted && <div className="switcher" role="group" aria-label="Career highlights">
+          <button type="button" aria-pressed={!scale} onClick={() => setScale(false)}>Impact</button>
+          <button type="button" aria-pressed={scale} onClick={() => setScale(true)}>Scale</button>
+        </div>}
+        <div className="metric-list" aria-live="polite">
+          {(scale ? scope : proof).map(item => (
+            <a key={item.id} href={item.href}>
+              <div><Icon name={item.id} size={26}/><strong>{item.value}</strong></div>
+              <span>{item.label}</span>
+              <small>{item.context}</small>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export function Perspectives() {
   const [index, select] = useState(0);
   const mode = audienceModes[index];
-  const interactive = useMounted();
+  const interactive = useHydrated();
   return (
     <div className="perspectives">
       {interactive && <div className="switcher" role="group" aria-label="Profile perspective">
@@ -42,23 +62,5 @@ export function Perspectives() {
         </article>
       </div>
     </div>
-  );
-}
-
-export function WorkGallery({ children }: { children: ReactNode }) {
-  const [filter, setFilter] = useState("All");
-  const interactive = useMounted();
-  return (
-    <section className="section container" id="work">
-      <div className="section-heading">
-        <h2>Selected work</h2>
-        {interactive && <div className="switcher" role="group" aria-label="Filter case studies">
-          {["All", "Enercare", "LG Electronics"].map(label => (
-            <button type="button" key={label} aria-pressed={filter === label} onClick={() => setFilter(label)}>{label}</button>
-          ))}
-        </div>}
-      </div>
-      <div className="case-grid" data-filter={filter}>{children}</div>
-    </section>
   );
 }

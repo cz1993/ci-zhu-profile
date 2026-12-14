@@ -10,6 +10,7 @@ figure changed in one place is caught everywhere else.
 | File | What it holds |
 |---|---|
 | `facts.json` | The record: roles and dates, education, each claim with its status and its wording limits, projects and their status, and the rules the check applies. Public facts only. |
+| `credentials.json` | Approved certificate titles, dates and available public verification details. The homepage and its structured data both read this file. |
 | `check.mjs` | The integrity check. Reads each surface, compares it with the record, prints what differs. Standard library only; GitHub is read through the GitHub CLI. |
 | `private.example.json` | The shape of the private overlay. |
 | `local.json` | Not committed. Points to the folder that holds the private overlay. |
@@ -17,15 +18,20 @@ figure changed in one place is caught everywhere else.
 
 ## Public and private
 
-This repository is public, so the record here holds only what the live site
-already publishes. Everything else lives in a private overlay outside the
-repository:
+This public repository contains only information approved for publication.
+A private overlay outside the repository holds the following material.
 
 - the resume files and the figures that appear only on a resume;
-- certifications, and which of them the resume shows;
+- additional qualifications and résumé-only information;
 - wording that must not appear on a given surface;
 - claim boundaries (what is supported and what is not) and open questions;
 - earlier resume versions, in a dated `Resume History` folder with a short log.
+
+For a renewed certificate, check the issuer’s public record before updating
+`credentials.json`. Match the name, title, issue date, expiry date, credential ID
+and certificate number. A renewal can change the number while keeping the ID.
+If no public verification is available, show the recorded award date and title
+without claiming current status.
 
 `local.json` contains one line, `{ "privateDir": "<folder>" }`. Without it the
 check runs on the public record alone.
@@ -58,7 +64,7 @@ Test the check itself with `npm run test:profile`.
 
 1. **Change the record first.** Edit `facts.json` (or the private overlay for resume-only facts). Give a new claim a status: `confirmed`, `self-reported`, `project-reported` or `volatile`, and a note on how it may be worded.
 2. **Add a rule when the claim carries a number.** One entry under `checks.metrics`: a pattern that finds the number in running text, and the values allowed.
-3. **Edit the surfaces.** Site copy is in `content/site.ts` and `content/case-details.ts`; the resume is a Word file listed in the private overlay. Before replacing the resume, copy the outgoing file into `Resume History` as `YYYY-MM-DD <file name>` and add a row to its log.
+3. **Edit the surfaces.** Site copy is in `content/site.ts`, `content/connections.ts` and `content/case-details.ts`. The resume is a Word file listed in the private overlay. Before replacing the resume, copy the outgoing file into `Resume History` as `YYYY-MM-DD <file name>` and add a row to its log.
 4. **Run the check** and fix what it reports.
 5. **Update LinkedIn by hand.** It trails the resume by design and is not checked.
 

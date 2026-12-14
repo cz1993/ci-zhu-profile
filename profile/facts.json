@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updated": "2026-12-13",
-  "about": "The one record of Ci Zhu's public profile facts. The site content, live site, resume and GitHub are checked against it by profile/check.mjs. LinkedIn is not checked: it trails the resume by design. Only facts already published on ci-zhu.com belong here; anything else goes in the private overlay.",
+  "updated": "2026-12-14",
+  "about": "The one record of Ci Zhu's public profile facts. The site content, live site, resume and GitHub are checked against it by profile/check.mjs. LinkedIn is not checked: it trails the resume by design. Only approved public information belongs here. Featured qualifications are in credentials.json.",
 
   "identity": {
     "name": "Ci Zhu",
@@ -52,7 +52,7 @@
   ],
 
   "surfaces": [
-    { "id": "site-source", "label": "Site content (this repository)", "kind": "text", "paths": ["content/site.ts", "content/case-details.ts"], "expects": ["roles", "education"] }
+    { "id": "site-source", "label": "Site content (this repository)", "kind": "text", "paths": ["content/site.ts", "content/case-details.ts", "content/connections.ts"], "expects": ["roles", "education"] }
   ],
 
   "live": [

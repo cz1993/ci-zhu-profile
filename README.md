@@ -11,13 +11,14 @@ domain.
 
 ## Highlights
 
-- Interactive WebGL terrain, sphere and helix with a static fallback
+- Interactive 3D map connecting education and credentials to six skills, business needs and results
+- Separate views of business impact and operating scale
 - Leadership, engineering and business perspectives, including team composition
-- Six linked case studies under `/work` and three field notes under `/notes`
+- Three areas of work with six linked cases under `/work` and three field notes under `/notes`
 - Server-rendered articles, profile metadata and an XML sitemap
 - Leadership, change management, and four AI engineering capabilities
 - MirrorArc technical alpha, MetricGraph synthetic demo, and VCRS public preview
-- University of Waterloo and Smith School of Business education
+- University of Waterloo and Smith School of Business education and five professional certificates
 - Responsive layouts, accessible navigation, and reduced-motion support
 
 ## Stack
@@ -71,15 +72,24 @@ not save a version in Sites.
 
 ## Content management
 
-Edit the public copy in `content/site.ts` and the full cases in
-`content/case-details.ts`. Keep editorial source packages out of Git and public
+Edit the public copy in `content/site.ts`, the full cases in
+`content/case-details.ts` and the map in `content/connections.ts`. Use the
+same case IDs in all three. Keep employer names in the employment history.
+Describe projects and results independently in the highlights and case studies.
+
+Keep editorial source packages out of Git and public
 assets. Keep published slugs stable. The sitemap and page metadata come from
 the same content. Update the rendered route tests when adding a page.
 
-The homepage lives in `app/page.tsx`. The interactive controls are in
-`app/profile-shell.tsx` and `app/landscape.tsx`. The particle renderer is in
-`app/particles.ts`. With reduced motion enabled the scene starts paused.
-Without WebGL or JavaScript, the site shows `public/terrain.webp`.
+The homepage lives in `app/page.tsx`. The map in `app/capability-map.tsx`
+uses the node positions in `app/network.ts` and the WebGL renderer in
+`app/particles.ts`. Each path represents a connection between a qualification,
+a skill and a project area. The map starts paused with reduced motion. An SVG
+with ordinary links preserves navigation without WebGL or JavaScript.
+
+For a browser check, open a degree, a certificate and a skill by keyboard.
+Check the linked cases and return with Escape. Test both highlight views,
+a narrow viewport, reduced motion and the SVG fallback.
 
 The facts behind the profile, and a check that the site and other profile
 surfaces still agree with them, are in [`profile/`](profile/README.md). Run

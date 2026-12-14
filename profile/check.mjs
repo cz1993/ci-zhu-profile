@@ -76,6 +76,7 @@ export function htmlText(html) {
 /** Load the public record and merge the private overlay when one is configured. */
 export function loadConfig({ root = resolve(here, ".."), overlay = true } = {}) {
   const config = JSON.parse(readFileSync(resolve(root, "profile/facts.json"), "utf8"));
+  config.certifications = JSON.parse(readFileSync(resolve(root, "profile/credentials.json"), "utf8"));
   config.surfaces = config.surfaces.map((s) => ({ ...s, base: root }));
   const pointer = resolve(root, "profile/local.json");
   if (!overlay || !existsSync(pointer)) return { config, privateDir: null };
@@ -83,7 +84,8 @@ export function loadConfig({ root = resolve(here, ".."), overlay = true } = {}) 
   const { privateDir } = JSON.parse(readFileSync(pointer, "utf8"));
   const extra = JSON.parse(readFileSync(resolve(privateDir, "private.json"), "utf8"));
   config.facts.push(...(extra.facts ?? []));
-  config.certifications = [...(config.certifications ?? []), ...(extra.certifications ?? [])];
+  const published = new Set(config.certifications.map(item => item.id));
+  config.certifications.push(...(extra.certifications ?? []).filter(item => !published.has(item.id)));
   config.surfaces.push(...(extra.surfaces ?? []).map((s) => ({ ...s, base: privateDir })));
   config.checks.metrics.push(...(extra.checks?.metrics ?? []));
   config.checks.forbid.push(...(extra.checks?.forbid ?? []));

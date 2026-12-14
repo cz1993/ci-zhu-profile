@@ -36,8 +36,8 @@ test("server-renders the complete public profile", async () => {
   const { config } = loadConfig({ overlay: false });
   const visible = normalize(htmlText(html));
   assert.deepEqual(checkSurface(config, config.live[0], visible).failures, []);
-  assert.match(visible, /I lead data strategy and analytics at Enercare/);
-  assert.match(visible, /30% Shorter deployment cycles Enercare · Azure DevOps/);
+  assert.match(visible, /I lead data strategy across eight departments/);
+  assert.match(visible, /30% Shorter deployment cycles After standardizing releases/);
   assert.match(visible, /knowledge assistant pilot with human review/);
   assert.match(visible, /synthetic metadata/i);
   assert.match(visible, /no vendor endorsement/);
@@ -48,6 +48,60 @@ test("server-renders the complete public profile", async () => {
   assert.match(html, /rel="canonical" href="https:\/\/ci-zhu\.com\/"/);
   assert.match(html, /property="og:image" content="https:\/\/ci-zhu\.com\/og\.png"/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Your site is taking shape/i);
+});
+
+const employers = /\b(?:Enercare|LG|Online Business Solutions)\b|data-company/i;
+
+test("highlights and three work areas are employer-free and link to the six cases", async () => {
+  const html = (await (await render()).text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  const intro = html.slice(html.indexOf('class="hero"'), html.indexOf('id="experience"'));
+  assert.doesNotMatch(intro, employers);
+  assert.match(intro, /About 600 legacy licences retired/);
+  assert.match(intro, /Across six product managers/);
+  const work = intro.slice(intro.indexOf('id="work"'));
+  assert.equal(work.match(/<article\b/g)?.length, 3);
+  const ids = ["fabric", "integration", "commerce", "forecast", "rag", "agent-skills"];
+  for (const id of ids) {
+    assert.ok(work.includes('href="/work/' + id + '"'), id);
+    assert.ok(intro.includes('data-node="' + id + '"'), id);
+  }
+  for (const id of ["smith","waterloo","credentials","decisions","platforms","applied-ai"]) {
+    assert.ok(intro.includes('href="#' + id + '"'), id);
+    assert.ok(html.includes('id="' + id + '"'), id);
+  }
+  assert.match(html, /<h3>Enercare<\/h3>/);
+  assert.match(html, /<h3>LG Electronics<\/h3>/);
+});
+
+test("five featured credentials agree with the visible profile and verification links", async () => {
+  const html = await (await render()).text();
+  const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
+  const person = JSON.parse(json)["@graph"].find(item => item["@type"] === "Person");
+  const { config } = loadConfig({ overlay: false });
+  const visible = normalize(htmlText(html));
+  assert.deepEqual(checkSurface(config, { expects: ["certifications"] }, visible).failures, []);
+  assert.equal(person.hasCredential.length, 5);
+  assert.equal(config.certifications.filter(item => item.url).length, 3);
+  assert.equal(person.knowsAbout.length, 6);
+  for (const item of config.certifications) {
+    const record = person.hasCredential.find(credential => credential.name === item.title);
+    assert.ok(record, item.id);
+    assert.ok(html.includes('id="' + item.id + '"'));
+    assert.ok(visible.includes(item.title));
+    assert.ok(html.includes('dateTime="' + item.issued + '"') || html.includes('datetime="' + item.issued + '"'));
+    if (item.url) {
+      assert.equal(record.identifier, item.credentialId);
+      assert.equal(item.url, "https://learn.microsoft.com/en-us/users/cz27/credentials/" + item.credentialId.toLowerCase());
+      assert.equal(record.url, item.url);
+      assert.ok(html.includes('href="' + item.url + '"'));
+      assert.ok(htmlText(html).includes(item.number));
+      assert.ok(visible.includes(item.credentialId));
+      assert.ok(html.includes(item.expires));
+    } else {
+      assert.equal(record.url, "https://ci-zhu.com/#" + item.id);
+      assert.equal(record.identifier, undefined);
+    }
+  }
 });
 
 test("server-renders the notes index", async () => {
@@ -177,6 +231,7 @@ test("every public reading page has its own server HTML, metadata, author and cr
       }
       const visible = normalize(htmlText(markup));
       assert.deepEqual(checkSurface(config, {id: path}, visible).failures, []);
+      if (path.startsWith("/work/")) assert.doesNotMatch(html, employers, path);
       if (path === "/work/rag") assert.match(visible, /deployed the assistant as a pilot with human review/);
       if (path === "/work/agent-skills") assert.match(visible, /30% shorter deployment cycles after introducing Azure DevOps pipelines and the standard release process/);
       if (path === "/work/fabric") assert.match(visible, /approximately 600 legacy Power BI Pro licences/);

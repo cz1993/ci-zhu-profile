@@ -8,7 +8,7 @@ export const caseDetails: Record<typeof caseStudies[number]["id"], Section[]> = 
     {
       heading: "Moving reports without losing access",
       paragraphs: [
-        "Enercare needed to move reporting to Microsoft Fabric while departments continued to rely on Power BI. I led the assessment, architecture, rollout sequence and business adoption. The engineering team implemented and validated the workloads.",
+        "Several departments depended on Power BI reports during the move to Microsoft Fabric. I led the assessment, architecture, rollout sequence and business adoption. The engineering team implemented and validated the workloads.",
         "We started with parallel Power BI workspaces. Teams could check their access and reports before switching. Training, communications and a fallback plan supported each transition.",
       ],
     },
@@ -24,8 +24,8 @@ export const caseDetails: Record<typeof caseStudies[number]["id"], Section[]> = 
     {
       heading: "Two stores, two roles",
       paragraphs: [
-        "In 2020, I led business intelligence for LG Electronics’ Shopify store for employees and partners. I connected commerce data to SQL Server reporting so the business could analyse orders and payments.",
-        "In 2022, I worked jointly with Online Business Solutions on the Magento consumer launch. My work focused on the data behind the store.",
+        "In 2020, I led business intelligence for a Shopify store for employees and partners. I connected commerce data to SQL Server reporting so the business could analyse orders and payments.",
+        "In 2022, I worked with the commerce team on the Magento consumer launch. My work focused on the data behind the store.",
       ],
     },
     {
@@ -40,7 +40,7 @@ export const caseDetails: Record<typeof caseStudies[number]["id"], Section[]> = 
     {
       heading: "Replacing recurring manual work",
       paragraphs: [
-        "At LG Electronics, product managers spent time collecting and preparing data from separate applications. I designed SQL databases, integration workflows and analytical models across four business units and seven departments.",
+        "Product managers spent time collecting and preparing data from separate applications. I designed SQL databases, integration workflows and analytical models across four business units and seven departments.",
         "SAP BusinessObjects exports flowed through SQL Server Integration Services (SSIS) into SQL Server. I built orchestration, monitoring and access rules around the file processing, then automated recurring reports for the product teams.",
       ],
     },
@@ -48,7 +48,7 @@ export const caseDetails: Record<typeof caseStudies[number]["id"], Section[]> = 
       heading: "From databases to decisions",
       paragraphs: [
         "I built normalized and dimensional models and used SQL Server Analysis Services for customer clustering, segmentation and pricing analysis. Separate database tuning improved response time by a reported 30%.",
-        "The 20+ systems figure covers LG Electronics. Across my career, I’ve integrated 25+ systems and external platforms, including ERP, CRM, payments, databases, APIs and SFTP feeds.",
+        "This integration program connected 20+ systems. Across my career, I’ve integrated 25+ systems and external platforms, including ERP, CRM, payments, databases, APIs and SFTP feeds.",
       ],
     },
   ],
@@ -56,8 +56,8 @@ export const caseDetails: Record<typeof caseStudies[number]["id"], Section[]> = 
     {
       heading: "The inventory decision",
       paragraphs: [
-        "During the pandemic, LG Electronics had to plan inventory and logistics through sharp changes in supply and demand. Too little stock left customers waiting. Too much stock tied up inventory in the wrong products.",
-        "I built and deployed the demand forecasting model as part of LG’s analytics roadmap. The forecasting work gave the team an estimate of demand to consider alongside the supply constraints it faced.",
+        "During the pandemic, supply and demand changed sharply. Inventory and logistics teams had to decide where to send limited stock. Too little stock left customers waiting. Too much stock tied up inventory in the wrong products.",
+        "I built and deployed the demand forecasting model as part of our analytics roadmap. The forecasting work gave the team an estimate of demand to consider alongside the supply constraints it faced.",
       ],
     },
     {
@@ -88,7 +88,7 @@ export const caseDetails: Record<typeof caseStudies[number]["id"], Section[]> = 
     {
       heading: "Standardizing deployment",
       paragraphs: [
-        "At Enercare, I introduced a shared process for requesting, reviewing and fulfilling deployments. Azure DevOps pipelines gave the team a repeatable way to move changes through that process.",
+        "I introduced a shared process for requesting, reviewing and fulfilling deployments. Azure DevOps pipelines gave the team a repeatable way to move changes through that process.",
         "The reported reduction measures the length of a deployment cycle. It belongs to the pipeline and release work, which came before the multi-agent workflow.",
       ],
     },

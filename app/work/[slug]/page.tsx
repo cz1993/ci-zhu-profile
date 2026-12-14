@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
-import { caseStudies, notes } from "@/content/site";
+import { caseStudies, notes, workSection } from "@/content/site";
 import { caseDetails } from "@/content/case-details";
-import { CaseArt } from "@/app/case-art";
 import { Byline, Related, Sections } from "@/app/reading";
 import { pageMetadata, ReadingData } from "@/app/search";
 
@@ -27,17 +26,16 @@ export default async function CasePage(props: Props) {
   return (
     <main id="main" className="reading container">
       <ReadingData path={`/work/${item.id}`} type="Article" title={item.title} description={item.summary}/>
-      <a className="text-link" href="/#work">All case studies</a>
+      <a className="text-link" href={"/" + workSection}>Selected work</a>
       <article>
         <header>
-          <p className="eyebrow">{item.organization} · {"status" in item ? item.status : item.tag}</p>
+          <p className="eyebrow">{"status" in item ? item.status : item.tag}</p>
           <h1>{item.title}</h1>
           <p>{item.summary}</p>
           <Byline/>
         </header>
         <section className="result">
-          <CaseArt id={item.id}/>
-          <div><h2>Outcome</h2><p>{item.outcome}</p></div>
+          <h2>Outcome</h2><p>{item.outcome}</p>
         </section>
         <Sections sections={caseDetails[item.id]}/>
         <ul className="topics">{item.stack.map(term => <li key={term}>{term}</li>)}</ul>
