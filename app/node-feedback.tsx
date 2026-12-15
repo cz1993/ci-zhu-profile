@@ -51,8 +51,12 @@ async function request<T = Feedback>(
 // A Web Lock serializes that step across tabs on the same origin.
 async function prepareBrowser(topic: NodeId) {
   const prepare = () => request<{ ready: boolean }>(topic, { action: "prepare" });
-  if (navigator.locks) await navigator.locks.request("cz-feedback-cookie", prepare);
-  else await prepare();
+  if (!navigator.locks) {
+    throw new Error(
+      "This browser cannot coordinate feedback across tabs. Open the site in a current browser over HTTPS to post.",
+    );
+  }
+  await navigator.locks.request("cz-feedback-cookie", prepare);
 }
 
 function useFeedback(topic: NodeId, preview = false) {

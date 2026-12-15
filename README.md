@@ -67,7 +67,9 @@ The Worker accepts same-origin submissions at `/api/feedback/<node-id>`.
 Endorsements and comments appear immediately. A random HTTP-only browser cookie
 allows a visitor to withdraw an endorsement and remove their own comment. The
 database stores the hash of that random ID. Clearing the cookie loses access
-to earlier submissions. Display names are optional and unverified. An endorsement
+to earlier submissions. The first submission uses Web Locks to coordinate
+cookie creation across tabs. Browsers that block cookies or lack Web Locks can
+still read feedback. Display names are optional and unverified. An endorsement
 counts a browser, and one person can use more than one browser.
 
 Use the private `FEEDBACK_REVIEW_KEY` at `/moderate` on the
