@@ -63,7 +63,10 @@ async function call(topic, { action, cookie, headers = {}, method, raw, env = {}
     data: await response.json(),
   };
 }
-const post = (topic, action, cookie) => call(topic, { action, cookie });
+const prepare = (topic, cookie) => call(topic, { action: { action: "prepare" }, cookie });
+async function post(topic, action, cookie) {
+  return call(topic, { action, cookie: cookie || (await prepare(topic)).cookie });
+}
 const review = (action, headers = {}, env) =>
   call("review", {
     action,
@@ -73,13 +76,14 @@ const review = (action, headers = {}, env) =>
 
 // All records are synthetic and live only in the disposable Miniflare database.
 test("endorsements publish immediately, belong to a browser, and stay with a stable topic", async () => {
-  const first = await post("graph-theory", { action: "endorse" });
+  const session = await prepare("graph-theory");
+  const first = await post("graph-theory", { action: "endorse" }, session.cookie);
   assert.equal(first.status, 200);
   assert.equal(first.data.endorsements, 1);
   assert.equal(first.data.endorsed, true);
   assert.match(first.cookie, /^__Host-cz_feedback=[a-f0-9-]{36}$/);
-  assert.match(first.headers.get("set-cookie"), /HttpOnly; SameSite=Lax/);
-  assert.match(first.headers.get("set-cookie"), /; Secure$/);
+  assert.match(session.headers.get("set-cookie"), /HttpOnly; SameSite=Lax/);
+  assert.match(session.headers.get("set-cookie"), /; Secure$/);
   assert.equal(first.headers.get("cache-control"), "private, no-store");
   assert.equal(first.headers.get("x-robots-tag"), "noindex");
   const duplicate = await post("graph-theory", { action: "endorse" }, first.cookie);
@@ -298,5 +302,28 @@ test("hosted sites require owner controls before accepting new feedback", async 
   assert.equal((await call("spark", { env })).data.canPublish, false);
   for (const action of [{ action: "comment", text: "Unavailable" }, { action: "endorse" }]) {
     assert.equal((await call("spark", { action, env })).status, 503);
+  }
+});
+
+test("concurrent first writes require a confirmed cookie and cannot replace each other's owner", async () => {
+  const actions = ["ms-fabric", "spark"].map((topic) => ({ topic, action: { action: "endorse" } }));
+  const attempts = await Promise.all(actions.map(({ topic, action }) => call(topic, { action })));
+  for (const response of attempts) {
+    assert.equal(response.status, 428);
+    assert.equal(response.headers.get("set-cookie"), null);
+  }
+  assert.equal((await db.prepare("SELECT count(*) AS total FROM node_feedback").first()).total, 0);
+  const first = await prepare("ms-fabric");
+  const second = await prepare("spark", first.cookie);
+  assert.equal(second.headers.get("set-cookie"), null);
+  assert.equal((await call("ms-fabric", { action: { action: "comment", text: "Cookie blocked" } })).status, 428);
+  const saved = await Promise.all(actions.map(({ topic, action }) => post(topic, action, first.cookie)));
+  for (const response of saved) {
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("set-cookie"), null);
+  }
+  for (const { topic } of actions) {
+    assert.equal((await call(topic, { cookie: first.cookie })).data.endorsed, true);
+    assert.equal((await post(topic, { action: "withdraw" }, first.cookie)).data.endorsements, 0);
   }
 });

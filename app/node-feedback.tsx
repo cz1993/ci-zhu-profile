@@ -18,11 +18,17 @@ type Feedback = {
   hidden: boolean;
   flagged: boolean;
   canPublish: boolean;
+  ready: boolean;
   comments: Comment[];
   more: boolean;
 };
 
-async function request(topic: NodeId, action?: object, before?: number, signal?: AbortSignal): Promise<Feedback> {
+async function request<T = Feedback>(
+  topic: NodeId,
+  action?: object,
+  before?: number,
+  signal?: AbortSignal,
+): Promise<T> {
   if (location.protocol === "file:")
     throw new Error("This file is a read-only preview. Open the connected site for visitor feedback.");
   const path = "/api/feedback/" + topic + (before ? "?before=" + before : "");
@@ -36,9 +42,17 @@ async function request(topic: NodeId, action?: object, before?: number, signal?:
   if (!response.headers.get("Content-Type")?.includes("application/json")) {
     throw new Error("Visitor feedback is unavailable.");
   }
-  const result = (await response.json()) as Feedback & { error?: string };
+  const result = (await response.json()) as T & { error?: string };
   if (!response.ok) throw new Error(result.error || "Feedback is unavailable.");
   return result;
+}
+
+// Only the first write needs to establish the anonymous browser cookie.
+// A Web Lock serializes that step across tabs on the same origin.
+async function prepareBrowser(topic: NodeId) {
+  const prepare = () => request<{ ready: boolean }>(topic, { action: "prepare" });
+  if (navigator.locks) await navigator.locks.request("cz-feedback-cookie", prepare);
+  else await prepare();
 }
 
 function useFeedback(topic: NodeId, preview = false) {
@@ -74,12 +88,14 @@ function useFeedback(topic: NodeId, preview = false) {
     setBusy(true);
     setError("");
     try {
+      if (action && !data?.ready) await prepareBrowser(topic);
       const update = await request(topic, action, before);
       setData((previous) =>
         before && previous ? { ...update, comments: [...previous.comments, ...update.comments] } : update,
       );
       return true;
     } catch (err) {
+      setData((previous) => previous && { ...previous, ready: false });
       setError(err instanceof Error ? err.message : "Could not save. Please try again.");
       return false;
     } finally {

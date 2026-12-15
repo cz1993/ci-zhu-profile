@@ -230,19 +230,24 @@ export async function feedbackRequest(request: Request, env: Env): Promise<Respo
       .find((item) => item.startsWith(key + "="))
       ?.slice(key.length + 1);
     const known = !!token && /^[a-f0-9-]{36}$/.test(token);
-    const browser = known ? token : crypto.randomUUID();
-    const visitor = Array.from(await digest(browser), (b) => b.toString(16).padStart(2, "0")).join("");
-    const cookie =
-      known || request.method === "GET"
-        ? undefined
-        : `${key}=${browser}; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000${secure ? "; Secure" : ""}`;
+    const visitor = known ? Array.from(await digest(token), (b) => b.toString(16).padStart(2, "0")).join("") : "";
     const canPublish =
       (env.FEEDBACK_REVIEW_KEY?.length ?? 0) >= 32 || ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
     if (request.method === "POST") {
       const input = await readBody(request);
+      // Establish ownership separately. A post must return the cookie before
+      // any data is saved, even when multiple tabs submit for the first time.
+      if (input.action === "prepare") {
+        only(input);
+        const cookie = known
+          ? undefined
+          : `${key}=${crypto.randomUUID()}; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000${secure ? "; Secure" : ""}`;
+        return json({ ready: true }, 200, cookie);
+      }
       if (!canPublish && (input.action === "comment" || input.action === "endorse")) {
         throw new Invalid("New feedback is temporarily unavailable.", 503);
       }
+      if (!known) throw new Invalid("Allow cookies and retry so you can manage your feedback.", 428);
       await write(db, node, visitor, input);
     }
 
@@ -281,11 +286,11 @@ export async function feedbackRequest(request: Request, env: Env): Promise<Respo
         hidden: !!totals.hidden,
         flagged: !!totals.flagged,
         canPublish,
+        ready: known,
         comments: entries.results.slice(0, 10),
         more: entries.results.length > 10,
       },
       200,
-      cookie,
     );
   } catch (err) {
     if (err instanceof Invalid) return json({ error: err.message }, err.status);
