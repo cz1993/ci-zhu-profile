@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "about": "The one record of Ci Zhu's public profile facts. The site content, live site, resume and GitHub are checked against it by profile/check.mjs. LinkedIn is not checked: it trails the resume by design. Only approved public information belongs here. Featured qualifications are in credentials.json.",
 
   "identity": {
@@ -28,6 +28,8 @@
   ],
 
   "facts": [
+    { "id": "practices", "statement": "Hands-on experience with Apache Spark, medallion architecture, metadata-driven pipelines, MLOps, Nielsen’s usability heuristics and SOLID principles.", "status": "self-reported", "note": "These are skills. Associate a specific project result with a tool only when separately supported." },
+    { "id": "knowledge", "statement": "Knowledge of graph theory, game theory and Markov chains.", "status": "self-reported", "note": "Describe related concepts without inferring course enrolments or specific model implementations." },
     { "id": "experience-years", "statement": "About ten years in data; 5+ years leading teams.", "status": "confirmed" },
     { "id": "enercare-team", "statement": "Enercare team of 8: 4 full-time engineers, 2 contractors, 2 dotted-line Power BI developers.", "status": "confirmed" },
     { "id": "enercare-departments", "statement": "The Enercare team serves eight departments.", "status": "confirmed", "note": "An older resume said '5 business units' and listed six. Eight is the current figure." },
@@ -52,7 +54,7 @@
   ],
 
   "surfaces": [
-    { "id": "site-source", "label": "Site content (this repository)", "kind": "text", "paths": ["content/site.ts", "content/case-details.ts", "content/connections.ts"], "expects": ["roles", "education"] }
+    { "id": "site-source", "label": "Site content (this repository)", "kind": "text", "paths": ["content/site.ts", "content/case-details.ts", "content/connections.ts", "content/universe.ts"], "expects": ["roles", "education"] }
   ],
 
   "live": [

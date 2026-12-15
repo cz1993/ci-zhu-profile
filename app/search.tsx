@@ -1,5 +1,5 @@
 import credentials from "@/profile/credentials.json";
-import { paths } from "@/content/connections";
+import { experienceTopics, knowledge } from "@/content/universe";
 import type { Metadata } from "next";
 import { education, experience, profile, seo } from "@/content/site";
 
@@ -48,7 +48,7 @@ export function ProfileData() {
       jobTitle: experience[0].role,
       worksFor: { "@type": "Organization", name: experience[0].company },
       alumniOf: education.map(({ school }) => ({ "@type": "EducationalOrganization", name: school })),
-      knowsAbout: paths.map(path => path.label),
+      knowsAbout: [...Object.values(knowledge), ...Object.values(experienceTopics)].map(([title]) => title),
       hasCredential: credentials.map(item => ({
         "@type": "EducationalOccupationalCredential",
         name: item.title,

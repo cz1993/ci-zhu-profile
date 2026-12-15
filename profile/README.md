@@ -64,7 +64,7 @@ Test the check itself with `npm run test:profile`.
 
 1. **Change the record first.** Edit `facts.json` (or the private overlay for resume-only facts). Give a new claim a status: `confirmed`, `self-reported`, `project-reported` or `volatile`, and a note on how it may be worded.
 2. **Add a rule when the claim carries a number.** One entry under `checks.metrics`: a pattern that finds the number in running text, and the values allowed.
-3. **Edit the surfaces.** Site copy is in `content/site.ts`, `content/connections.ts` and `content/case-details.ts`. The resume is a Word file listed in the private overlay. Before replacing the resume, copy the outgoing file into `Resume History` as `YYYY-MM-DD <file name>` and add a row to its log.
+3. **Edit the surfaces.** Site copy is in `content/site.ts`, `content/connections.ts`, `content/universe.ts` and `content/case-details.ts`. The resume is a Word file listed in the private overlay. Before replacing the resume, copy the outgoing file into `Resume History` as `YYYY-MM-DD <file name>` and add a row to its log.
 4. **Run the check** and fix what it reports.
 5. **Update LinkedIn by hand.** It trails the resume by design and is not checked.
 

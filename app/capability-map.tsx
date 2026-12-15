@@ -1,226 +1,162 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import credentials from "@/profile/credentials.json";
-import { connections, evidence, foundations, paths, workAreas } from "@/content/connections";
-import { nodes, edges, project } from "./network";
-import { createScene } from "./particles";
-import { useHydrated } from "./use-hydrated";
+import { connectionsFor, isNode, nodeIds, nodeInfo, outcomeLink, type NodeId } from "@/content/universe";
+import { evidence, paths } from "@/content/connections";
 import { Icon } from "./icons";
+import { useHydrated } from "./use-hydrated";
+import { NodeFeedback } from "./node-feedback";
+import { Graph } from "./graph";
 
-function Graph({ selected, choose, paused, onReady }: {
-  selected?: string;
-  choose: (id: string) => void;
-  paused: boolean;
-  onReady: (ready: boolean) => void;
-}) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const [ready, setReady] = useState(false);
-  const interactive = useHydrated();
-  const [hovered, hover] = useState("");
-  const active = selected || hovered;
-  const focus = active ? connections(active).map(path => path.id) : [];
-  const lit = new Set(edges.flatMap(edge => focus.includes(edge.path) ? [edge.from.id, edge.to.id] : []));
-  const state = useRef({ paused, focus, redraw: () => {} });
-
-  useEffect(() => {
-    const view = state.current;
-    view.paused = paused;
-    view.focus = active ? connections(active).map(path => path.id) : [];
-    view.redraw();
-  }, [paused, active]);
-
-  useEffect(() => {
-    const element = canvas.current!;
-    const box = element.parentElement!;
-    const labels = box.querySelectorAll<HTMLElement>(".node");
-    const view = state.current;
-    let scene = createScene(element);
-    let visible = false, frame = 0, previous = 0, time = 0;
-    let yaw = 0, pitch = 0, targetX = 0, targetY = 0;
-
-    function draw(now: number) {
-      frame = 0;
-      if (!scene || !visible || document.hidden) return;
-      const dt = Math.min((now - previous) / 1000, .05);
-      previous = now;
-      if (!view.paused) {
-        time += dt;
-        yaw += (targetX + .045 * Math.sin(time * .49) - yaw) * dt * 4;
-        pitch += (targetY + .033 * Math.sin(time * .64) - pitch) * dt * 4;
-      }
-      const points: Record<string, number[]> = {};
-      nodes.forEach((n, i) => {
-        const p = project(n, yaw, pitch);
-        points[n.id] = p;
-        const style = labels[i].style;
-        style.left = (p[0] * 100).toFixed(3) + "%";
-        style.top = (p[1] * 100).toFixed(3) + "%";
-        style.setProperty("--depth", p[2].toFixed(3));
-      });
-      scene.draw(time, points, view.focus);
-      if (!view.paused) frame = requestAnimationFrame(draw);
-    }
-    function refresh() {
-      cancelAnimationFrame(frame);
-      if (scene && visible && !document.hidden) frame = requestAnimationFrame(draw);
-    }
-    function resize() {
-      scene?.resize();
-      refresh();
-    }
-    function lost(event: Event) {
-      event.preventDefault();
-      cancelAnimationFrame(frame);
-      scene = null;
-      setReady(false);
-      onReady(false);
-      nodes.forEach((n,i) => {
-        labels[i].style.left = n.x * 100 + "%";
-        labels[i].style.top = n.y * 100 + "%";
-      });
-    }
-    function restore() {
-      scene = createScene(element);
-      resize();
-      setReady(!!scene);
-      onReady(!!scene);
-    }
-    function move(event: PointerEvent) {
-      if (event.pointerType !== "mouse" || view.paused) return;
-      const rect = box.getBoundingClientRect();
-      targetX = ((event.clientX - rect.left) / rect.width - .5) * .39;
-      targetY = ((event.clientY - rect.top) / rect.height - .5) * .22;
-    }
-    function reset() { targetX = targetY = 0; }
-    view.redraw = refresh;
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      refresh();
-    });
-    const sizing = new ResizeObserver(resize);
-    observer.observe(box);
-    sizing.observe(box);
-    resize();
-    setReady(!!scene);
-    onReady(!!scene);
-    document.addEventListener("visibilitychange", refresh);
-    box.addEventListener("pointermove", move);
-    box.addEventListener("pointerleave", reset);
-    element.addEventListener("webglcontextlost", lost);
-    element.addEventListener("webglcontextrestored", restore);
-    return () => {
-      view.redraw = () => {};
-      document.removeEventListener("visibilitychange", refresh);
-      box.removeEventListener("pointermove", move);
-      box.removeEventListener("pointerleave", reset);
-      element.removeEventListener("webglcontextlost", lost);
-      element.removeEventListener("webglcontextrestored", restore);
-      sizing.disconnect();
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-      scene?.dispose();
-    };
-  }, [onReady]);
-
+const kinds = ["Knowledge", "Experience", "Outcome"] as const;
+function Legend() {
   return (
-    <div className={`graph${ready ? " is-ready" : ""}`} role="group" aria-label="Foundations, skills and work">
-      <canvas ref={canvas} aria-hidden="true" />
-      <svg className="wires" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
-        {edges.map(({from, to, color, path}) => {
-          const x = (from.x + to.x) * 50;
-          return <path key={from.id + to.id} stroke={color} vectorEffect="non-scaling-stroke"
-            opacity={!active || focus.includes(path) ? .76 : .12}
-            d={`M${from.x*100},${from.y*100} C${x},${from.y*100} ${x},${to.y*100} ${to.x*100},${to.y*100}`} />;
-        })}
-      </svg>
-      {nodes.map(n => {
-        const area = workAreas.find(item => item.id === connections(n.id)[0].area);
-        const color = n.id === "credentials" ? "#dce7ff" : n.id === "smith" ? "#b7a1ff" : area!.color;
+    <div className="graph-legend" aria-label="Types of nodes">
+      {kinds.map((kind) => (
+        <span key={kind} data-kind={kind}>
+          {kind}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function Search({ choose }: { choose: (id: NodeId) => void }) {
+  const [query, search] = useState("");
+  const term = query.toLowerCase().trim();
+  const results = term
+    ? nodeIds.filter((id) => {
+        const n = nodeInfo(id);
+        return (n.title + " " + n.label + " " + n.kind + " " + id).toLowerCase().includes(term);
+      })
+    : [];
+  function pick(id: NodeId) {
+    search("");
+    choose(id);
+  }
+  return (
+    <div
+      className="graph-search"
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) search("");
+      }}
+    >
+      <Icon name="search" size={18} />
+      <input
+        type="search"
+        value={query}
+        placeholder="Search skills and results"
+        aria-label="Search skills and results"
+        onChange={(e) => search(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && results.length) pick(results[0]);
+          if (e.key === "Escape" && query) {
+            e.preventDefault();
+            search("");
+          }
+        }}
+      />
+      {term && (
+        <div className="suggestions">
+          {!results.length && <p>No matches. Try “graph” or “Azure”.</p>}
+          {results.map((id) => (
+            <button key={id} onMouseDown={(e) => e.preventDefault()} onClick={() => pick(id)}>
+              <strong>{nodeInfo(id).label}</strong>
+              <span>{nodeInfo(id).kind}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Directory({ choose }: { choose: (id: NodeId) => void }) {
+  return (
+    <div className="directory">
+      <p className="eyebrow">Explore {nodeIds.length} nodes</p>
+      <h3>How my work connects</h3>
+      <p>
+        Pick a result to see the ideas and tools behind it. Or start with a skill and follow it across projects.
+      </p>
+      {[...kinds].reverse().map((kind) => {
+        const ids = nodeIds.filter((id) => nodeInfo(id).kind === kind);
         return (
-          <a key={n.id} href={n.href} className="node" data-node={n.id}
-            style={{ left: n.x * 100 + "%", top: n.y * 100 + "%", "--tone": color } as React.CSSProperties}
-            data-muted={active && !lit.has(n.id) ? true : undefined} aria-current={n.id === selected || undefined}
-            role={interactive ? "button" : undefined} aria-haspopup={interactive && !selected ? "dialog" : undefined}
-            onKeyDown={event => { if (event.key === " ") { event.preventDefault(); choose(n.id); } }}
-            onMouseEnter={() => hover(n.id)} onMouseLeave={() => hover("")}
-            onFocus={() => hover(n.id)} onBlur={() => hover("")}
-            onClick={event => {
-              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-              event.preventDefault();
-              choose(n.id);
-            }}>
-            <i aria-hidden="true"/><span>{n.label}</span>
-          </a>
+          <details key={kind} open={kind === "Outcome"}>
+            <summary data-kind={kind}>
+              {kind} <small>{ids.length}</small>
+            </summary>
+            {ids.map((id) => (
+              <button key={id} onClick={() => choose(id)}>
+                {nodeInfo(id).label}
+              </button>
+            ))}
+          </details>
         );
       })}
     </div>
   );
 }
 
-function Evidence({ selected, choose, close }: {
-  selected: string;
-  choose: (id: string) => void;
+function Details({
+  selected,
+  choose,
+  close,
+}: {
+  selected: NodeId;
+  choose: (id: NodeId) => void;
   close: () => void;
 }) {
-  const available = connections(selected);
-  const origin = foundations.find(item => item.id === selected);
-  const group = workAreas.find(item => item.id === selected);
-  if (selected === "credentials") {
-    return (
-      <>
-        <h3>Professional certificates</h3>
-        <p>Select a skill to see how I use it.</p>
-        <div className="credential-choices">
-          {credentials.map(item => (
-            <div key={item.id}>
-              <a href={`#${item.id}`} onClick={close}>{item.short}</a>
-              <div>{paths.filter(path => path.credentials.includes(item.id)).map(path =>
-                <button type="button" key={path.id} onClick={() => choose(path.id)}>{path.label}</button>)}</div>
-            </div>
-          ))}
-        </div>
-        <a className="text-link" href="#credentials" onClick={close}>View all certificates</a>
-      </>
-    );
-  }
-  if (origin || group) {
-    return (
-      <>
-        <p className="eyebrow">{origin ? "Foundation" : "Selected work"}</p>
-        <h3>{origin?.title ?? group?.title}</h3>
-        <p>{origin?.detail ?? group?.summary}</p>
-        <div className="choices">
-          {available.map(path => (
-            <button type="button" key={path.id} onClick={() => choose(path.id)}>
-              <span>{path.label}</span>{path.need}
-            </button>
-          ))}
-        </div>
-        <a className="text-link" href={origin?.href ?? "#" + selected} onClick={close}>
-          {origin ? "View qualifications" : "View this area"}
-        </a>
-      </>
-    );
-  }
-  const path = available[0];
-  const { study, credentials: relatedCredentials, project } = evidence(path);
+  const item = nodeInfo(selected);
+  const routes = connectionsFor(selected);
+  const outcome = item.kind === "Outcome" ? routes[0].outcome : undefined;
+  const path = outcome && "caseId" in outcome ? paths.find((p) => p.id === outcome.caseId) : null;
   return (
     <>
-      <p className="eyebrow">{path.label}</p>
-      <h3>{path.need}</h3>
-      <p>{path.example}</p>
-      <p className="impact">{path.result}</p>
-      <a className="text-link" href={`/work/${study.id}`}>Read the case study</a>
-      {project && <a className="text-link" href={`#${project.id}`} onClick={close}>
-        {project.id === "vcrs" ? "VCRS" : project.name} · {project.status}
-      </a>}
-      <div className="qualifications">
-        <h4>Related qualifications</h4>
-        {foundations.filter(f => f.id !== "credentials" && path.foundation.includes(f.id)).map(item =>
-          <a href={item.href} key={item.id} onClick={close}>{item.label} · {item.title}</a>)}
-        {relatedCredentials.map(item => <a href={`#${item.id}`} key={item.id} onClick={close}>{item.short}</a>)}
+      <div aria-live="polite">
+        <p className="eyebrow" data-kind={item.kind}>
+          {item.kind}
+        </p>
+        <h3>{item.title}</h3>
+        <p>{item.detail}</p>
+        {outcome && (
+          <a className="text-link" onClick={close} href={outcomeLink(outcome)}>
+            {"caseId" in outcome ? "Read the case study" : "View the public project"}{" "}
+            <Icon name="next" size={15} />
+          </a>
+        )}
       </div>
+      <NodeFeedback key={selected} topic={selected} title={item.label} />
+      <h4>{outcome ? "Related skills and concepts" : "Where it applies"}</h4>
+      {routes.map(({ outcome, skill, idea, reason }) => (
+        <div className="connection" key={outcome.id + "/" + skill}>
+          <div>
+            {[idea, skill, outcome.id]
+              .filter((id) => id !== selected)
+              .map((id) => (
+                <button key={id} data-kind={nodeInfo(id).kind} onClick={() => choose(id)}>
+                  {nodeInfo(id).label}
+                </button>
+              ))}
+          </div>
+          <p>{reason}</p>
+        </div>
+      ))}
+      {path && (
+        <>
+          <h4>Related qualifications</h4>
+          <div className="related-credentials">
+            {evidence(path).credentials.map((item) => (
+              <a key={item.id} href={"#" + item.id} onClick={close}>
+                {item.short}
+              </a>
+            ))}
+            <a href="#education" onClick={close}>
+              Education
+            </a>
+          </div>
+        </>
+      )}
     </>
   );
 }
@@ -228,75 +164,139 @@ function Evidence({ selected, choose, close }: {
 export function CapabilityMap() {
   const modal = useRef<HTMLDialogElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-  const [selected, select] = useState("");
   const mounted = useHydrated();
+  const [selected, setSelected] = useState<NodeId>();
   const [paused, pause] = useState(true);
-  const [ready, setReady] = useState(false);
-  const [expandedReady, setExpandedReady] = useState(false);
+  const [expanded, expand] = useState(false);
 
+  function inspect(id?: NodeId) {
+    setSelected(id);
+    expand(true);
+    if (!modal.current?.open) modal.current?.showModal();
+    modal.current?.scrollTo(0, 0);
+    panel.current?.scrollTo(0, 0);
+  }
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => pause(motion.matches);
     update();
     motion.addEventListener("change", update);
-    return () => motion.removeEventListener("change", update);
+    function deepLink() {
+      const id = location.hash.slice(5);
+      if (location.hash.startsWith("#map-") && isNode(id)) inspect(id);
+    }
+    deepLink();
+    window.addEventListener("hashchange", deepLink);
+    return () => {
+      motion.removeEventListener("change", update);
+      window.removeEventListener("hashchange", deepLink);
+    };
   }, []);
-
-  function choose(id: string) {
-    select(id);
-    if (!modal.current?.open) {
-      modal.current?.showModal();
-      modal.current?.scrollTo(0,0);
-    }
-    panel.current?.scrollTo(0,0);
-    if (panel.current && panel.current.getBoundingClientRect().top < 60) {
-      panel.current.scrollIntoView({ block: "start" });
-    }
+  function close() {
+    modal.current?.close();
   }
   const toggle = (
-    <button type="button" className="pause" aria-label={paused ? "Play animation" : "Pause animation"} onClick={() => pause(!paused)}>
-      <Icon name={paused ? "play" : "pause"} size={16}/>
+    <button
+      type="button"
+      className="pause"
+      aria-label={paused ? "Play animation" : "Pause animation"}
+      onClick={() => pause(!paused)}
+    >
+      <Icon name={paused ? "play" : "pause"} size={15} />
     </button>
   );
   return (
-    <div className="map" aria-label="Capability map" role="region">
-      <Graph choose={choose} paused={paused || !!selected} onReady={setReady}/>
-      {mounted && <div className="map-controls">
-        <button type="button" className="expand-map" aria-haspopup="dialog" onClick={() => choose("fabric")}>
-          <Icon name="expand" size={17}/>Explore the map
-        </button>
-        {ready && toggle}
-      </div>}
-      <dialog ref={modal} aria-labelledby="map-title" onClose={event => { if (!event.currentTarget.open) select(""); }}
-        onClick={event => { if (event.target === event.currentTarget) modal.current?.close(); }}>
+    <div className="map" aria-label="Explore knowledge, experience and outcomes" role="region">
+      <Graph paused={paused || expanded} choose={inspect} />
+      <div className="map-controls">
+        <Legend />
+        {mounted && (
+          <div className="explore-controls">
+            <button className="expand-map" aria-haspopup="dialog" onClick={() => inspect()}>
+              <Icon name="expand" size={18} />
+              Explore map
+            </button>
+            {toggle}
+          </div>
+        )}
+      </div>
+      <dialog
+        ref={modal}
+        aria-labelledby="map-title"
+        onClose={(event) => {
+          if (event.currentTarget.open) return;
+          setSelected(undefined);
+          expand(false);
+          if (location.hash.startsWith("#map-"))
+            history.replaceState(history.state, "", location.pathname + location.search);
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) close();
+        }}
+      >
         <div className="map-shell">
-          <header>
-            <h2 id="map-title">Capability map</h2>
-            {expandedReady && toggle}
-            <button type="button" className="pause" aria-label="Close map" onClick={() => modal.current?.close()}><Icon name="close"/></button>
+          <header className="map-header">
+            <h2 id="map-title" tabIndex={-1}>
+              Capability map
+            </h2>
+            <Search choose={inspect} />
+            {toggle}
+            <button className="pause close-map" aria-label="Close map" onClick={close}>
+              <Icon name="close" />
+            </button>
           </header>
-          {selected && <div className="explorer">
-            <div className="map-view">
-              <div className="map-legend"><span>Foundations</span><span>Skills</span><span>Work</span></div>
-              <Graph selected={selected} choose={choose} paused={paused} onReady={setExpandedReady}/>
-            </div>
-            <div className="map-panel" ref={panel}>
-              <select aria-label="Explore a business need" value="" onChange={event => choose(event.target.value)}>
-                <option disabled value="">Choose another path</option>
-                <optgroup label="Business needs">
-                  {paths.map(path => <option key={path.id} value={path.id}>{path.need}</option>)}
-                </optgroup>
-                <optgroup label="Foundations and work">
-                  {[...foundations, ...workAreas].map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
-                </optgroup>
-              </select>
-              <div aria-live="polite" aria-atomic="true">
-                <Evidence selected={selected} choose={choose} close={() => modal.current?.close()}/>
+          {expanded && (
+            <div className="explorer">
+              <div className="map-view">
+                <Graph selected={selected} expanded choose={inspect} paused={paused} />
+                <Legend />
+              </div>
+              <div className="map-panel" ref={panel}>
+                {selected ? (
+                  <>
+                    <button className="browse-nodes" onClick={() => inspect()}>
+                      <Icon name="previous" size={16} />
+                      All topics
+                    </button>
+                    <Details selected={selected} choose={inspect} close={close} />
+                  </>
+                ) : (
+                  <Directory choose={inspect} />
+                )}
               </div>
             </div>
-          </div>}
+          )}
         </div>
       </dialog>
     </div>
+  );
+}
+
+// Preserve direct links to the supporting work even without JavaScript.
+export function TopicIndex() {
+  const mounted = useHydrated();
+  return (
+    <details className="topic-index">
+      <summary>Browse the capability map by topic</summary>
+      <div>
+        {kinds.map((kind) => (
+          <section key={kind}>
+            <h3>{kind}</h3>
+            {nodeIds
+              .filter((id) => nodeInfo(id).kind === kind)
+              .map((id) => (
+                <a
+                  key={id}
+                  data-topic={id}
+                  href={mounted ? "#map-" + id : outcomeLink(connectionsFor(id)[0].outcome)}
+                  aria-haspopup={mounted ? "dialog" : undefined}
+                >
+                  {nodeInfo(id).label}
+                </a>
+              ))}
+          </section>
+        ))}
+      </div>
+    </details>
   );
 }

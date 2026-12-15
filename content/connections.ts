@@ -1,5 +1,5 @@
 import credentials from "@/profile/credentials.json";
-import { caseStudies, education, projects } from "./site";
+import { caseStudies, projects } from "./site";
 
 export const workAreas = [
   {
@@ -25,34 +25,9 @@ export const workAreas = [
   },
 ] as const;
 
-export const foundations = [
-  {
-    id: "waterloo",
-    label: "Waterloo",
-    title: "Mathematics, statistics and operations research",
-    href: "#waterloo",
-    detail: education.find(school => school.id === "waterloo")!.school,
-  },
-  {
-    id: "credentials",
-    label: "Certificates",
-    title: "Professional certificates",
-    href: "#credentials",
-    detail: "Data engineering, analytics, AI and machine learning operations",
-  },
-  {
-    id: "smith",
-    label: "Queen’s",
-    title: education.find(school => school.id === "smith")!.degree,
-    href: "#smith",
-    detail: "Smith School of Business at Queen’s University",
-  },
-] as const;
-
 type Path = {
   id: typeof caseStudies[number]["id"];
   label: string;
-  foundation: typeof foundations[number]["id"][];
   credentials: string[];
   area: typeof workAreas[number]["id"];
   need: string;
@@ -65,7 +40,6 @@ export const paths: Path[] = [
   {
     id: "forecast",
     label: "Data science",
-    foundation: ["waterloo", "credentials"],
     credentials: ["smith-mlops"],
     area: "decisions",
     need: "Plan inventory under uncertainty",
@@ -75,7 +49,6 @@ export const paths: Path[] = [
   {
     id: "commerce",
     label: "Analytics",
-    foundation: ["waterloo", "credentials"],
     credentials: ["fabric-analytics-engineer"],
     area: "decisions",
     need: "Trace a customer journey",
@@ -85,7 +58,6 @@ export const paths: Path[] = [
   {
     id: "fabric",
     label: "Architecture",
-    foundation: ["credentials", "smith"],
     credentials: ["fabric-analytics-engineer", "fabric-data-engineer"],
     area: "platforms",
     need: "Modernize a data platform",
@@ -96,7 +68,6 @@ export const paths: Path[] = [
   {
     id: "integration",
     label: "Data engineering",
-    foundation: ["credentials"],
     credentials: ["fabric-data-engineer", "azure-data-engineer"],
     area: "platforms",
     need: "Automate recurring reports",
@@ -106,7 +77,6 @@ export const paths: Path[] = [
   {
     id: "rag",
     label: "AI engineering",
-    foundation: ["smith", "credentials"],
     credentials: ["azure-ai-engineer"],
     area: "applied-ai",
     need: "Make AI answers verifiable",
@@ -117,7 +87,6 @@ export const paths: Path[] = [
   {
     id: "agent-skills",
     label: "AI agents",
-    foundation: ["smith", "credentials"],
     credentials: ["azure-ai-engineer", "smith-mlops"],
     area: "applied-ai",
     need: "Make agent work reviewable",
@@ -128,7 +97,7 @@ export const paths: Path[] = [
 ];
 
 export function connections(id: string) {
-  return paths.filter(path => [path.id, path.area, ...path.foundation].some(item => item === id));
+  return paths.filter(path => path.area === id);
 }
 
 export function evidence(path: Path) {

@@ -63,10 +63,8 @@ test("highlights and three work areas are employer-free and link to the six case
   const ids = ["fabric", "integration", "commerce", "forecast", "rag", "agent-skills"];
   for (const id of ids) {
     assert.ok(work.includes('href="/work/' + id + '"'), id);
-    assert.ok(intro.includes('data-node="' + id + '"'), id);
   }
   for (const id of ["smith","waterloo","credentials","decisions","platforms","applied-ai"]) {
-    assert.ok(intro.includes('href="#' + id + '"'), id);
     assert.ok(html.includes('id="' + id + '"'), id);
   }
   assert.match(html, /<h3>Enercare<\/h3>/);
@@ -82,7 +80,8 @@ test("five featured credentials agree with the visible profile and verification 
   assert.deepEqual(checkSurface(config, { expects: ["certifications"] }, visible).failures, []);
   assert.equal(person.hasCredential.length, 5);
   assert.equal(config.certifications.filter(item => item.url).length, 3);
-  assert.equal(person.knowsAbout.length, 6);
+  assert.equal(person.knowsAbout.length, 37);
+  for (const topic of person.knowsAbout) assert.ok(visible.includes(normalize(topic)), topic);
   for (const item of config.certifications) {
     const record = person.hasCredential.find(credential => credential.name === item.title);
     assert.ok(record, item.id);
@@ -252,4 +251,53 @@ test("missing pages and unknown case and note slugs return a useful 404", async 
 test("the Worker build retains the existing Sites manifest", async () => {
   const manifest = file => readFile(new URL(file, projectRoot), "utf8");
   assert.equal(await manifest("dist/.openai/hosting.json"), await manifest(".openai/hosting.json"));
+  assert.equal(JSON.parse(await manifest(".openai/hosting.json")).d1, "DB");
+  for (const sql of ["0000_node_feedback.sql","0001_reports.sql","0002_endorsement_reports.sql"]) {
+    assert.equal(await manifest("dist/.openai/drizzle/" + sql), await manifest("drizzle/" + sql));
+  }
+});
+
+test("one connected graph and its full subject index are visible without JavaScript", async () => {
+  const html = (await (await render()).text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  const nodes = [...html.matchAll(/data-node="([^"]+)" data-type="([^"]+)"/g)];
+  assert.equal(nodes.length, 47);
+  const vertices = new Map(nodes.map(([,id,kind]) => [id,kind]));
+  assert.equal(vertices.size, nodes.length);
+  for (const [kind,count] of Object.entries({ Knowledge:12, Experience:25, Outcome:10 })) {
+    assert.equal(nodes.filter(node => node[2] === kind).length,count);
+  }
+  const adjacency = new Map([...vertices.keys()].map(id => [id,new Set()]));
+  for (const [,from,to] of html.matchAll(/data-from="([^"]+)" data-to="([^"]+)"/g)) {
+    assert.notEqual(vertices.get(from),vertices.get(to));
+    assert.ok(!adjacency.get(from).has(to), "Duplicate relationship");
+    adjacency.get(from).add(to);
+    adjacency.get(to).add(from);
+  }
+  const connected = new Set(["graph-theory"]);
+  for (const id of connected) for (const other of adjacency.get(id)) connected.add(other);
+  assert.equal(connected.size, vertices.size);
+  for (const id of ["power-bi","metadata-pipelines","data-lineage","platform-savings","reporting-time"]) {
+    assert.ok(adjacency.get("graph-theory").has(id),id);
+  }
+  const index = html.match(/class="topic-index">([\s\S]*?)<\/details>/)[1];
+  const links = [...index.matchAll(/data-topic="([^"]+)" href="([^"]+)"/g)];
+  assert.equal(links.length, 47);
+  assert.deepEqual(new Set(links.map(match => match[1])), new Set(vertices.keys()));
+  assert.doesNotMatch(index, /Queen|Waterloo|Certificate|Degree/i);
+  for (const [, , href] of links) {
+    if (href.startsWith("#")) assert.ok(html.includes('id="' + href.slice(1) + '"'), href);
+    else assert.ok(readingPaths.includes(href), href);
+  }
+  for (const term of ["Graph theory", "Game theory", "Markov chains", "Apache Spark", "MLOps", "SOLID principles", "Metadata-driven pipelines", "Nielsen’s heuristics"]) {
+    assert.ok(index.includes(term), term);
+  }
+});
+
+test("the review screen stays out of search and contains no visitor records", async () => {
+  const response = await render("/moderate");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /name="robots" content="noindex,? ?nofollow"/);
+  assert.match(html, /Owner review key/);
+  assert.doesNotMatch(html, /FEEDBACK_REVIEW_KEY|feedback_reports|node_feedback/);
 });

@@ -11,14 +11,17 @@ const { d1, r2 } = hostingConfig;
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 
-const localBindingConfig = {
+// Sites replaces its own placeholder at publication. Direct Cloudflare builds
+// can supply the ID of the existing database assigned to the profile.
+const bindingConfig = (command: "serve" | "build") => ({
   main: "./worker/index.ts",
   d1_databases: d1
     ? [
         {
           binding: d1,
           database_name: "site-creator-d1",
-          database_id: SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
+          database_id: (command === "build" && process.env.PROFILE_D1_DATABASE_ID)
+            || SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
         },
       ]
     : [],
@@ -30,7 +33,7 @@ const localBindingConfig = {
         },
       ]
     : [],
-};
+});
 
 export default defineConfig(async ({ command }) => {
   // Keep Wrangler and Miniflare state project-local. These are non-secret tool
@@ -53,8 +56,8 @@ export default defineConfig(async ({ command }) => {
         viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] },
         // The pinned local workerd predates the production compatibility date.
         config: command === "serve"
-          ? { ...localBindingConfig, compatibility_date: "2026-05-15" }
-          : localBindingConfig,
+          ? { ...bindingConfig(command), compatibility_date: "2026-05-15" }
+          : bindingConfig(command),
       }),
     ],
   };

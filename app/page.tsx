@@ -3,7 +3,7 @@ import {
 } from "@/content/site";
 import certificates from "@/profile/credentials.json";
 import { Icon } from "./icons";
-import { CapabilityMap } from "./capability-map";
+import { CapabilityMap, TopicIndex } from "./capability-map";
 import { connections, evidence, workAreas } from "@/content/connections";
 import { NoteLinks } from "./reading";
 import { Highlights, Perspectives } from "./profile-shell";
@@ -69,6 +69,7 @@ function SelectedWork() {
           </article>
         ))}
       </div>
+      <TopicIndex/>
     </section>
   );
 }

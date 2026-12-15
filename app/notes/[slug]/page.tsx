@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { notes } from "@/content/site";
 import { Byline, Related, Sections } from "@/app/reading";
@@ -25,7 +26,7 @@ export default async function NotePage(props: Props) {
   return (
     <main id="main" className="reading container">
       <ReadingData path={`/notes/${note.slug}`} title={note.title} description={note.excerpt} type="BlogPosting" modified={note.modified} />
-      <a className="text-link" href="/notes">All field notes</a>
+      <Link className="text-link" href="/notes">All field notes</Link>
       <article>
         <header>
           <h1>{note.title}</h1><p>{note.excerpt}</p>

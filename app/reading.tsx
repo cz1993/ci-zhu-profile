@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { caseStudies, notes, profile } from "@/content/site";
 import { Icon } from "./icons";
 
@@ -23,7 +24,7 @@ export function NoteLinks({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }
 export function Byline({ note }: { note?: typeof notes[number] }) {
   return (
     <p className="byline">
-      <a href="/#experience"><img src="/ci-zhu-portrait.webp" alt="" width="34" height="34" />{profile.name}</a>
+      <Link href="/#experience"><img src="/ci-zhu-portrait.webp" alt="" width="34" height="34" />{profile.name}</Link>
       {note && <span><NoteDate date={note.date}/> · Updated <NoteDate date={note.modified}/></span>}
     </p>
   );
