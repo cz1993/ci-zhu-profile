@@ -139,9 +139,12 @@ was used on a project unless that information is documented.
 
 `app/network.ts` contains positions, projection and label placement. `app/graph.tsx`
 handles rotation, zoom and keyboard navigation. Visitors can start with any
-node and inspect its connections in `app/capability-map.tsx`. Color and shape
-identify the three types. With JavaScript disabled, the SVG and topic index
-link to the underlying work. The map starts paused with reduced motion.
+node and inspect its connections in `app/capability-map.tsx`. Each triangle joins
+a cyan sphere (knowledge), a pink cube (experience) and a gold octahedron
+(outcome). Outcomes have twice the base diameter. Keep the result name on
+the graph and put figures, scope and qualifications in its searchable details.
+With JavaScript disabled, the SVG and topic index link to the underlying
+work. The map starts paused with reduced motion.
 
 For browser checks, use the arrows and Enter on a node. Search for graph
 theory and follow paths to several outcomes. Verify rotation, zoom, reset,

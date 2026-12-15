@@ -7,6 +7,7 @@ import { Icon } from "./icons";
 import { useHydrated } from "./use-hydrated";
 import { NodeFeedback } from "./node-feedback";
 import { Graph } from "./graph";
+import { NetworkSymbols, NodeMark } from "./network-symbols";
 
 const kinds = ["Knowledge", "Experience", "Outcome"] as const;
 function Legend() {
@@ -14,6 +15,7 @@ function Legend() {
     <div className="graph-legend" aria-label="Types of nodes">
       {kinds.map((kind) => (
         <span key={kind} data-kind={kind}>
+          <NodeMark kind={kind} />
           {kind}
         </span>
       ))}
@@ -27,7 +29,8 @@ function Search({ choose }: { choose: (id: NodeId) => void }) {
   const results = term
     ? nodeIds.filter((id) => {
         const n = nodeInfo(id);
-        return (n.title + " " + n.label + " " + n.kind + " " + id).toLowerCase().includes(term);
+        const text = [n.title, n.label, n.kind, id, n.kind === "Outcome" ? n.detail : ""];
+        return text.join(" ").toLowerCase().includes(term);
       })
     : [];
   function pick(id: NodeId) {
@@ -71,6 +74,29 @@ function Search({ choose }: { choose: (id: NodeId) => void }) {
   );
 }
 
+function ColorKey() {
+  return (
+    <details className="color-key">
+      <summary>Why three colors?</summary>
+      <p>
+        Each triangle connects a concept, a practice and an outcome. Each corner touches both others, so it needs
+        its own color. Those three colors work across the whole map.
+      </p>
+      <ul>
+        <li>
+          <i />A concept behind a practice
+        </li>
+        <li>
+          <i />A practice related to a result
+        </li>
+        <li>
+          <i />A way to think about the result
+        </li>
+      </ul>
+    </details>
+  );
+}
+
 function Directory({ choose }: { choose: (id: NodeId) => void }) {
   return (
     <div className="directory">
@@ -79,6 +105,7 @@ function Directory({ choose }: { choose: (id: NodeId) => void }) {
       <p>
         Pick a result to see the ideas and tools behind it. Or start with a skill and follow it across projects.
       </p>
+      <ColorKey />
       {[...kinds].reverse().map((kind) => {
         const ids = nodeIds.filter((id) => nodeInfo(id).kind === kind);
         return (
@@ -126,6 +153,7 @@ function Details({
           </a>
         )}
       </div>
+      {selected === "graph-theory" && <ColorKey />}
       <NodeFeedback key={selected} topic={selected} title={item.label} />
       <h4>{outcome ? "Related skills and concepts" : "Where it applies"}</h4>
       {routes.map(({ outcome, skill, idea, reason }) => (
@@ -207,6 +235,7 @@ export function CapabilityMap() {
   );
   return (
     <div className="map" aria-label="Explore knowledge, experience and outcomes" role="region">
+      <NetworkSymbols />
       <Graph paused={paused || expanded} choose={inspect} />
       <div className="map-controls">
         <Legend />

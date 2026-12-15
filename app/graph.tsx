@@ -9,6 +9,7 @@ import {
   firstLabels,
   home,
   nodes,
+  markerScale,
   placeLabels,
   project,
   type Camera,
@@ -16,15 +17,7 @@ import {
 import { useHydrated } from "./use-hydrated";
 import { FeedbackPreview } from "./node-feedback";
 import { Icon } from "./icons";
-
-const shortLabels: Partial<Record<NodeId, string>> = {
-  "ms-fabric": "Fabric",
-  "reporting-time": "≈60 h/week",
-  "release-time": "30% shorter cycles",
-  "platform-savings": "10–15% saved",
-  "agent-workflows": "AI agents",
-  "service-evidence": "Cited answers",
-};
+import { NodeMark } from "./network-symbols";
 
 type GraphProps = {
   paused: boolean;
@@ -57,6 +50,7 @@ function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId) {
     const g = canvas.getContext("2d");
     const markers = Array.from(box.querySelectorAll<HTMLElement>(".vertex"));
     const labels = markers.map((el) => el.querySelector("span")!);
+    const symbols = markers.map((el) => el.querySelector("i")!);
     const view = state.current;
     let camera = { ...home },
       width = 0,
@@ -96,13 +90,13 @@ function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId) {
       }
       const points = nodes.map((n) => project(n.position, angle, width, height));
       if (refreshLabels) {
-        placeLabels(labels, points, view.active, width, height, camera.zoom);
+        placeLabels(labels, symbols, points, view.active, width, height, camera.zoom);
         refreshLabels = false;
       }
       markers.forEach((el, i) => {
         const { x, y, z } = points[i];
         el.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0)";
-        el.style.setProperty("--scale", String((1 + z / 155).toFixed(2)));
+        el.style.setProperty("--scale", markerScale(z, camera.zoom).toFixed(3));
       });
       if (g) drawNetwork(g, points, view.active, time);
       if (moving) frame = requestAnimationFrame(paint);
@@ -223,20 +217,29 @@ export function Graph({ paused, expanded, selected, choose }: GraphProps) {
         <canvas aria-hidden="true" />
         {!hydrated && (
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            {edges.map(({ from, to }) => (
-              <line
-                key={from + "-" + to}
-                data-from={nodes[from].id}
-                data-to={nodes[to].id}
-                x1={nodes[from].position[0]}
-                y1={nodes[from].position[1]}
-                x2={nodes[to].position[0]}
-                y2={nodes[to].position[1]}
-                stroke="#789cc9"
-                opacity=".45"
-                vectorEffect="non-scaling-stroke"
-              />
-            ))}
+            {edges.map(({ from, to, style }) => {
+              const ends = {
+                x1: nodes[from].position[0],
+                y1: nodes[from].position[1],
+                x2: nodes[to].position[0],
+                y2: nodes[to].position[1],
+                vectorEffect: "non-scaling-stroke",
+              };
+              return (
+                <g key={from + "-" + to} opacity={style === "dashed" ? ".4" : ".75"}>
+                  <line
+                    {...ends}
+                    data-from={nodes[from].id}
+                    data-to={nodes[to].id}
+                    data-edge={style}
+                    stroke="#95d2fd"
+                    strokeWidth={style === "double" ? 3 : 1}
+                    strokeDasharray={style === "dashed" ? "4 5" : undefined}
+                  />
+                  {style === "double" && <line {...ends} stroke="#0b2039" strokeWidth="1.3" />}
+                </g>
+              );
+            })}
           </svg>
         )}
         {nodes.map(({ id, label, position, kind }, i) => (
@@ -255,8 +258,8 @@ export function Graph({ paused, expanded, selected, choose }: GraphProps) {
             data-dim={(active && !linked.has(id)) || undefined}
             data-featured={firstLabels.has(id) || undefined}
             style={{ "--tone": colors[kind], "--u": position[0] + "%", "--v": position[1] + "%" } as CSSProperties}
-            onPointerEnter={(e) => {
-              if (e.pointerType === "mouse") preview(e.currentTarget, id);
+            onPointerMove={(e) => {
+              if (e.pointerType === "mouse" && hover?.id !== id) preview(e.currentTarget, id);
             }}
             onPointerLeave={() => setHover(undefined)}
             onFocus={(e) => {
@@ -288,8 +291,10 @@ export function Graph({ paused, expanded, selected, choose }: GraphProps) {
               }
             }}
           >
-            <i aria-hidden="true" />
-            <span data-compact={shortLabels[id]}>{label}</span>
+            <i aria-hidden="true">
+              <NodeMark kind={kind} />
+            </i>
+            <span>{label}</span>
           </a>
         ))}
         {hover && (

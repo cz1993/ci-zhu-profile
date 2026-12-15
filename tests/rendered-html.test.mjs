@@ -57,7 +57,7 @@ test("highlights and three work areas are employer-free and link to the six case
   const intro = html.slice(html.indexOf('class="hero"'), html.indexOf('id="experience"'));
   assert.doesNotMatch(intro, employers);
   assert.match(intro, /About 600 legacy licences retired/);
-  assert.match(intro, /Across six product managers/);
+  assert.match(intro, /Estimate across six product managers/);
   const work = intro.slice(intro.indexOf('id="work"'));
   assert.equal(work.match(/<article\b/g)?.length, 3);
   const ids = ["fabric", "integration", "commerce", "forecast", "rag", "agent-skills"];
@@ -279,6 +279,8 @@ test("one connected graph and its full subject index are visible without JavaScr
   for (const id of ["power-bi","metadata-pipelines","data-lineage","platform-savings","reporting-time"]) {
     assert.ok(adjacency.get("graph-theory").has(id),id);
   }
+  // This triangle requires three colors. The edge checks above show that three suffice.
+  assert.ok(adjacency.get("power-bi").has("platform-savings"));
   const index = html.match(/class="topic-index">([\s\S]*?)<\/details>/)[1];
   const links = [...index.matchAll(/data-topic="([^"]+)" href="([^"]+)"/g)];
   assert.equal(links.length, 47);
@@ -290,6 +292,38 @@ test("one connected graph and its full subject index are visible without JavaScr
   }
   for (const term of ["Graph theory", "Game theory", "Markov chains", "Apache Spark", "MLOps", "SOLID principles", "Metadata-driven pipelines", "Nielsen’s heuristics"]) {
     assert.ok(index.includes(term), term);
+  }
+});
+
+test("node shapes, relationship lines and outcome names agree with the three-color key", async () => {
+  const html = (await (await render()).text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  const types = new Map();
+  const outcomes = new Map();
+  for (const [, id, kind, body] of html.matchAll(/data-node="([^"]+)" data-type="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+    types.set(id, kind);
+    assert.ok(html.includes('<symbol id="net-' + kind + '"'), kind);
+    assert.ok(body.includes('href="#net-' + kind + '"'), id);
+    if (kind === "Outcome") {
+      const label = body.match(/<span>([^<]+)<\/span>/)?.[1];
+      assert.ok(label, id);
+      assert.doesNotMatch(label, /[≈=%\d]/, id);
+      outcomes.set(id, label);
+    }
+  }
+  assert.equal(types.size, 47);
+  assert.equal(outcomes.size, 10);
+  assert.equal(outcomes.get("platform-savings"), "Lower platform costs");
+  assert.equal(outcomes.get("reporting-time"), "Less manual reporting");
+  assert.equal(outcomes.get("release-time"), "Faster deployments");
+  const styles = {
+    "Knowledge-Experience": "solid",
+    "Experience-Outcome": "double",
+    "Knowledge-Outcome": "dashed",
+  };
+  const edges = [...html.matchAll(/data-from="([^"]+)" data-to="([^"]+)" data-edge="(\w+)"/g)];
+  assert.equal(edges.length, 88);
+  for (const [, from, to, style] of edges) {
+    assert.equal(style, styles[types.get(from) + "-" + types.get(to)], from + " → " + to);
   }
 });
 

@@ -6,7 +6,7 @@ export const knowledge = {
   ],
   "graph-theory": [
     "Graph theory",
-    "Represent objects as vertices and relationships as edges. Traversing them reveals dependencies, paths and the impact of a change.",
+    "A graph shows how things connect. Follow the links from a data model to its reports to see who might be affected when a definition changes.",
   ],
   "relational-algebra": [
     "Relational algebra",
@@ -164,7 +164,7 @@ type OutcomeSpec = {
 export const outcomes = [
   {
     id: "platform-savings",
-    label: "10–15% lower costs",
+    label: "Lower platform costs",
     title: "Lower data platform costs",
     caseId: "fabric",
     detail:
@@ -189,11 +189,11 @@ export const outcomes = [
   },
   {
     id: "reporting-time",
-    label: "≈60 hrs saved weekly",
+    label: "Less manual reporting",
     title: "More time for product decisions",
     caseId: "integration",
     detail:
-      "I connected 20+ systems and automated recurring reports. I estimate that six product managers recovered about 60 hours a week in total.",
+      "I automated recurring reports across more than 20 systems. I estimate this saved six product managers about 60 hours a week between them.",
     links: [
       [
         "pipelines",
@@ -214,7 +214,7 @@ export const outcomes = [
   },
   {
     id: "inventory-planning",
-    label: "Inventory planning",
+    label: "Planning for shortages",
     title: "Weighing shortages against excess stock",
     caseId: "forecast",
     detail:
@@ -239,8 +239,8 @@ export const outcomes = [
   },
   {
     id: "service-evidence",
-    label: "Verifiable answers",
-    title: "A service pilot with source checks",
+    label: "Answers with sources",
+    title: "Service answers that staff could verify",
     caseId: "rag",
     detail:
       "Representatives could inspect campaign, product and process information before using a suggested answer. The workflow was tested as a pilot with human review.",
@@ -256,11 +256,11 @@ export const outcomes = [
   },
   {
     id: "release-time",
-    label: "30% shorter cycles",
+    label: "Faster deployments",
     title: "Shorter deployment cycles",
     caseId: "agent-skills",
     detail:
-      "I reported 30% shorter deployment cycles after introducing Azure DevOps pipelines and a standard release process. This result predates the agent work.",
+      "Deployment cycles were 30% shorter after I introduced Azure DevOps pipelines and standardized releases. This improvement came before my work on AI agents.",
     links: [
       ["azure-devops", "systems", "One release process connected request, review and deployment."],
       ["release-controls", "logic", "Explicit conditions make the release decision repeatable."],
@@ -273,7 +273,7 @@ export const outcomes = [
   },
   {
     id: "purchase-journey",
-    label: "Purchase journeys",
+    label: "From campaign to sale",
     title: "From campaign to payment",
     caseId: "commerce",
     detail:
@@ -294,7 +294,7 @@ export const outcomes = [
   },
   {
     id: "source-provenance",
-    label: "Traceable notes",
+    label: "Traceable summaries",
     title: "MirrorArc · Trace a summary to its source",
     projectId: "mirrorarc",
     detail:
@@ -315,7 +315,7 @@ export const outcomes = [
   },
   {
     id: "metric-impact",
-    label: "Metric dependencies",
+    label: "Impact of KPI changes",
     title: "MetricGraph · Check the impact of a change",
     projectId: "metricgraph",
     detail:
@@ -340,7 +340,7 @@ export const outcomes = [
   },
   {
     id: "agent-review",
-    label: "Reviewable AI work",
+    label: "Checks on AI work",
     title: "VCRS · Review AI-assisted changes",
     projectId: "vcrs",
     detail:
@@ -361,7 +361,7 @@ export const outcomes = [
   },
   {
     id: "fabric-transition",
-    label: "Reporting continuity",
+    label: "Reports during migration",
     title: "Move reporting in stages",
     caseId: "fabric",
     detail:

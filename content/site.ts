@@ -49,9 +49,9 @@ export const proof = [
   },
   {
     id: "hours",
-    value: "≈60 hrs",
+    value: "60 hours",
     label: "Saved each week on reporting",
-    context: "Across six product managers",
+    context: "Estimate across six product managers",
     href: "/work/integration"
   },
   {
