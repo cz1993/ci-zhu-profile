@@ -244,16 +244,20 @@ export function Graph({ paused, expanded, selected, path, choose, spotlight, adv
   const hydrated = useHydrated();
   const tipId = useId();
   const [hover, setHover] = useState<{ id: NodeId; left: boolean; top: boolean }>();
+  // Escape dismisses the tooltip. The keyboard still owns this tab stop
+  // and keeps the camera still until focus actually leaves the node.
+  const [keyboardNode, setKeyboardNode] = useState<NodeId>();
+  const reading = hover?.id ?? (spotlight && keyboardNode);
   // Reading a lit node must not replace its label or move it out from under
   // the pointer. Dimmed nodes can still preview their own neighbourhood.
   const withinGroup =
     spotlight &&
-    hover &&
-    connectionsFor(spotlight).some(({ outcome, skill, idea }) => [outcome.id, skill, idea].includes(hover.id));
-  const active = withinGroup ? spotlight : (hover?.id ?? selected ?? spotlight);
+    reading &&
+    connectionsFor(spotlight).some(({ outcome, skill, idea }) => [outcome.id, skill, idea].includes(reading));
+  const active = withinGroup ? spotlight : (reading ?? selected ?? spotlight);
   const route = hover ? undefined : path;
   const { wrap, zoom, changeZoom } = useGraphCamera(
-    paused || !!hover,
+    paused || !!hover || !!keyboardNode,
     active,
     selected,
     route,
@@ -275,7 +279,7 @@ export function Graph({ paused, expanded, selected, path, choose, spotlight, adv
       top: rect.y + rect.height / 2 > box.y + box.height / 2,
     });
   }
-  const current = hover?.id ?? selected ?? spotlight ?? "graph-theory";
+  const current = keyboardNode ?? hover?.id ?? selected ?? spotlight ?? "graph-theory";
   return (
     <>
       <div
@@ -339,9 +343,15 @@ export function Graph({ paused, expanded, selected, path, choose, spotlight, adv
             }}
             onPointerLeave={() => setHover(undefined)}
             onFocus={(e) => {
-              if (e.currentTarget.matches(":focus-visible")) preview(e.currentTarget, id);
+              if (e.currentTarget.matches(":focus-visible")) {
+                setKeyboardNode(id);
+                preview(e.currentTarget, id);
+              }
             }}
-            onBlur={() => setHover(undefined)}
+            onBlur={() => {
+              setKeyboardNode(undefined);
+              setHover(undefined);
+            }}
             onClick={(e) => {
               if (e.ctrlKey || e.metaKey || e.shiftKey) return;
               e.preventDefault();

@@ -172,10 +172,13 @@ canvas. Switching themes preserves the camera, selection and comment draft.
 
 For browser checks, verify the spotlight wraps in both directions and holds
 while reading a node. Scroll down and back up through the diagrams with motion
-enabled, then repeat with reduced motion. Use the arrows and Enter on a node. Search for graph
-theory and follow paths to several outcomes. Verify rotation, zoom, reset,
-Escape, mobile touch targets and the topic index. In a disposable database,
-post from one browser and check hover, reporting and ownership from another.
+enabled, then repeat with reduced motion. Focus a node with the keyboard and
+press Escape. The tooltip should close and the node should stay in place for
+more than six seconds. Tab away and verify the tour resumes. Use the arrows
+and Enter on a node. Search for graph theory and follow paths to several
+outcomes. Verify rotation, zoom, reset, Escape, mobile touch targets and the
+topic index. In a disposable database, post from one browser and check hover,
+reporting and ownership from another.
 
 The facts behind the profile, and a check that the site and other profile
 surfaces still agree with them, are in [`profile/`](profile/README.md). Run
