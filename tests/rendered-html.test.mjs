@@ -384,6 +384,13 @@ test("VibeRoll follows VCRS and links to the installed game and public repositor
   assert.match(html, /data-topic="island-discoveries" href="#viberoll"/);
 });
 
+test("VibeRoll opts into profile navigation before the external stylesheet loads", async () => {
+  const html = await readFile(new URL("dist/client/viberoll/index.html", projectRoot), "utf8");
+  const head = html.split("</head>")[0].split(/<link[^>]+rel="stylesheet"/)[0];
+  // Chrome can decide whether to transition before the first stylesheet has arrived.
+  assert.match(head, /<style>\s*@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{\s*@view-transition\s*\{\s*navigation:\s*auto/);
+});
+
 test("the Worker ships the full game at its own path and keeps saves on the canonical host", async () => {
   const game = new URL("dist/client/viberoll/", projectRoot);
   const release = new URL("node_modules/viberoll-web/site/", projectRoot);
