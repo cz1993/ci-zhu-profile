@@ -353,6 +353,45 @@ test("the Worker build retains the existing Sites manifest", async () => {
   }
 });
 
+test("the initial spotlight contains only the outcome and its connected techniques and knowledge", async () => {
+  const html = (await (await render()).text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  const focus = html.match(/data-spotlight="([^"]+)"/)[1];
+  assert.equal(focus, "platform-savings");
+  const related = new Set([focus]);
+  for (const [, a, b] of html.matchAll(/data-from="([^"]+)" data-to="([^"]+)"/g)) {
+    if (a === focus || b === focus) related.add(a === focus ? b : a);
+  }
+  const vertices = [...html.matchAll(/data-node="([^"]+)" data-type="([^"]+)"([^>]*)>/g)];
+  const visible = vertices.filter(([, , , attrs]) => !attrs.includes("data-dim"));
+  assert.deepEqual(new Set(visible.map(([, id]) => id)), related);
+  assert.equal(visible.filter(([, , type]) => type === "Outcome").length, 1);
+  assert.equal(visible.filter(([, , type]) => type === "Knowledge").length, 3);
+  assert.equal(visible.filter(([, , type]) => type === "Experience").length, 3);
+  assert.deepEqual(vertices.filter(([, , , attrs]) => attrs.includes("data-lit")).map(([, id]) => id), [focus]);
+});
+
+test("work and project drawings include text alternatives and reproduce the case data", async () => {
+  const html = (await (await render()).text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  const work = html.slice(html.indexOf('id="work"'), html.indexOf('id="experience"'));
+  const projects = html.slice(html.indexOf('id="projects"'), html.indexOf('id="now"'));
+  for (const section of [work, projects]) {
+    const drawings = [...section.matchAll(/<svg class="drawing"([^>]*)>/g)];
+    assert.equal(drawings.length, 3);
+    for (const [, attributes] of drawings) {
+      assert.match(attributes, /role="img"/);
+      assert.match(attributes, /aria-label="[^"]+"/);
+    }
+  }
+  assert.match(work, /20\+ sources/);
+  assert.equal(work.match(/class="agent-unit"/g).length, 8);
+  const dots = [...work.matchAll(/data-share="(\d+)"[\s\S]*?class="fill-share"[^>]*>([\s\S]*?)<\/g>/g)];
+  const study = await (await render("/work/map-intelligence")).text();
+  const bars = [...study.matchAll(/class="comparison-track"[^>]*><div style="width:(\d+)%/g)];
+  assert.deepEqual(dots.map(([, percent]) => percent), bars.map(([, percent]) => percent));
+  assert.equal(dots.length, 2);
+  for (const [, percent, group] of dots) assert.equal(group.match(/<circle /g).length, Number(percent));
+});
+
 test("one connected graph and its full subject index are visible without JavaScript", async () => {
   const html = (await (await render()).text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
   const nodes = [...html.matchAll(/data-node="([^"]+)" data-type="([^"]+)"/g)];

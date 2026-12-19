@@ -12,7 +12,7 @@ export const workAreas = [
     id: "decisions",
     label: "Decisions",
     title: "Decision science",
-    summary: "Which retailer needs more stock? Which exceptions should a reviewer check first? I use forecasts and risk rankings to guide both decisions.",
+    summary: "In a four-week backtest of minimum advertised price (MAP) data, reviewing the riskiest 10% of retailer–product pairs would have caught 35% of new exceptions, 3.5× the share expected at random.",
   },
   {
     id: "applied-ai",

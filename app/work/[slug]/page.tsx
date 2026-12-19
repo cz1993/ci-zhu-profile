@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { caseStudies, notes, workSection } from "@/content/site";
 import { caseDetails } from "@/content/case-details";
+import { Comparison } from "@/app/comparison";
 import { Byline, Related, Sections } from "@/app/reading";
 import { pageMetadata, ReadingData } from "@/app/search";
 
@@ -37,17 +38,7 @@ export default async function CasePage(props: Props) {
         <section className="result" id={"resultId" in item ? item.resultId : undefined}>
           <h2>Outcome</h2><p>{item.outcome}</p>
           {"comparison" in item && (
-            <figure className="comparison">
-              <figcaption>{item.comparison.caption}</figcaption>
-              {item.comparison.rows.map(row => (
-                <div key={row.label}>
-                  <span>{row.label}</span><strong>{row.percent}%</strong>
-                  <div className="comparison-track" aria-hidden="true">
-                    <div style={{ width: row.percent + "%" }}/>
-                  </div>
-                </div>
-              ))}
-            </figure>
+            <Comparison {...item.comparison}/>
           )}
         </section>
         <Sections sections={caseDetails[item.id]}/>

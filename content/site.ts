@@ -105,14 +105,28 @@ export const audienceModes = [
     headline: "One definition across dashboards",
     description: "I use metadata to bring new sources into Azure Data Factory and Fabric. A shared model cut conflicting and duplicate dashboard measures by 70%.",
     href: "/work/integration#shared-measures",
-    link: "How the model works"
+    link: "How the model works",
+    comparison: {
+      caption: "Conflicting or duplicate dashboard measures",
+      rows: [
+        { label: "Before the shared model", percent: 100 },
+        { label: "After the shared model", percent: 30 },
+      ]
+    }
   },
   {
     label: "Business",
     headline: "From raw data to a decision",
     description: "I automated recurring reports for six product managers. I estimate that the time from raw data to a decision fell by 90%.",
     href: "/work/integration#reporting",
-    link: "Read the automation case"
+    link: "Read the automation case",
+    comparison: {
+      caption: "Time from raw data to a decision",
+      rows: [
+        { label: "Before automation", percent: 100 },
+        { label: "After automation (estimated)", percent: 10 },
+      ]
+    }
   }
 ];
 

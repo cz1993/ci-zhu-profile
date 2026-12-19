@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   connectionsFor,
   isKnowledge,
@@ -8,6 +8,7 @@ import {
   nodeIds,
   nodeInfo,
   outcomeLink,
+  outcomes,
   topicLink,
   type NodeId,
 } from "@/content/universe";
@@ -283,12 +284,63 @@ function SearchExample({ method, change }: { method?: Method; change: (next?: Me
   );
 }
 
+// Keep the guided view separate from the visitor's selection and feedback.
+function OutcomeTour({ paused, inspect }: { paused: boolean; inspect: (id: NodeId) => void }) {
+  const [index, setIndex] = useState(0);
+  const [reading, setReading] = useState(false);
+  const next = useCallback(() => setIndex((i) => (i + 1) % outcomes.length), []);
+  const current = outcomes[index];
+  const mounted = useHydrated();
+  return (
+    <>
+      <div className="drawing-caption">
+        <span>Capability map</span>
+        <span className="sr-only">
+          {nodeIds.length} nodes · {edges.length} links
+        </span>
+        {mounted && (
+          <div
+            className="tour-controls"
+            role="group"
+            aria-label="Browse outcomes"
+            onFocus={(e) => setReading(e.target.matches(":focus-visible"))}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) setReading(false);
+            }}
+          >
+            <button
+              aria-label="Previous outcome"
+              onClick={() => setIndex((i) => (i + outcomes.length - 1) % outcomes.length)}
+            >
+              <Icon name="previous" size={18} />
+            </button>
+            <button className="tour-title" aria-haspopup="dialog" onClick={() => inspect(current.id)}>
+              <span aria-live={reading ? "polite" : "off"}>
+                <span key={current.id}>{current.label}</span>
+              </span>
+            </button>
+            <button aria-label="Next outcome" onClick={next}>
+              <Icon name="next" size={18} />
+            </button>
+          </div>
+        )}
+        <span className="tour-index" aria-hidden="true">
+          {String(index + 1).padStart(2, "0")} / {outcomes.length}
+        </span>
+      </div>
+      <Graph paused={paused || reading} spotlight={current.id} advance={next} choose={inspect} />
+    </>
+  );
+}
+
 export function CapabilityMap() {
   const modal = useRef<HTMLDialogElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const mounted = useHydrated();
   const [selected, setSelected] = useState<NodeId>();
-  const [paused, pause] = useState(true);
+  const [motionPreference, setMotionPreference] = useState(true);
+  const [manualPause, pause] = useState<boolean>();
+  const paused = manualPause ?? motionPreference;
   const [expanded, expand] = useState(false);
   const [method, setMethod] = useState<Method>();
 
@@ -306,7 +358,10 @@ export function CapabilityMap() {
   }
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => pause(motion.matches);
+    const update = () => {
+      setMotionPreference(motion.matches);
+      if (motion.matches) pause((current) => (current === false ? undefined : current));
+    };
     update();
     motion.addEventListener("change", update);
     function deepLink() {
@@ -336,13 +391,7 @@ export function CapabilityMap() {
   return (
     <div className="map" aria-label="Explore knowledge, experience and outcomes" role="region">
       <NetworkSymbols />
-      <div className="drawing-caption">
-        <span>Capability map</span>
-        <span>
-          {nodeIds.length} nodes · {edges.length} links
-        </span>
-      </div>
-      <Graph paused={paused || expanded} choose={inspect} />
+      <OutcomeTour paused={paused || expanded} inspect={inspect} />
       <div className="map-controls">
         <Legend />
         {mounted && (

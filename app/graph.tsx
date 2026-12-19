@@ -6,7 +6,6 @@ import {
   drawingInk,
   drawNetwork,
   edges,
-  firstLabels,
   home,
   nodes,
   markerScale,
@@ -23,11 +22,20 @@ type GraphProps = {
   paused: boolean;
   expanded?: boolean;
   selected?: NodeId;
+  spotlight?: NodeId;
+  advance?: () => void;
   path?: NodeId[];
   choose: (id: NodeId) => void;
 };
 
-function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId, path?: NodeId[]) {
+const secondsPerOutcome = 6;
+function useGraphCamera(
+  paused: boolean,
+  active?: NodeId,
+  selected?: NodeId,
+  path?: NodeId[],
+  advance?: () => void,
+) {
   const wrap = useRef<HTMLDivElement>(null);
   const [zoom, setZoom] = useState(1);
   const state = useRef({
@@ -35,6 +43,7 @@ function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId, pat
     active,
     selected,
     path,
+    advance,
     update: () => {},
     changeZoom: (() => {}) as (delta: number) => void,
   });
@@ -44,8 +53,9 @@ function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId, pat
     view.active = active;
     view.selected = selected;
     view.path = path;
+    view.advance = advance;
     view.update();
-  }, [paused, active, selected, path]);
+  }, [paused, active, selected, path, advance]);
 
   useEffect(() => {
     const box = wrap.current!;
@@ -66,6 +76,10 @@ function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId, pat
       time = 0;
     let drag: { x: number; y: number; camera: Camera } | undefined;
     let centered: NodeId | undefined;
+    let current = view.active,
+      previous: NodeId | undefined;
+    let elapsed = 0;
+    let fade = 1;
     let idleYaw = 0,
       idlePitch = 0;
 
@@ -73,11 +87,31 @@ function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId, pat
       frame = 0;
       if (!shown || document.hidden || !width || !height) return;
       const moving = !view.paused && !drag;
+      const dt = moving ? Math.min(0.05, (now - last) / 1000) : 0;
+      if (view.advance && current !== view.active) {
+        previous = current;
+        current = view.active;
+        elapsed = 0;
+        fade = moving ? 0 : 1;
+      }
+      if (!moving) fade = 1;
       if (moving) {
-        time += Math.min(0.05, (now - last) / 1000);
-        if (!view.active && camera.zoom === 1) {
-          idleYaw = 0.065 * Math.sin(time * 0.29);
-          idlePitch = 0.035 * Math.sin(time * 0.41);
+        time += dt;
+        if (view.advance) {
+          // Use visible animation time so pause, dragging, background tabs and
+          // the closed-overview state never skip ahead behind the visitor.
+          elapsed += dt;
+          fade = Math.min(1, fade + dt / 0.75);
+          if (elapsed >= secondsPerOutcome) {
+            elapsed = 0;
+            view.advance();
+          }
+        }
+        if ((!view.active || view.advance) && camera.zoom === 1) {
+          // Tight screens need a smaller orbit to keep adjacent labels clear.
+          const drift = view.advance && width <= 510 ? 0.16 : 1;
+          idleYaw = drift * 0.065 * Math.sin(time * 0.29);
+          idlePitch = drift * 0.035 * Math.sin(time * 0.41);
         }
       }
       last = now;
@@ -94,7 +128,7 @@ function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId, pat
       }
       const points = nodes.map((n) => project(n.position, angle, width, height));
       if (refreshLabels) {
-        placeLabels(labels, symbols, points, view.active, width, height, camera.zoom, view.path);
+        placeLabels(labels, symbols, points, view.active, width, height, camera.zoom, view.path, !!view.advance);
         refreshLabels = false;
       }
       markers.forEach((el, i) => {
@@ -102,7 +136,17 @@ function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId, pat
         el.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0)";
         el.style.setProperty("--scale", markerScale(z, camera.zoom).toFixed(3));
       });
-      if (g) drawNetwork(g, points, view.active, time, ink, angle, view.path);
+      if (g)
+        drawNetwork(
+          g,
+          points,
+          view.active,
+          time,
+          ink,
+          angle,
+          view.path,
+          view.advance ? { previous, blend: fade * fade * (3 - 2 * fade) } : undefined,
+        );
       if (moving) frame = requestAnimationFrame(paint);
     }
     function update() {
@@ -160,10 +204,13 @@ function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId, pat
       update();
     };
     view.update = update;
-    const visibility = new IntersectionObserver(([entry]) => {
-      shown = entry.isIntersecting;
-      update();
-    });
+    const visibility = new IntersectionObserver(
+      ([entry]) => {
+        shown = entry.isIntersecting && entry.intersectionRatio >= 0.1;
+        update();
+      },
+      { threshold: [0, 0.1] },
+    );
     const theme = new MutationObserver(() => {
       ink = drawingInk(box);
       update();
@@ -193,13 +240,25 @@ function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId, pat
   return { wrap, zoom, changeZoom: (n: number) => state.current.changeZoom(n) };
 }
 
-export function Graph({ paused, expanded, selected, path, choose }: GraphProps) {
+export function Graph({ paused, expanded, selected, path, choose, spotlight, advance }: GraphProps) {
   const hydrated = useHydrated();
   const tipId = useId();
   const [hover, setHover] = useState<{ id: NodeId; left: boolean; top: boolean }>();
-  const active = hover?.id ?? selected;
+  // Reading a lit node must not replace its label or move it out from under
+  // the pointer. Dimmed nodes can still preview their own neighbourhood.
+  const withinGroup =
+    spotlight &&
+    hover &&
+    connectionsFor(spotlight).some(({ outcome, skill, idea }) => [outcome.id, skill, idea].includes(hover.id));
+  const active = withinGroup ? spotlight : (hover?.id ?? selected ?? spotlight);
   const route = hover ? undefined : path;
-  const { wrap, zoom, changeZoom } = useGraphCamera(paused || !!hover, active, selected, route);
+  const { wrap, zoom, changeZoom } = useGraphCamera(
+    paused || !!hover,
+    active,
+    selected,
+    route,
+    active === spotlight ? advance : undefined,
+  );
   const linked = new Set<NodeId>(route);
   if (active && !route)
     for (const { outcome, skill, idea } of connectionsFor(active)) {
@@ -216,11 +275,12 @@ export function Graph({ paused, expanded, selected, path, choose }: GraphProps) 
       top: rect.y + rect.height / 2 > box.y + box.height / 2,
     });
   }
-  const current = hover?.id ?? selected ?? "graph-theory";
+  const current = hover?.id ?? selected ?? spotlight ?? "graph-theory";
   return (
     <>
       <div
         ref={wrap}
+        data-spotlight={spotlight}
         className={"graph" + (hydrated ? " is-ready" : "")}
         role="group"
         aria-label="3D capability network. Use arrow keys to browse nodes."
@@ -229,7 +289,7 @@ export function Graph({ paused, expanded, selected, path, choose }: GraphProps) 
         <canvas aria-hidden="true" />
         {!hydrated && (
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            {edges.map(({ from, to, style }) => {
+            {edges.map(({ from, to, style, via }) => {
               const ends = {
                 x1: nodes[from].position[0],
                 y1: nodes[from].position[1],
@@ -238,7 +298,10 @@ export function Graph({ paused, expanded, selected, path, choose }: GraphProps) 
                 vectorEffect: "non-scaling-stroke",
               };
               return (
-                <g key={from + "-" + to} opacity={style === "dashed" ? ".4" : ".75"}>
+                <g
+                  key={from + "-" + to}
+                  opacity={spotlight && !via.has(spotlight) ? ".09" : style === "dashed" ? ".55" : ".82"}
+                >
                   <line
                     {...ends}
                     data-from={nodes[from].id}
@@ -268,7 +331,8 @@ export function Graph({ paused, expanded, selected, path, choose }: GraphProps) 
             aria-current={selected === id || undefined}
             aria-haspopup={hydrated && !expanded ? "dialog" : undefined}
             data-dim={(active && !linked.has(id)) || undefined}
-            data-featured={firstLabels.has(id) || undefined}
+            data-featured={spotlight === id || undefined}
+            data-lit={(spotlight && active === spotlight && spotlight === id) || undefined}
             style={{ "--u": position[0] + "%", "--v": position[1] + "%" } as CSSProperties}
             onPointerMove={(e) => {
               if (e.pointerType === "mouse" && hover?.id !== id) preview(e.currentTarget, id);

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Comparison } from "./comparison";
 import { Icon } from "./icons";
 import { audienceModes, proof, scope } from "@/content/site";
 import { useHydrated } from "./use-hydrated";
@@ -49,6 +50,7 @@ export function Perspectives() {
         <article key={mode.label}>
           <h3>{mode.headline}</h3>
           <p>{mode.description}</p>
+          {mode.comparison && <Comparison {...mode.comparison}/>}
           {mode.team && (
             <ul className="team" aria-label="Enercare team composition">
               {mode.team.map(group => (

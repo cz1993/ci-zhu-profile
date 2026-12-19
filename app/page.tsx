@@ -3,6 +3,7 @@ import {
 } from "@/content/site";
 import certificates from "@/profile/credentials.json";
 import { AcademicIndex } from "./academic-notes";
+import { WorkDrawing, ProjectDrawing } from "./illustrations";
 import { Icon } from "./icons";
 import { CapabilityMap, TopicIndex } from "./capability-map";
 import { connections, evidence, workAreas } from "@/content/connections";
@@ -44,6 +45,7 @@ function SelectedWork() {
         {workAreas.map(area => (
           <article id={area.id} key={area.id}>
             <h3>{area.title}</h3>
+            <WorkDrawing area={area.id} />
             <p>{area.summary}</p>
             <div className="applications">
               {connections(area.id).map(path => (
@@ -182,9 +184,9 @@ function PublicProjects() {
       {projects.map(project => (
         <article className="project" id={project.id} key={project.id}>
           <div className="project-name">
-            <div aria-hidden="true" className="project-mark">{Array.from({length: 9}, (_,i) => <span key={i} style={{ "--i": i } as React.CSSProperties}/>)}</div>
             <h3>{project.name}</h3>
             <p className="eyebrow">{project.status}</p>
+            <ProjectDrawing project={project.id} />
           </div>
           <div>
             <h4>{project.title}</h4>

@@ -4,61 +4,61 @@ import { nodeIds, nodeInfo, routes, type NodeId } from "@/content/universe";
 // the same place when visitors follow it across different projects.
 type Coordinates = readonly [number, number, number];
 export const layout: Record<NodeId, Coordinates> = {
-  optimization: [17, 31, 9],
-  "graph-theory": [45, 47, 26],
-  "relational-algebra": [35, 50.5, -20],
-  probability: [63.5, 89, 0],
-  statistics: [50, 75.5, 22],
-  "operations-research": [84, 83.5, 6],
-  "markov-chains": [11, 78, 6],
-  "game-theory": [36, 89, -15],
-  "information-retrieval": [83, 40, -13],
-  "human-factors": [70.5, 56, 16],
-  logic: [69, 28.5, -11],
-  systems: [49.5, 15.5, 10],
-  "capacity-monitoring": [22, 21, 4],
-  "azure-data-factory": [28.5, 37.5, -21],
-  "master-model": [33.5, 41.5, 14],
-  "risk-ranking": [73, 90, 12],
-  "ms-fabric": [33.5, 27.5, 25],
-  "azure-sql": [17.5, 47.5, -11],
-  "power-bi": [37, 34, 5],
-  "sql-server": [17, 55, 16],
-  pipelines: [46, 9, 1],
-  "metadata-pipelines": [41.5, 56, -16],
-  spark: [38.5, 8, -4],
-  medallion: [8.5, 31.5, -3],
-  mlops: [68.5, 78, 24],
-  forecasting: [86.5, 63, -5],
-  "model-evaluation": [55.5, 90, -7],
-  "commerce-analytics": [24, 83, 13],
-  "customer-analytics": [36.5, 66.5, 6],
-  "azure-search": [92.5, 38.5, 2],
-  retrieval: [91.5, 55.5, 8],
-  "human-review": [69, 35.5, 18],
-  "azure-devops": [59, 7.5, 8],
-  "release-controls": [84, 29, -15],
-  "source-tracing": [54, 60.5, -20],
-  "data-lineage": [59.5, 33.5, -16],
-  "metric-governance": [46, 85, 6],
-  heuristics: [59, 66.5, 1],
-  "agent-workflows": [50.5, 31, 20],
-  solid: [63.5, 14, 10],
-  validation: [42, 27.5, -13],
-  "self-service": [47.5, 38.5, 12],
-  "shared-measures": [8, 40, 21],
-  "map-risk": [81, 73.5, -10],
-  "agent-delivery": [58, 21.5, -14],
-  "platform-savings": [14, 23, 12],
-  "reporting-time": [10, 51, 2],
-  "inventory-planning": [58.5, 80.5, 14],
-  "service-evidence": [82.5, 55.5, 23],
-  "release-time": [79, 19, 13],
-  "purchase-journey": [21, 73.5, -11],
-  "source-provenance": [75, 63, -13],
-  "metric-impact": [47.5, 67.5, 3],
-  "agent-review": [61.5, 45, 22],
-  "fabric-transition": [33, 19.5, -11],
+  optimization: [82.5, 55.5, 9],
+  "graph-theory": [14, 23, 26],
+  "relational-algebra": [36, 89, -20],
+  probability: [10, 51, 0],
+  statistics: [79, 19, 22],
+  "operations-research": [55.5, 90, 6],
+  "markov-chains": [8.5, 31.5, 6],
+  "game-theory": [83, 40, -15],
+  "information-retrieval": [91.5, 55.5, -13],
+  "human-factors": [46, 85, 16],
+  logic: [21, 73.5, -11],
+  systems: [84, 29, 10],
+  "capacity-monitoring": [33.5, 27.5, 4],
+  "azure-data-factory": [59, 7.5, -21],
+  "master-model": [11, 78, 14],
+  "risk-ranking": [22, 21, 12],
+  "ms-fabric": [63.5, 14, 25],
+  "azure-sql": [58.5, 80.5, -11],
+  "power-bi": [17, 55, 5],
+  "sql-server": [63.5, 89, 16],
+  pipelines: [58, 21.5, 1],
+  "metadata-pipelines": [38.5, 8, -16],
+  spark: [73, 90, -4],
+  medallion: [75, 63, -3],
+  mlops: [24, 83, 24],
+  forecasting: [81, 73.5, -5],
+  "model-evaluation": [49.5, 15.5, -7],
+  "commerce-analytics": [33, 19.5, 13],
+  "customer-analytics": [92.5, 38.5, 6],
+  "azure-search": [69, 28.5, 2],
+  retrieval: [8, 40, 8],
+  "human-review": [68.5, 78, 18],
+  "azure-devops": [46, 9, 8],
+  "release-controls": [17, 31, -15],
+  "source-tracing": [28.5, 37.5, -20],
+  "data-lineage": [42, 27.5, -16],
+  "metric-governance": [84, 83.5, 6],
+  heuristics: [36.5, 66.5, 1],
+  "agent-workflows": [86.5, 63, 20],
+  solid: [50, 75.5, 10],
+  validation: [17.5, 47.5, -13],
+  "self-service": [54, 60.5, 12],
+  "shared-measures": [33.5, 41.5, 21],
+  "map-risk": [70.5, 56, -10],
+  "agent-delivery": [59.5, 33.5, -14],
+  "platform-savings": [47.5, 38.5, 12],
+  "reporting-time": [35, 50.5, 2],
+  "inventory-planning": [45, 47, 14],
+  "service-evidence": [37, 34, 23],
+  "release-time": [61.5, 45, 13],
+  "purchase-journey": [41.5, 56, -11],
+  "source-provenance": [69, 35.5, -13],
+  "metric-impact": [59, 66.5, 3],
+  "agent-review": [50.5, 31, 22],
+  "fabric-transition": [47.5, 67.5, -11],
 };
 export const nodes = nodeIds.map((id) => ({ id, ...nodeInfo(id), position: layout[id] }));
 export type Point = { x: number; y: number; z: number };
@@ -167,6 +167,7 @@ export function drawNetwork(
   ink: ReturnType<typeof drawingInk>,
   view: Camera,
   path?: NodeId[],
+  tour?: { previous?: NodeId; blend: number },
 ) {
   g.clearRect(0, 0, g.canvas.width, g.canvas.height);
   g.lineCap = "butt";
@@ -176,7 +177,9 @@ export function drawNetwork(
       const start = path?.indexOf(nodeIds[from]) ?? -1;
       const end = path?.indexOf(nodeIds[to]) ?? -1;
       const lit = path ? start >= 0 && end >= 0 && Math.abs(end - start) === 1 : !!active && via.has(active);
-      if (Number(lit) !== pass) return;
+      const leaving = tour && tour.blend < 1 && tour.previous && via.has(tour.previous);
+      const light = tour ? (lit ? tour.blend : 0) + (leaving ? 1 - tour.blend : 0) : Number(lit);
+      if (Number(light > 0) !== pass) return;
       const a = points[from],
         b = points[to];
       const dx = b.x - a.x,
@@ -196,9 +199,10 @@ export function drawNetwork(
         g.lineTo(b.x - ox, b.y - oy);
       }
       const depth = 0.78 + (a.z + b.z) * 0.004;
-      g.strokeStyle = lit ? ink.accent : ink.edge;
-      g.globalAlpha = lit ? 1 : active ? 0.1 : depth * (dashed ? 0.61 : double ? 0.73 : 0.9);
-      g.lineWidth = (lit ? 2 : double ? 1.05 : 1.7) * (compact ? 0.8 : 1);
+      g.strokeStyle = light ? ink.accent : ink.edge;
+      const muted = tour ? 0.048 : 0.085;
+      g.globalAlpha = active ? muted + light * (1 - muted) : depth * (dashed ? 0.26 : double ? 0.33 : 0.4);
+      g.lineWidth = (light ? 2 : double ? 1.05 : 1.7) * (compact ? 0.8 : 1);
       if (dashed) g.setLineDash(compact ? [4, 4] : [6, 5]);
       g.stroke();
       if (dashed) g.setLineDash([]);
@@ -211,7 +215,7 @@ export function drawNetwork(
         if (phase < 0 || phase >= 1) return;
         if (end < start) phase = 1 - phase;
       }
-      g.globalAlpha = Math.sin(phase * Math.PI);
+      g.globalAlpha = Math.sin(phase * Math.PI) * (active ? light : 0.6);
       g.fillStyle = ink.accent;
       g.strokeStyle = ink.paper;
       g.lineWidth = 1;
@@ -252,10 +256,43 @@ const featured: NodeId[] = [
   "spark",
   "heuristics",
 ];
-export const firstLabels = new Set(featured.slice(0, 3));
+const firstLabels = new Set(featured.slice(0, 3));
 
 type Rect = { x: number; y: number; w: number; h: number };
 const intersects = (a: Rect, b: Rect) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+// A spotlight has at most eight labels. Solve the most constrained names first.
+// Dragging can put two nodes in the same place, so keep the best partial layout
+// and bound the work even if no complete layout exists.
+function arrangeSpotlight(choices: Map<number, Rect[]>, active: number) {
+  const order = [...choices.keys()].sort((a, b) => choices.get(a)!.length - choices.get(b)!.length);
+  const placed = new Map<number, Rect>();
+  let best = new Map<number, Rect>();
+  let budget = 1400;
+  function place(index: number): boolean {
+    if (placed.size > best.size && placed.has(active)) best = new Map(placed);
+    if (index === order.length) return true;
+    const id = order[index];
+    for (const box of choices.get(id)!) {
+      if (--budget <= 0) return false;
+      const padded = { x: box.x - 4, y: box.y - 4, w: box.w + 8, h: box.h + 8 };
+      if ([...placed.values()].some((r) => intersects(r, padded))) continue;
+      placed.set(id, box);
+      if (place(index + 1)) return true;
+      placed.delete(id);
+    }
+    return false;
+  }
+  if (place(0)) return placed;
+  // If the camera projects an impossible label, preserve the selected outcome.
+  placed.clear();
+  for (const id of [active, ...order]) {
+    if (placed.has(id)) continue;
+    const box = choices.get(id)?.find((b) => ![...placed.values()].some((r) => intersects(r, b)));
+    if (box) placed.set(id, box);
+  }
+  return placed.size >= best.size ? placed : best;
+}
 
 // Keep names clear of the markers. Give the selected route priority, and
 // reveal additional labels at closer zoom levels.
@@ -268,6 +305,7 @@ export function placeLabels(
   height: number,
   zoom: number,
   path?: NodeId[],
+  spotlight = false,
 ) {
   const compact = width <= 510;
   const limit = Math.round((compact ? 7 : width < 660 ? 11 : 15) * zoom);
@@ -285,19 +323,21 @@ export function placeLabels(
   const radii = symbols.map(
     (symbol, i) => Math.ceil((symbol.offsetWidth * markerScale(points[i].z, zoom)) / 2) + 1,
   );
-  const reserved = points.map(({ x, y }, i) => {
-    const r = radii[i];
-    return { x: x - r, y: y - r, w: 2 * r, h: 2 * r };
+  const reserved = points.flatMap(({ x, y }, i) => {
+    if (spotlight && !available.has(nodeIds[i])) return [];
+    const r = radii[i] + (spotlight ? 2 : 0);
+    return [{ x: x - r, y: y - r, w: 2 * r, h: 2 * r }];
   });
   if (showAxes(width, height)) reserved.push({ x: 13, y: height - 89, w: 91, h: 89 });
   const sizes = labels.map((label) => ({ w: label.offsetWidth, h: label.offsetHeight }));
-  const locations = new Map<number, Rect>();
+  let locations = new Map<number, Rect>();
+  const choices = new Map<number, Rect[]>();
   for (const id of available) {
-    if (locations.size >= limit) break;
     const i = nodeIds.indexOf(id);
+    if (!spotlight && locations.size >= limit) break;
     const { x, y } = points[i];
     const { w, h } = sizes[i];
-    const gap = radii[i] + (compact ? 1 : 3);
+    const gap = radii[i] + (spotlight ? 6 : compact ? 1 : 3);
     if (x < 0 || y < 0 || x > width || y > height) continue;
     const candidates = [
       [x - w / 2, y + gap],
@@ -313,29 +353,57 @@ export function placeLabels(
       [x - w * 0.15, y - h - gap],
       [x - w * 0.85, y - h - gap],
     ];
-    // The three results near the perimeter have room for a short leader.
+    // Try extra space for a short leader on the primary outcomes.
     // Re-evaluate the available space after rotation, zoom or a resize.
-    if (firstLabels.has(id)) {
+    if (firstLabels.has(id) || (spotlight && active === id)) {
       const above = y < height / 2;
       const offset = x < width / 2 ? -0.15 : 0.15;
       for (const lead of compact ? [0, 3, 6, 9, 12, 18] : [4, 12, 22]) {
         candidates.unshift([x - w / 2 + w * offset, above ? y - h - gap - lead : y + gap + lead]);
       }
     }
+    if (spotlight) {
+      // Prefer open space outside the focused group. Long labels can slide
+      // along either side of their marker on narrow screens.
+      const direction = y < height / 2 ? -1 : 1;
+      if (id !== active && direction < 0) candidates.unshift([x - w / 2, y - h - gap]);
+      for (const extra of [0, 8, 16, 24, 32, 40]) {
+        for (const side of [direction, -direction]) {
+          candidates.push([x + gap + extra, y - h / 2], [x - w - gap - extra, y - h / 2]);
+          for (const alignment of [0.5, 0.25, 0.75, 0, 1]) {
+            candidates.push([x - alignment * w, y + side * (gap + extra) - (side < 0 ? h : 0)]);
+          }
+        }
+      }
+    }
     // Retain a visible label while the pointer moves between it and its marker.
-    if (id === active && labels[i].style.visibility === "visible") {
+    if (!spotlight && id === active && labels[i].style.visibility === "visible") {
       const m = new DOMMatrixReadOnly(labels[i].style.transform);
       candidates.unshift([x + m.m41, y + m.m42]);
     }
     // Leave a margin for the idle camera movement at the sides of the frame.
     const margin = compact ? 5 : 9;
-    const box = candidates
-      .map(([cx, cy]) => ({ x: Math.max(margin, Math.min(width - w - margin, cx)), y: cy, w, h }))
-      .find((b) => b.y >= 4 && b.y + h < height - 4 && !reserved.some((r) => intersects(r, b)));
+    if (w + 2 * margin > width) continue;
+    const options: Rect[] = [];
+    for (const [cx, cy] of candidates) {
+      const px = Math.max(margin, Math.min(width - w - margin, cx));
+      const py = spotlight ? Math.max(6, Math.min(height - h - 6, cy)) : cy;
+      const box = { x: x + Math.round(px - x), y: y + Math.round(py - y), w, h };
+      if (box.y < 4 || box.y + h >= height - 4 || reserved.some((r) => intersects(r, box))) continue;
+      if (options.some((o) => o.x === box.x && o.y === box.y)) continue;
+      options.push(box);
+      if (!spotlight) break;
+    }
+    if (spotlight) {
+      if (options.length) choices.set(i, options);
+      continue;
+    }
+    const box = options[0];
     if (!box) continue;
     locations.set(i, box);
     reserved.push({ x: box.x - 5, y: box.y - 5, w: w + 10, h: h + 10 });
   }
+  if (spotlight && active) locations = arrangeSpotlight(choices, nodeIds.indexOf(active));
   labels.forEach((label, i) => {
     const box = locations.get(i);
     label.style.visibility = box ? "visible" : "hidden";
@@ -343,11 +411,16 @@ export function placeLabels(
     const dx = Math.round(box.x - points[i].x),
       dy = Math.round(box.y - points[i].y);
     label.style.transform = "translate(" + dx + "px," + dy + "px)";
-    if (!firstLabels.has(nodeIds[i])) return;
-    const x = box.w / 2,
-      y = dy > 0 ? 0 : box.h;
+    if (!firstLabels.has(nodeIds[i]) && !spotlight) {
+      label.removeAttribute("data-leader");
+      return;
+    }
+    const side = spotlight && dy < 0 && dy + box.h > 0;
+    const x = side ? (dx < 0 ? box.w : 0) : box.w / 2;
+    const y = side ? -dy : dy > 0 ? 0 : box.h;
     const distance = Math.hypot(dx + x, dy + y) - radii[i];
-    label.toggleAttribute("data-leader", distance > 5 && (dy > 0 || dy + box.h < 0));
+    label.style.setProperty("--line-x", x + "px");
+    label.toggleAttribute("data-leader", distance > 6 && (side || dy > 0 || dy + box.h < 0));
     label.style.setProperty("--line-length", Math.max(0, distance) + "px");
     label.style.setProperty("--line-start", y + "px");
     label.style.setProperty("--line-angle", Math.atan2(-dy - y, -dx - x) + "rad");

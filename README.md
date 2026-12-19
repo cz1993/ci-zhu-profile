@@ -145,7 +145,20 @@ a hatched sphere (knowledge), a blue cube (experience) and a slate octahedron
 (outcome). Outcomes have twice the base diameter. Keep the result name on
 the graph and put figures, scope and qualifications in its searchable details.
 With JavaScript disabled, the SVG and topic index link to the underlying
-cases, projects and academic entries. The map starts paused with reduced motion.
+cases, projects and academic entries.
+
+On the homepage the map highlights one outcome and its neighbours for six
+seconds at a time. Previous and next step through the outcomes. Select the
+title to inspect the result, or use Explore map to browse all topics. Hovering
+over a node, keyboard focus, dragging, opening the explorer or scrolling the
+map out of view suspends the tour. Manual pause persists while browsing the map.
+
+The diagrams in `app/illustrations.tsx` explain the three work areas and three
+public projects. The backtest graphic and the case use the same data. The
+Experience comparisons show what remains as a percentage of the original
+count or duration. On supported browsers, scrolling moves the diagrams, the
+career timeline and the reading progress bar in either direction. Reduced
+motion starts the map paused and keeps the rest of the page still.
 
 Select Graph theory to compare BFS and DFS paths to Optimization. Both searches
 use the same neighbour order on the map’s undirected links. Each link counts
@@ -157,7 +170,9 @@ header and the expanded map saves a choice locally when storage is available.
 The CSS variables in `app/globals.css` supply both the vector drawings and the
 canvas. Switching themes preserves the camera, selection and comment draft.
 
-For browser checks, use the arrows and Enter on a node. Search for graph
+For browser checks, verify the spotlight wraps in both directions and holds
+while reading a node. Scroll down and back up through the diagrams with motion
+enabled, then repeat with reduced motion. Use the arrows and Enter on a node. Search for graph
 theory and follow paths to several outcomes. Verify rotation, zoom, reset,
 Escape, mobile touch targets and the topic index. In a disposable database,
 post from one browser and check hover, reporting and ownership from another.
