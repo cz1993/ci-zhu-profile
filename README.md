@@ -11,14 +11,14 @@ domain.
 
 ## Highlights
 
-- One searchable 3D network with 12 concepts, 29 tools and practices, and 14 outcomes
+- One searchable 3D network with 12 concepts, 29 tools and practices, and 15 outcomes
 - Public feedback on any node, with browser-based withdrawal and owner review
 - Separate views of business impact and operating scale
 - Leadership, engineering and business perspectives, including team composition
 - Six featured cases across three areas, a further commerce case linked from the map and three field notes
 - Server-rendered articles, profile metadata and an XML sitemap
 - Leadership, change management, and four AI engineering capabilities
-- MirrorArc technical alpha, MetricGraph synthetic demo, and VCRS public preview
+- MirrorArc technical alpha, MetricGraph synthetic demo, VCRS public preview and the [VibeRoll browser game](https://ci-zhu.com/viberoll/)
 - University of Waterloo and Smith School of Business education and five professional certificates
 - Light and dark themes, responsive layouts, keyboard navigation and reduced-motion support
 
@@ -120,6 +120,22 @@ are separate releases. Feedback belongs to the bound database. Separate
 databases do not synchronize. Check the intended public host before inviting
 visitors to contribute.
 
+### VibeRoll releases
+
+The fourth project links to [VibeRoll](https://github.com/cz1993/viberoll).
+`npm ci` installs the versioned web archive and checks it against the lockfile.
+Keep Git symlinks enabled. The `public/viberoll` link exposes the package's
+static site to Vite, which copies the game into `dist/client/viberoll/`.
+The Worker redirects visitors arriving on other domains before loading the
+game so their browser saves stay on one origin.
+
+To upgrade, install the new GitHub release archive with
+`npm install --save-dev --save-exact <archive-url>`. Check the archive digest
+against the release. Run the tests and preview the built Worker. Follow
+**Play VibeRoll**, collect a discovery, prompt again and reload to check the
+save. Commit both npm manifests. To roll back, restore the previous manifests
+and redeploy after checking save compatibility.
+
 ## Content management
 
 Edit the public copy in `content/site.ts`, the full cases in
@@ -153,7 +169,7 @@ title to inspect the result, or use Explore map to browse all topics. Hovering
 over a node, keyboard focus, dragging, opening the explorer or scrolling the
 map out of view suspends the tour. Manual pause persists while browsing the map.
 
-The diagrams in `app/illustrations.tsx` explain the three work areas and three
+The diagrams in `app/illustrations.tsx` explain the three work areas and four
 public projects. The backtest graphic and the case use the same data. The
 Experience comparisons show what remains as a percentage of the original
 count or duration. On supported browsers, scrolling moves the diagrams, the

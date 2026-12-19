@@ -250,8 +250,31 @@ function IndependentReview() {
   );
 }
 
+function IslandDiscovery() {
+  return (
+    <Drawing title="VibeRoll sends a prompt through a verifier. A discovery lights up the island.">
+      <Flow d="M78 80H112Q122 80 122 70V54Q122 44 132 44H144Q155 44 155 55V80H161M78 80H161M78 80H112Q122 80 122 90V106Q122 116 132 116H144Q155 116 155 105V80M201 80H277" />
+      <rect x="19" y="58" width="60" height="44" rx="6" className="paper" />
+      <path strokeWidth="3" d="m34 73 8 7-8 7m16 0h13" />
+      <Review x={181} y={80} />
+      <g className="paper">
+        <path d="M252 96 270 81H325L343 96 320 113H274Z" />
+        <path d="M252 96v8l22 17h46l23-17v-8m-69 17v8m46-8v8" />
+        <path d="M295 39v12h-7v10h-6v-5h-4v20h6v7h24v-6h7V60h-7V49h-6V39Z" />
+      </g>
+      <path fill="currentColor" d="M295 59v9h-5v9h5v6h7v-7h3v-9h-5v-8Z" />
+      <path strokeWidth="3" d="m281 97 30-9m-30 0 30 9" />
+      <path d="M283 37v-5m24-6v-4m13 25h5m-57-1h5" />
+      <Caption x={49}>Prompt</Caption>
+      <Caption x={181}>Verify</Caption>
+      <Caption x={297}>Discover</Caption>
+    </Drawing>
+  );
+}
+
 export function ProjectDrawing({ project }: { project: (typeof projects)[number]["id"] }) {
   if (project === "mirrorarc") return <Provenance />;
   if (project === "metricgraph") return <Dependencies />;
+  if (project === "viberoll") return <IslandDiscovery />;
   return <IndependentReview />;
 }

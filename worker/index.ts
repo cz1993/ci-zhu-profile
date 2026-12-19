@@ -51,6 +51,9 @@ const worker = {
       });
     }
 
+    // VibeRoll saves are origin-specific. Redirect aliases before serving its static entry point.
+    if (url.pathname === "/viberoll" || url.pathname === "/viberoll/") return env.ASSETS.fetch(request);
+
     if (url.pathname.startsWith("/api/feedback/")) return feedbackRequest(request, env);
 
     if (url.pathname === "/_vinext/image") {

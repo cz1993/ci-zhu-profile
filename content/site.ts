@@ -526,6 +526,37 @@ export const projects = [
       "Python validator",
       "Documentation practices"
     ]
+  },
+  {
+    id: "viberoll",
+    name: "VibeRoll",
+    status: "Playable browser game",
+    title: "Build an island one prompt at a time",
+    summary: "Start with a campfire and a handful of tokens. Each prompt can uncover a tool, unlock a craft or leave a hallucination to fix. Spend your discoveries on more attempts or better checks.",
+    problem: "How much of a good result comes from luck, and how much comes from the checks around it?",
+    contribution: "I built the game engine, the island and a simulator that compares different ways to play.",
+    approach: [
+      "Give each fictional model a cost and a skill.",
+      "Show which results the verifier catches and what slips through.",
+      "Replay the same sequence of choices to test changes to the rules."
+    ],
+    boundary: "The models are fictional. Progress stays in this browser. A larger screen works best.",
+    links: [
+      {
+        label: "Play VibeRoll",
+        href: "/viberoll/"
+      },
+      {
+        label: "Read the repository",
+        href: "https://github.com/cz1993/viberoll"
+      }
+    ],
+    technology: [
+      "TypeScript",
+      "React",
+      "Canvas",
+      "Three.js"
+    ]
   }
 ];
 
