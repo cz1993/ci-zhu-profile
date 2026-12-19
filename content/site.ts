@@ -1,113 +1,192 @@
-// Selected public editorial copy. Long-form case bodies live in case-details.ts.
+// Public copy. Claim boundaries live in profile/facts.json.
 
 export const profile = {
-  "name": "Ci Zhu",
-  "monogram": "CZ",
-  "role": "Data & AI leader",
-  "location": "Greater Toronto Area, Canada",
-  "headline": "Build systems and teams,",
-  "headlineAccent": "Ship intelligence.",
-  "intro": "Enterprise scale. Engineering depth. About a decade connecting data, business decisions, and practical AI.",
-  "primaryCta": {
-    "label": "Explore my work",
-    "href": "#work"
-  },
-  "secondaryCta": {
-    "label": "Start a conversation",
-    "href": "https://www.linkedin.com/in/ci-zhu/"
-  },
-  "links": {
-    "linkedin": "https://www.linkedin.com/in/ci-zhu/",
-    "github": "https://github.com/cz1993",
-    "website": "https://ci-zhu.com/",
-    "mirrorArc": "https://github.com/cz1993/MirrorArc",
-    "mirrorArcDemo": "https://cz1993.github.io/MirrorArc/",
-    "mirrorArcProject": "https://cz1993.github.io/MirrorArc/project/",
-    "metricGraph": "https://github.com/cz1993/MetricGraph",
-    "metricGraphDemo": "https://cz1993.github.io/MetricGraph/",
-    "vcrs": "https://github.com/cz1993/vibe-coding-repository-standard"
-  },
-  "contactHeading": "Let’s turn complexity into a system that works.",
-  "contactBody": "Data strategy. Platform modernization. Practical AI.",
-  "portraitAlt": "Ci Zhu"
-};
-
-export const audienceModes = {
-  "recruiter": {
-    "label": "Leadership",
-    "eyebrow": "Teams, platforms, and delivery",
-    "headline": "Technical depth, with responsibility for the whole outcome.",
-    "description": "I align teams, platforms, and business priorities—then carry the change through delivery."
-  },
-  "builder": {
-    "label": "Engineering",
-    "eyebrow": "How the systems work",
-    "headline": "Useful systems survive contact with reality.",
-    "description": "I build across Microsoft Fabric, data engineering, analytics, and applied AI—with clear interfaces, evidence, and review."
-  },
-  "investor": {
-    "label": "Business",
-    "eyebrow": "Decisions and outcomes",
-    "headline": "Make the data useful. Make the change stick.",
-    "description": "I connect platform choices to cost, adoption, delivery quality, and better business decisions."
+  name: "Ci Zhu",
+  role: "Data & AI Leader",
+  location: "Greater Toronto Area, Canada",
+  intro: "I lead data and AI teams across business and IT. We build self-service data platforms, forecast demand and automate software delivery.",
+  about: "I’ve spent about a decade working in data and 5+ years leading teams. I started as a business intelligence developer at LG Electronics. Today I lead data strategy and analytics at Enercare.",
+  links: {
+    linkedin: "https://www.linkedin.com/in/ci-zhu/",
+    github: "https://github.com/cz1993",
+    website: "https://ci-zhu.com/"
   }
 };
 
+export const notesIndex = "/notes";
+export const workSection = "#work";
+
+export const navigation = [
+  {
+    label: "Overview",
+    href: "#top"
+  },
+  {
+    label: "Work",
+    href: workSection
+  },
+  {
+    label: "Experience",
+    href: "#experience"
+  },
+  {
+    label: "Projects",
+    href: "#projects"
+  },
+  {
+    label: "Field notes",
+    href: notesIndex
+  }
+];
+
 export const proof = [
   {
-    "id": "team",
-    "value": "8",
-    "label": "Departments empowered with data",
-    "context": "Data strategy, service and field, sales, supply chain, finance, marketing, billing and collection, and builder operations."
+    id: "cost",
+    value: "20–25%",
+    label: "Average platform cost savings",
+    context: "We optimized cloud workloads and retired legacy licences",
+    href: "/work/fabric"
   },
   {
-    "id": "cost",
-    "value": "10–15%",
-    "label": "Lower data-platform costs",
-    "context": "Azure SQL, compute, and Microsoft Fabric optimization."
+    id: "decision",
+    value: "90%",
+    label: "Less time from data to decision",
+    context: "Estimated after automating reports for six product managers",
+    href: "/work/integration#reporting"
   },
   {
-    "id": "deployment",
-    "value": "30%",
-    "label": "Shorter cycles. Stronger release quality.",
-    "context": "AI-driven review enforces best practices. A standard workflow streamlines deployment requests through release."
+    id: "deployment",
+    value: "30%",
+    label: "Shorter deployment cycles",
+    context: "Reusable pipelines automate checks and cut manual steps",
+    href: "/work/rag#release-controls"
+  }
+] as const;
+
+export const scope = [
+  {
+    id: "team",
+    value: "8×",
+    label: "Platform adoption",
+    context: "Minimum growth in users after we introduced self-service reporting",
+    href: "/work/fabric#self-service"
   },
   {
-    "id": "integration",
-    "value": "25+",
-    "label": "Systems and external platforms integrated",
-    "context": "Career-wide: ERP, CRM, payments, third-party databases, APIs, and SFTP. Batch and streaming."
+    id: "systems",
+    value: "70%",
+    label: "Fewer conflicting or duplicate KPIs",
+    context: "Teams reuse measures from a shared dashboard model",
+    href: "/work/integration#shared-measures"
+  },
+  {
+    id: "agents",
+    value: "1,500+",
+    label: "Pull requests delivered",
+    context: "I coordinated a team of eight AI agents",
+    href: "/work/agent-skills#agent-delivery"
+  }
+] as const;
+
+export const audienceModes = [
+  {
+    label: "Leadership",
+    headline: "Building a shared data team",
+    description: "I work with business and IT leaders to choose which reports to move first, who owns each measure and how people will check the results. I lead the engineers and developers who put those decisions into practice.",
+    team: [
+      { count: 4, role: "Full-time engineers" },
+      { count: 2, role: "Contractors" },
+      { count: 2, role: "Dotted-line Power BI developers" },
+    ],
+    href: "#leadership",
+    link: "How I lead"
+  },
+  {
+    label: "Engineering",
+    headline: "One definition across dashboards",
+    description: "I use metadata to bring new sources into Azure Data Factory and Fabric. A shared model cut conflicting and duplicate dashboard measures by 70%.",
+    href: "/work/integration#shared-measures",
+    link: "How the model works",
+    comparison: {
+      caption: "Conflicting or duplicate dashboard measures",
+      rows: [
+        { label: "Before the shared model", percent: 100 },
+        { label: "After the shared model", percent: 30 },
+      ]
+    }
+  },
+  {
+    label: "Business",
+    headline: "From raw data to a decision",
+    description: "I automated recurring reports for six product managers. I estimate that the time from raw data to a decision fell by 90%.",
+    href: "/work/integration#reporting",
+    link: "Read the automation case",
+    comparison: {
+      caption: "Time from raw data to a decision",
+      rows: [
+        { label: "Before automation", percent: 100 },
+        { label: "After automation (estimated)", percent: 10 },
+      ]
+    }
   }
 ];
 
 export const caseStudies = [
   {
-    "id": "fabric",
-    "index": "01",
-    "title": "Microsoft Fabric, in stages",
-    "tag": "Platform modernization",
-    "organization": "Enercare",
-    "status": "Professional experience",
-    "summary": "Led platform design, rollout, and adoption. Kept reporting continuity, data access, and cost at the centre of the transition.",
-    "outcome": "10–15% lower data-platform costs across Azure SQL, compute, and Microsoft Fabric; approximately 600 legacy Power BI Pro licenses retired.",
-    "stack": [
+    id: "fabric",
+    title: "Moving reporting to Microsoft Fabric",
+    tag: "Data platforms",
+    summary: "I led my engineering team through the design, implementation and validation of a phased Fabric migration. Business teams gained the tools to build their own reports.",
+    outcome: "At least 8× as many people used the shared platform after we introduced self-service analytics. Through 2026, I calculated average cost savings of 20–25% across Azure SQL, compute and Microsoft Fabric.",
+    related: "integration",
+    stack: [
       "Microsoft Fabric",
-      "Azure SQL",
       "Power BI",
+      "Azure SQL",
+      "Fabric capacity metrics",
+      "Apache Spark",
       "Lakehouse",
-      "Azure DevOps"
+      "Parquet"
     ]
   },
   {
-    "id": "commerce",
-    "index": "02",
-    "title": "The data behind online commerce",
-    "tag": "Retail & e-commerce",
-    "organization": "LG Electronics",
-    "status": "Professional experience",
-    "summary": "Led BI for the Shopify employee and partner store. Partnered with Online Business Solutions on the 2022 Magento consumer launch.",
-    "outcome": "Connected orders, payments, customers, and marketing data for reporting and analysis.",
-    "stack": [
+    id: "rag",
+    title: "Checking AI answers and software releases",
+    tag: "AI & engineering",
+    summary: "I led a service assistant pilot and standardized software releases. In both workflows, I designed the checks around the decision a person had to make.",
+    outcome: "We deployed the assistant as a pilot with human review. Representatives could check each answer against its sources. In the separate release workflow, reusable Azure DevOps pipelines shortened deployment cycles by 30%.",
+    related: "agent-skills",
+    stack: [
+      "Azure AI Foundry",
+      "Azure AI Search",
+      "Retrieval-augmented generation",
+      "Azure DevOps",
+      "Automated testing"
+    ]
+  },
+  {
+    id: "integration",
+    title: "One pipeline design for 20+ source systems",
+    tag: "Data engineering",
+    summary: "I built metadata-driven pipelines in Azure Data Factory and Microsoft Fabric so the team could add sources without building a new workflow for every feed.",
+    outcome: "We integrated 20+ source systems. A conformed master model gave dashboards a common set of definitions and cut conflicting and redundant measures by 70%.",
+    related: "fabric",
+    stack: [
+      "Azure Data Factory",
+      "Microsoft Fabric",
+      "Metadata-driven pipelines",
+      "Medallion architecture",
+      "Dimensional modelling",
+      "Power BI"
+    ]
+  },
+  {
+    id: "commerce",
+    title: "Connecting Shopify and Magento data",
+    tag: "Commerce analytics",
+    summary: "I led business intelligence for a Shopify employee and partner store. I later worked with the commerce team to launch a Magento store for consumers.",
+    outcome: "Teams could analyse orders, payments and customer activity alongside marketing data across the purchase journey.",
+    related: "forecast",
+    stack: [
       "Shopify",
       "Magento",
       "SQL Server",
@@ -116,154 +195,175 @@ export const caseStudies = [
     ]
   },
   {
-    "id": "integration",
-    "index": "03",
-    "title": "Connected data. Less manual work.",
-    "tag": "Data engineering & business intelligence",
-    "organization": "LG Electronics",
-    "status": "Professional experience",
-    "summary": "Built SQL and SSIS foundations across business units. Connected fragmented systems and automated recurring reporting.",
-    "outcome": "Integrated 20+ systems and platforms, processed 100+ data files daily, and recovered approximately 60 hours per week across six Product Managers through reporting automation.",
-    "stack": [
-      "SQL Server",
-      "SSIS",
-      "SSAS",
-      "SAP BusinessObjects",
-      "Tableau"
-    ]
-  },
-  {
-    "id": "forecast",
-    "index": "04",
-    "title": "Forecasting through disruption",
-    "tag": "Applied machine learning",
-    "organization": "LG Electronics",
-    "status": "Professional experience",
-    "summary": "Built and deployed demand forecasting during COVID-era supply-chain volatility to support inventory and logistics decisions.",
-    "outcome": "Reported MAPE of 10.8. Supported decisions balancing availability, shortages, and overstock.",
-    "stack": [
+    id: "forecast",
+    title: "Choosing a demand model for each retailer",
+    tag: "Decision science",
+    summary: "I built and deployed a forecasting system that selects the best-performing model for each retail channel and product category as demand changes.",
+    outcome: "Planners used the forecasts to weigh the risk of shortages against the cost of excess stock. The system had a reported MAPE of 10.8.",
+    related: "map-intelligence",
+    stack: [
       "Demand forecasting",
-      "Machine learning",
-      "Supply-chain analytics",
-      "Business intelligence"
+      "XGBoost",
+      "LSTM",
+      "Random forest",
+      "Feature store",
+      "MLOps"
     ]
   },
   {
-    "id": "rag",
-    "index": "05",
-    "title": "Knowledge at the point of service",
-    "tag": "Applied AI",
-    "organization": "Enercare",
-    "status": "Enterprise application developed",
-    "summary": "Led a retrieval-augmented generation application using Azure AI Foundry and AI Search for customer-service teams.",
-    "outcome": "Developed a source-grounded application for campaign, product, and process questions.",
-    "stack": [
-      "Azure AI Foundry",
-      "Azure AI Search",
-      "Retrieval-augmented generation",
-      "AI agents"
+    id: "map-intelligence",
+    title: "MAP intelligence for weekly reviews",
+    tag: "Decision science",
+    summary: "I analysed minimum advertised price (MAP) exceptions to answer a practical question. If reviewers can check only a fraction of retailer–product pairs, where should they start?",
+    outcome: "In a four-week backtest, checking the highest-risk 10% of pairs would have caught 35% of new exceptions. That is 3.5× the share expected from reviewing the same number at random.",
+    comparison: {
+      caption: "Share of new exceptions found by checking 10% of pairs",
+      rows: [
+        { label: "Random selection (expected)", percent: 10 },
+        { label: "Risk ranking (backtest)", percent: 35 }
+      ]
+    },
+    related: "forecast",
+    stack: [
+      "Risk ranking",
+      "Time series",
+      "Event detection",
+      "Backtesting",
+      "Model evaluation"
     ]
   },
   {
-    "id": "agent-skills",
-    "index": "06",
-    "title": "Reusable expertise. Reviewed delivery.",
-    "tag": "AI-assisted engineering",
-    "organization": "Enercare & public engineering projects",
-    "status": "Developed capabilities",
-    "summary": "Built versioned agent skills for catalogs, relationship mapping, and transformation logic. Added AI-driven review and a standard deployment workflow.",
-    "outcome": "Reported 30% shorter deployment cycles, with stronger review and release discipline. The percentage measures cycle time.",
-    "stack": [
+    id: "agent-skills",
+    title: "Coordinating a team of AI agents",
+    tag: "Independent engineering",
+    resultId: "agent-delivery",
+    summary: "I designed a multi-agent workflow for my own engineering projects. Each change has a clear owner, a testable goal and a reviewer who did not write the code.",
+    outcome: "I coordinated a team of eight AI agents that delivered over 1,500 pull requests. Reviewers could trace each change back to its original request and test results.",
+    related: "rag",
+    stack: [
+      "Multi-agent systems",
+      "Task planning",
       "Agent skills",
-      "Data catalogs",
-      "Relationship mapping",
-      "Azure DevOps",
-      "Git"
+      "Git",
+      "Independent review"
     ]
   }
-];
+] as const;
 
 export const experience = [
   {
-    "id": "enercare",
-    "years": "2024–Present",
-    "company": "Enercare",
-    "role": "Senior Manager, Data Strategy and Analytics",
-    "detail": "Leading enterprise data strategy, Fabric modernization, and applied AI. Delivering data services across eight departments.",
-    "paragraphs": [
-      "Built a shared delivery team spanning engineers, contractors, and dotted-line Power BI developers.",
-      "Led platform design, staged migration, and business adoption. The team implemented and validated the workloads.",
-      "Delivered retrieval-based AI, reusable agent skills, and Azure DevOps pipelines. Reported results: 10–15% lower platform costs across Azure SQL, compute, and Fabric; approximately 600 legacy Pro licenses retired; 30% shorter deployment cycles with AI-driven review and a standard release process."
-    ],
-    "teamComposition": "4 full-time engineers, 2 contractors, and 2 dotted-line Power BI developers.",
-    "roles": [],
-    "recognition": []
-  },
-  {
-    "id": "lg",
-    "years": "2017–2023",
-    "company": "LG Electronics",
-    "role": "Business Intelligence Developer → Senior Manager",
-    "detail": "Four roles. Growing responsibility for data architecture, analytics, and people leadership.",
-    "roles": [
+    id: "enercare",
+    years: "2024–Present",
+    company: "Enercare",
+    role: "Senior Manager, Data Strategy and Analytics",
+    detail: "I lead a team of eight across engineering and Power BI. I set the data roadmap with business and IT leaders and lead delivery from architecture through rollout.",
+    results: [
       {
-        "years": "2022–2023",
-        "title": "Senior Manager, Digital Transformation and Data Science",
-        "summary": "Led forecasting, commerce, marketing, retail-channel, and financial analytics."
+        title: "Self-service analytics",
+        text: "I led the move to Microsoft Fabric. We ran Power BI workspaces side by side, checked reports with their owners and trained teams to build their own. At least 8× as many people now use the shared platform.",
+        href: "/work/fabric#self-service"
       },
       {
-        "years": "2021–2022",
-        "title": "Manager, Digital Transformation and Data Science",
-        "summary": "Led the analytics team and aligned the roadmap with business and IT leaders."
+        title: "Consistent reporting",
+        text: "We built metadata-driven pipelines in Azure Data Factory and Fabric for 20+ source systems. A conformed master model across our medallion architecture cut conflicting and duplicate dashboard measures by 70%.",
+        href: "/work/integration#shared-measures"
       },
       {
-        "years": "2018–2021",
-        "title": "Business Intelligence Architect",
-        "summary": "Designed data models and integrations. Led BI for the employee and partner store."
+        title: "Platform costs",
+        text: "We traced Fabric consumption to individual jobs, tuned Spark pools and queries, and adjusted cloud sizing and reservations. I calculated average platform savings of 20–25% through 2026.",
+        href: "/work/fabric#capacity"
       },
       {
-        "years": "2017–2018",
-        "title": "Business Intelligence Developer",
-        "summary": "Built SQL, ETL, and reporting foundations."
+        title: "Software delivery",
+        text: "I standardized release requests and reviews. Reusable Azure DevOps pipelines automated recurring checks, reduced manual steps and shortened deployment cycles by 30%.",
+        href: "/work/rag#release-controls"
+      },
+      {
+        title: "Customer service",
+        text: "I led a knowledge assistant pilot with human review. Service representatives could check a suggested answer against campaign terms and product documents before using it on a call.",
+        href: "/work/rag"
       }
     ],
-    "paragraphs": [
-      "Led three direct developer reports and four dotted-line departmental analysts.",
-      "Integrated 20+ systems and platforms at LG, processed 100+ files daily, and automated reporting that recovered approximately 60 hours a week across six Product Managers."
+    roles: [],
+    recognition: []
+  },
+  {
+    id: "lg",
+    years: "2017–2023",
+    company: "LG Electronics",
+    role: "From Business Intelligence Developer to Senior Manager",
+    detail: "I started by building SQL reporting systems and went on to lead three developers and four department analysts across forecasting, commerce and business intelligence.",
+    roles: [
+      {
+        years: "2022–2023",
+        title: "Senior Manager, Digital Transformation and Data Science",
+        summary: "Led demand forecasting and retail, marketing and financial analytics. Worked with the commerce team on the consumer store launch."
+      },
+      {
+        years: "2021–2022",
+        title: "Manager, Digital Transformation and Data Science",
+        summary: "Prioritized analytics projects with business and IT leaders as supply disruptions changed inventory decisions."
+      },
+      {
+        years: "2018–2021",
+        title: "Business Intelligence Architect",
+        summary: "Designed dimensional models, integrated business systems and led reporting for an employee and partner store."
+      },
+      {
+        years: "2017–2018",
+        title: "Business Intelligence Developer",
+        summary: "Built SQL Server databases and monitored file imports that fed recurring product reports."
+      }
     ],
-    "recognition": [
+    results: [
+      {
+        title: "Reporting automation",
+        text: "Our workflows processed 100+ files daily. I automated recurring reports for six product managers and estimate that the time from raw data to a decision fell by 90%.",
+        href: "/work/integration#reporting"
+      },
+      {
+        title: "Inventory planning",
+        text: "I deployed a forecasting system that compared XGBoost, LSTM and random forest models by retail channel and product category. The reported mean absolute percentage error (MAPE) was 10.8.",
+        href: "/work/forecast"
+      },
+      {
+        title: "Commerce analytics",
+        text: "I connected orders and payments to marketing activity so teams could follow the customer journey from campaign to purchase.",
+        href: "/work/commerce"
+      }
+    ],
+    recognition: [
       "LG Excellence Award",
       "LG Ovation Award"
     ],
-    "teamComposition": ""
   }
 ];
 
-export const leadership = {
-  "title": "How I lead",
-  "intro": "Clear direction. Strong teams. Lasting change.",
-  "principles": [
-    {
-      "title": "Align the ambition",
-      "body": "Connect business priorities, platform strategy, and investment decisions."
-    },
-    {
-      "title": "Build strong teams",
-      "body": "Give people clear ownership, room to grow, and a shared standard of excellence."
-    },
-    {
-      "title": "Make change stick",
-      "body": "Turn strategy into adoption through trust, accountability, and disciplined delivery."
-    }
-  ]
-};
+export const leadership = [
+  {
+    title: "Set priorities with the people using the data",
+    body: "I worked with business and IT leaders to decide which analytics problems to solve first. Demand forecasting gave inventory teams a way to weigh shortages against overstock."
+  },
+  {
+    title: "Give the team clear ownership",
+    body: "I led my engineering team through implementation and validation of the Fabric workloads. We checked each report with its business owner before switching workspaces."
+  },
+  {
+    title: "Plan for the day after a change",
+    body: "We kept a fallback plan during the migration and taught teams how to build their own reports. We also gave engineers a way to trace a spike in capacity use back to the job that caused it."
+  }
+];
 
 export const skillGroups = [
   {
-    "title": "Enterprise data platforms",
-    "items": [
+    title: "Enterprise data platforms",
+    items: [
       "Microsoft Fabric",
       "Azure SQL / SQL Server",
+      "Azure Data Factory",
+      "Metadata-driven pipelines",
+      "Medallion architecture",
+      "Spark and Parquet",
       "Lakehouse and warehouse architecture",
       "ETL / ELT",
       "SSIS",
@@ -271,24 +371,25 @@ export const skillGroups = [
       "Power BI",
       "SSAS",
       "Azure DevOps"
-    ],
-    "description": "Architecture, integration, performance, and delivery."
+    ]
   },
   {
-    "title": "Analytics & business applications",
-    "items": [
+    title: "Analytics & business applications",
+    items: [
       "Retail and e-commerce analytics",
       "Demand forecasting",
+      "XGBoost, LSTM and random forests",
+      "MLOps and feature stores",
+      "Risk ranking and backtesting",
       "Customer segmentation",
       "Marketing intelligence",
       "Financial and supply-chain reporting",
       "Reporting automation"
-    ],
-    "description": "Models and insight for real business decisions."
+    ]
   },
   {
-    "title": "Applied AI & engineering",
-    "items": [
+    title: "Applied AI & engineering",
+    items: [
       "Retrieval-augmented generation",
       "Azure AI Foundry",
       "Azure AI Search",
@@ -296,12 +397,11 @@ export const skillGroups = [
       "AI-assisted development",
       "Multi-agent workflows",
       "Knowledge and KPI tools"
-    ],
-    "description": "Practical applications, reusable workflows, and inspectable systems."
+    ]
   },
   {
-    "title": "Leadership & delivery",
-    "items": [
+    title: "Leadership & delivery",
+    items: [
       "Cross-functional team leadership",
       "Platform roadmaps",
       "Stakeholder communication",
@@ -309,340 +409,242 @@ export const skillGroups = [
       "Training and adoption",
       "Cost management",
       "Delivery sequencing"
-    ],
-    "description": "Strategy, team development, and lasting adoption."
+    ]
   }
 ];
 
 export const aiEngineering = [
   {
-    "index": "A–01",
-    "title": "AI in the workflow",
-    "summary": "Start with the business task.",
-    "detail": "Led retrieval-based knowledge applications with Azure AI Foundry and AI Search for customer-service work.",
-    "tags": [
-      "Retrieval-based knowledge",
-      "Customer-service workflows",
-      "Azure AI"
-    ]
+    title: "Retrieval with human review",
+    detail: "In the customer service pilot, Azure AI Search retrieved relevant material for customer-service questions. Representatives could review the evidence before using a suggested answer."
   },
   {
-    "index": "A–02",
-    "title": "Reusable agent skills",
-    "summary": "Turn expertise into repeatable workflows.",
-    "detail": "Versioned skills for data catalogs, relationship mapping, and transformation logic—with explicit inputs and reviewable outputs.",
-    "tags": [
-      "Agent skills",
-      "Data engineering",
-      "Reusable workflows"
-    ]
+    title: "Multi-agent delivery",
+    detail: "I coordinated eight AI agents that delivered over 1,500 pull requests. I isolate each task, limit its tools and reuse tested instructions for common jobs such as documenting data transformations."
   },
   {
-    "index": "A–03",
-    "title": "Coordinated development",
-    "summary": "Separate the work. Strengthen the review.",
-    "detail": "Focused roles for exploration, implementation, and independent review. Clear handoffs and maintainable context.",
-    "tags": [
-      "Multi-agent workflows",
-      "Review",
-      "Maintainability"
-    ]
+    title: "Independent review",
+    detail: "I separate research, implementation and review. A second reviewer checks the change against the original request and the test results. I document these practices in the Vibe Coding Repository Standard."
   },
   {
-    "index": "A–04",
-    "title": "Evidence and control",
-    "summary": "Keep the limits visible.",
-    "detail": "Preserve sources, distinguish suggestions from approved definitions, and label synthetic data clearly.",
-    "tags": [
-      "Sources",
-      "Human review",
-      "Clear boundaries"
-    ]
+    title: "Traceable sources",
+    detail: "In MirrorArc, I keep the original file alongside its derived knowledge. In MetricGraph, I show who owns a metric and which definition a report uses."
   }
-];
-
-export const aiPrinciples = [
-  "Start with the task, not the model.",
-  "Keep sources and decisions inspectable.",
-  "Make the current limits visible."
 ];
 
 export const projects = [
   {
-    "id": "mirrorarc",
-    "name": "MirrorArc",
-    "type": "Open-source toolkit",
-    "status": "Technical alpha",
-    "statusDetail": "Public repository and educational demo.",
-    "title": "Knowledge with a source trail.",
-    "summary": "Connect original files, Markdown, and working knowledge. See where information came from, how it connects, and when it needs refreshing.",
-    "problem": "Sources, summaries, and decisions lose context when their relationships disappear.",
-    "contribution": "Architecture, workflow design, and implementation with AI-assisted development.",
-    "approach": [
+    id: "mirrorarc",
+    name: "MirrorArc",
+    status: "Technical alpha",
+    title: "Source tracking for knowledge work",
+    summary: "MirrorArc connects original files to Markdown and derived notes. You can trace a summary back to its source and see when it needs a refresh.",
+    problem: "Sources, summaries, and decisions lose context when their relationships disappear.",
+    contribution: "Architecture, workflow design, and implementation with AI-assisted development.",
+    approach: [
       "Keep original records authoritative.",
       "Expose source relationships and lifecycle state.",
       "Connect catalog, metadata, and document views."
     ],
-    "boundary": "Technical alpha. The Ontario electricity workspace is educational: no live grid data, forecasting, alerts, or energy-sector affiliation.",
-    "links": [
+    boundary: "The Ontario electricity demo is educational. It uses no live grid data and provides no forecasts or alerts. The project is independent of the energy sector.",
+    links: [
       {
-        "label": "Explore the demo",
-        "href": "https://cz1993.github.io/MirrorArc/"
+        label: "Explore the demo",
+        href: "https://cz1993.github.io/MirrorArc/"
       },
       {
-        "label": "Read the repository",
-        "href": "https://github.com/cz1993/MirrorArc"
+        label: "Read the repository",
+        href: "https://github.com/cz1993/MirrorArc"
       },
       {
-        "label": "Project overview",
-        "href": "https://cz1993.github.io/MirrorArc/project/"
+        label: "Project overview",
+        href: "https://cz1993.github.io/MirrorArc/project/"
       }
     ],
-    "technology": [
+    technology: [
       "Python",
       "Markdown",
       "Source mirroring",
       "Knowledge relationships"
-    ],
-    "reflection": "Make existing knowledge easier to inspect and maintain."
+    ]
   },
   {
-    "id": "metricgraph",
-    "name": "MetricGraph",
-    "type": "Public engineering project",
-    "status": "Working synthetic-data demo",
-    "statusDetail": "Synthetic demo. Enterprise connectivity in development.",
-    "title": "Know what a KPI means.",
-    "summary": "Connect KPI definitions to calculations, owners, versions, and usage. Make conflicting measures and change impact easier to understand.",
-    "problem": "Reports multiply faster than agreement on what the numbers mean.",
-    "contribution": "Domain modeling, architecture, interface design, and implementation.",
-    "approach": [
+    id: "metricgraph",
+    name: "MetricGraph",
+    status: "Working synthetic-data demo",
+    title: "KPI governance for Microsoft Fabric and Power BI",
+    summary: "MetricGraph links the business definition of a key performance indicator to its calculation, owner, versions and reports. You can explore which reports a change would affect.",
+    problem: "Reports multiply faster than agreement on what the numbers mean.",
+    contribution: "Domain modeling, architecture, interface design, and implementation.",
+    approach: [
       "Separate business definitions from technical measures.",
       "Track versions, variants, ownership, and approvals.",
       "Show relationships and change impact."
     ],
-    "boundary": "Synthetic metadata and browser-session interactions only. No validated live Fabric tenant connection or live DAX execution.",
-    "links": [
+    boundary: "The demo uses synthetic metadata in the browser. It has no live Fabric tenant connection and does not execute DAX.",
+    links: [
       {
-        "label": "Explore the synthetic demo",
-        "href": "https://cz1993.github.io/MetricGraph/"
+        label: "Explore the synthetic demo",
+        href: "https://cz1993.github.io/MetricGraph/"
       },
       {
-        "label": "Read the repository",
-        "href": "https://github.com/cz1993/MetricGraph"
+        label: "Read the repository",
+        href: "https://github.com/cz1993/MetricGraph"
       }
     ],
-    "technology": [
+    technology: [
       "Microsoft Fabric / Power BI metadata",
       "React",
       "TypeScript",
       "Relational registry",
       "Graph exploration"
-    ],
-    "reflection": "Start with a business question. Make the definition traceable."
+    ]
   },
   {
-    "id": "vcrs",
-    "name": "Vibe Coding Repository Standard",
-    "shortName": "VCRS",
-    "type": "Open-source reference toolkit",
-    "status": "Public preview",
-    "statusDetail": "Codex-first reference implementation.",
-    "title": "Keep AI-assisted code understandable.",
-    "summary": "A reference toolkit for focused agent instructions, current documentation, and changes people can review.",
-    "problem": "Fast code generation can outpace shared understanding.",
-    "contribution": "Workflow design, repository practices, and reference implementation.",
-    "approach": [
+    id: "vcrs",
+    name: "Vibe Coding Repository Standard",
+    status: "Public preview",
+    title: "Repository practices for AI-assisted development",
+    summary: "VCRS is an independent, open-source toolkit for writing focused agent instructions, keeping documentation current and separating implementation from review.",
+    problem: "Fast code generation can outpace shared understanding.",
+    contribution: "Workflow design, repository practices, and reference implementation.",
+    approach: [
       "Inventory the repository before restructuring.",
       "Keep permanent instructions small.",
       "Separate implementation and review."
     ],
-    "boundary": "Independent community project. No vendor endorsement, official-standard status, or validated universal agent compatibility.",
-    "links": [
+    boundary: "This community project is a public preview, with no vendor endorsement or official standards status.",
+    links: [
       {
-        "label": "Explore the toolkit",
-        "href": "https://github.com/cz1993/vibe-coding-repository-standard"
+        label: "Explore the toolkit",
+        href: "https://github.com/cz1993/vibe-coding-repository-standard"
       }
     ],
-    "technology": [
+    technology: [
       "Repository standards",
       "Agent workflows",
       "Python validator",
       "Documentation practices"
-    ],
-    "reflection": "Faster generation should preserve clear understanding."
+    ]
   }
 ];
-
 
 export const education = [
   {
-    "id": "smith",
-    "years": "2020–2021",
-    "school": "Smith School of Business at Queen’s University",
-    "degree": "Master of Management in Artificial Intelligence",
-    "program": "Artificial intelligence and management",
-    "statement": "AI expertise connected to management decisions.",
-    "logo": "/smith-school-logo.png",
-    "logoAlt": "Smith School of Business at Queen’s University"
+    id: "smith",
+    years: "2020–2021",
+    school: "Smith School of Business at Queen’s University",
+    degree: "Master of Management in Artificial Intelligence",
+    program: "Artificial intelligence and management",
+    logo: "/smith-school-logo.webp",
+    logoAlt: "Smith School of Business at Queen’s University"
   },
   {
-    "id": "waterloo",
-    "years": "2011–2015",
-    "school": "University of Waterloo",
-    "degree": "Honours Mathematics — Mathematical Optimization",
-    "program": "Operations Research Specialization; Joint Honours Statistics",
-    "statement": "Mathematical rigor for complex decisions.",
-    "logo": "/university-of-waterloo-logo.png",
-    "logoAlt": "University of Waterloo"
-  }
-];
-
-export const academicThroughline = {
-  "title": "Rigor meets application.",
-  "detail": "Mathematical optimization, statistics, and AI management."
-};
-
-export const currentQuests = [
-  {
-    "state": "TECHNICAL ALPHA",
-    "title": "MirrorArc",
-    "detail": "Source-preserving knowledge for people and agents."
-  },
-  {
-    "state": "SYNTHETIC DEMO",
-    "title": "MetricGraph",
-    "detail": "KPI discovery and governance with synthetic data."
-  },
-  {
-    "state": "PUBLIC PREVIEW",
-    "title": "Vibe Coding Repository Standard",
-    "detail": "Focused instructions and reviewable AI-assisted code."
-  }
-];
-
-export const navigation = [
-  {
-    "label": "Work",
-    "href": "#work"
-  },
-  {
-    "label": "Experience",
-    "href": "#experience"
-  },
-  {
-    "label": "Leadership",
-    "href": "#leadership"
-  },
-  {
-    "label": "AI engineering",
-    "href": "#ai-engineering"
-  },
-  {
-    "label": "Projects",
-    "href": "#projects"
-  },
-  {
-    "label": "Education",
-    "href": "#education"
-  },
-  {
-    "label": "Notes",
-    "href": "/notes"
+    id: "waterloo",
+    years: "2011–2015",
+    school: "University of Waterloo",
+    degree: "Honours Mathematics — Mathematical Optimization",
+    program: "Operations Research Specialization and Joint Honours Statistics",
+    logo: "/university-of-waterloo-logo.webp",
+    logoAlt: "University of Waterloo"
   }
 ];
 
 export const seo = {
-  "title": "Ci Zhu | Data & AI Leader, Platform Modernization & Applied AI",
-  "description": "Explore Ci Zhu’s work in data platforms, analytics leadership, applied AI, and public tools for knowledge, KPI governance, and engineering.",
-  "socialTitle": "Ci Zhu — Data platforms, business decisions, and applied AI",
-  "socialDescription": "Enterprise leadership and hands-on building across data engineering, business analytics, and practical AI systems."
+  title: "Ci Zhu | Data & AI Leader in Greater Toronto",
+  description: "Ci Zhu leads data and AI teams in Greater Toronto. Explore Microsoft Fabric migrations, self-service analytics, demand forecasting and multi-agent engineering.",
+  notesTitle: "Field notes on data platforms and applied AI",
+  notesDescription: "Ci Zhu writes about Microsoft Fabric migration, knowledge governance and the decisions behind deploying AI in enterprise workflows."
 };
-
-export const footer = {
-  "name": "Ci Zhu",
-  "location": "Greater Toronto Area, Canada",
-  "linkLabels": {
-    "linkedin": "LinkedIn",
-    "github": "GitHub"
-  }
-};
-
 
 export const notes = [
   {
     slug: "governed-knowledge-over-another-chatbot",
-    number: "N—001",
-    date: "2026.07",
-    readTime: "4 min",
+    date: "2026-07",
+    modified: "2026-12-14",
     title: "Governed knowledge beats another chatbot",
-    excerpt:
-      "RAG can retrieve an answer. A durable knowledge system must also preserve source truth, review state, and the operating context around that answer.",
+    caseId: "rag",
+    excerpt: "A useful knowledge assistant lets people check the source, find out who owns it and see whether the answer still applies.",
     sections: [
       {
-        heading: "The hidden failure mode",
+        heading: "What happens when two sources disagree?",
         paragraphs: [
-          "Most enterprise AI demos optimize for the moment an answer appears. The harder problem begins after that moment: can a reviewer trace the source, see what changed, understand who owns the record, and know whether the answer is still current?",
-          "When those controls are missing, a polished interface can make uncertainty look authoritative. That is not a retrieval problem. It is an operating-model problem.",
-        ],
+          "Imagine a service representative asking whether a customer qualifies for a campaign. A current product page and an old campaign brief can both look relevant to a search engine. They can also give different answers.",
+          "Before designing a chat interface, I want to know which record governs that decision. A source link is useful only if a reviewer can tell which version it points to and what happened after it was written."
+        ]
       },
       {
-        heading: "Build the evidence path first",
+        heading: "Keep the original within reach",
         paragraphs: [
-          "A production-minded knowledge system keeps authoritative sources separate from generated representations, records review state, and makes change visible. Retrieval then becomes one interface over governed evidence — not a substitute for it.",
-          "This is the principle behind MirrorArc: source collections stay intact while inspectable, agent-ready knowledge layers are built around them. The goal is not more generated documents. The goal is a system that compounds understanding without losing provenance.",
-        ],
+          "In MirrorArc, I keep source files separate from the notes derived from them. A summary can change as someone learns more, while the original record stays available for comparison. That separation also makes it easier to see which summaries need another look when the source changes."
+        ]
       },
-    ],
+      {
+        heading: "Test the handoff",
+        paragraphs: [
+          "Give a reviewer two conflicting documents and the proposed answer. Can they find the governing document, identify the difference and decide whether to escalate? That exercise tells me more about the usefulness of a knowledge system than a smooth exchange with a chatbot."
+        ]
+      }
+    ]
   },
   {
     slug: "fabric-migration-is-an-operating-model",
-    number: "N—002",
-    date: "2026.07",
-    readTime: "3 min",
+    date: "2026-07",
+    modified: "2026-12-14",
     title: "A Fabric migration is an operating-model change",
-    excerpt:
-      "The architecture diagram is the easy part. Capacity economics, ownership, rollout sequencing, and user habits decide whether the platform creates leverage.",
+    caseId: "fabric",
+    excerpt: "A Microsoft Fabric migration changes who owns reports, how teams use capacity and when they can retire legacy licences.",
     sections: [
       {
-        heading: "Migration is not movement",
+        heading: "Start with a report people depend on",
         paragraphs: [
-          "Moving workloads into a modern platform can reproduce the same fragmentation at a higher level of abstraction. A successful migration changes how teams design, ship, observe, and retire data products.",
-          "That means platform decisions need to be paired with capacity management, workload standards, contingency plans, training, and an explicit path for decommissioning legacy cost.",
-        ],
+          "Pick a report that a team uses to make a recurring decision. Ask who checks the numbers, when the data has to be ready and what the team will do if a refresh fails. Those answers define a useful first migration test.",
+          "We started with parallel Power BI workspaces. That gave us a way to move reporting in stages and protect reporting continuity while people learned the new environment."
+        ]
       },
       {
-        heading: "Measure the operating result",
+        heading: "Check the cutover with the user",
         paragraphs: [
-          "The most useful migration metrics are not counts of moved assets. Look for shorter delivery cycles, clearer ownership, lower unit economics, fewer duplicate semantic models, and more decisions made from trusted products.",
-          "Technology provides the leverage. The operating model determines whether that leverage compounds.",
-        ],
+          "A report can refresh successfully while a user still lacks access or finds a different total. Before switching, I want the report owner to compare the same reporting period in both places and trace any difference back to its source.",
+          "Keep a fallback plan until the business team knows where to find its reports and who can help. Then decide which workspaces and licences can be retired."
+        ]
       },
-    ],
+      {
+        heading: "Separate the cost questions",
+        paragraphs: [
+          "The count of retired licences answers one question. The combined cost of databases, compute and Fabric capacity answers another. Track them separately to see whether a lower bill in one place has moved cost into another."
+        ]
+      }
+    ]
   },
   {
     slug: "from-ai-demo-to-enterprise-system",
-    number: "N—003",
-    date: "2026.07",
-    readTime: "3 min",
+    date: "2026-07",
+    modified: "2026-12-14",
     title: "From AI demo to enterprise system",
-    excerpt:
-      "The difference is rarely model quality alone. It is evaluation, ownership, workflow fit, cost visibility, and a safe way to improve after launch.",
+    caseId: "agent-skills",
+    excerpt: "An enterprise AI pilot needs a specific task, a person who can check the output and a way to learn from errors.",
     sections: [
       {
-        heading: "Optimize for the workflow",
+        heading: "Choose a decision before choosing a model",
         paragraphs: [
-          "An AI capability earns its place when it shortens or improves a real decision. Start with the job, the evidence available at that moment, and the consequence of a wrong answer. The model comes after the workflow contract.",
-          "This changes the design conversation: response quality still matters, but so do latency, escalation, citations, permissions, and the handoff between human judgment and machine assistance.",
-        ],
+          "A request to build an assistant leaves too much open. A request to help a representative find the current terms of a campaign gives the team a user, a source to inspect and a consequence to consider if the answer is wrong.",
+          "For that task, a useful response should make the relevant passage easy to check. If the available material is out of date, the representative needs a clear way to escalate the question."
+        ]
       },
       {
-        heading: "Design for learning after launch",
+        heading: "Make one failure useful",
         paragraphs: [
-          "Production AI needs observable failure modes and a review loop. Teams should know which questions fail, which sources are weak, what the system costs, and who can change the behavior.",
-          "A demo proves possibility. An enterprise system creates a controlled way to learn repeatedly.",
-        ],
+          "Take a wrong answer and work backwards. Was the correct source available? Did retrieval return it? Did the model change the meaning? Could the reviewer see the problem before acting? Each answer points to a different fix.",
+          "A missing policy calls for a conversation with its owner. A relevant passage buried in a long list calls for a retrieval change. Rewriting the prompt can leave both problems untouched."
+        ]
       },
-    ],
-  },
+      {
+        heading: "Decide what earns a wider release",
+        paragraphs: [
+          "I would keep a set of reviewed questions with expected sources, including cases where no answer is justified. Recheck them after a change, look at the time a reviewer spends and agree on who can pause or reverse a rollout."
+        ]
+      }
+    ]
+  }
 ];

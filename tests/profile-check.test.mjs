@@ -54,10 +54,41 @@ test("reads paragraph text from compressed and stored .docx files", () => {
 
 test("accepts figures that match the record", () => {
   const { failures, seen } = checkSurface(config, plain,
-    "Lowered cost by 10%–15%, retired about 600 Power BI Pro licences and shortened deployment cycles by 30%.");
+    "Lowered cost by 20%–25%, retired about 600 Power BI Pro licences and shortened deployment cycles by 30%.");
   assert.deepEqual(failures, []);
-  assert.deepEqual(seen["platform-cost"], ["10–15"]);
+  assert.deepEqual(seen["platform-cost"], ["20–25"]);
   assert.deepEqual(seen["licences-retired"], ["600"]);
+});
+
+test("adoption, shared measures and MAP backtest claims use the approved scope and figures", () => {
+  const source = config.surfaces.find(surface => surface.id === "site-source");
+  const { seen, failures } = checkSurface(config, source, readSurface(source));
+  assert.deepEqual(failures, []);
+  for (const [id, value] of Object.entries({
+    adoption: "8", "shared-measures": "70", "pipeline-sources": "20",
+    "map-review": "10", "map-coverage": "35", "map-lift": "3.5",
+  })) assert.deepEqual(seen[id], [value], id);
+  for (const claim of [
+    "12× platform adoption", "60% fewer conflicting KPIs", "30+ source systems",
+    "The highest-risk 20% of pairs", "Caught 55% of new exceptions", "5× the random baseline",
+    "Types of systems integrated", "Departments on one data roadmap",
+  ]) assert.ok(checkSurface(config, source, claim).failures.length, claim);
+});
+
+test("the new measures distinguish time to decision, delivery volume and the current cost range", () => {
+  const site = { id: "site-source" };
+  const { failures, seen } = checkSurface(config, site,
+    "20–25% average savings. Time from raw data to a decision fell by 90%. Eight AI agents delivered 1,500+ pull requests.");
+  assert.deepEqual(failures, []);
+  assert.deepEqual(seen["decision-time"], ["90"]);
+  assert.deepEqual(seen["agent-delivery"], ["1500"]);
+  assert.deepEqual(seen["agent-team"], ["eight"]);
+  for (const claim of [
+    "10–15% lower costs", "60 hours", "600 legacy licences", "10% less time from data to decision",
+    "9 AI agents", "2,000 pull requests", "3,100 hours",
+  ]) {
+    assert.ok(checkSurface(config, site, claim).failures.length, claim);
+  }
 });
 
 test("flags a figure that differs from the record", () => {

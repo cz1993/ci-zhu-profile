@@ -1,5 +1,27 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797313584857,
+      "tag": "0000_node_feedback",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797313730306,
+      "tag": "0001_reports",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797314931288,
+      "tag": "0002_endorsement_reports",
+      "breakpoints": true
+    }
+  ]
 }

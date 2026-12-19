@@ -1,0 +1,196 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "ed77f0ed-3b38-4812-ad42-943a9d041fae",
+  "prevId": "0f07ed6e-d1ad-48f8-bec5-987eb0c4ff5c",
+  "tables": {
+    "node_feedback": {
+      "name": "node_feedback",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "node": {
+          "name": "node",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "visitor": {
+          "name": "visitor",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "body": {
+          "name": "body",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created": {
+          "name": "created",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "one_endorsement": {
+          "name": "one_endorsement",
+          "columns": [
+            "node",
+            "visitor"
+          ],
+          "isUnique": true,
+          "where": "\"node_feedback\".\"kind\" = 'endorsement'"
+        },
+        "by_topic": {
+          "name": "by_topic",
+          "columns": [
+            "node",
+            "status",
+            "kind",
+            "id"
+          ],
+          "isUnique": false
+        },
+        "by_visitor": {
+          "name": "by_visitor",
+          "columns": [
+            "visitor",
+            "created"
+          ],
+          "isUnique": false
+        },
+        "recent_feedback": {
+          "name": "recent_feedback",
+          "columns": [
+            "created"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "feedback_type": {
+          "name": "feedback_type",
+          "value": "(\"node_feedback\".\"kind\" = 'endorsement' AND \"node_feedback\".\"body\" IS NULL AND \"node_feedback\".\"name\" IS NULL)\n    OR (\"node_feedback\".\"kind\" = 'comment' AND \"node_feedback\".\"body\" IS NOT NULL AND length(\"node_feedback\".\"body\") BETWEEN 1 AND 360)"
+        },
+        "feedback_status": {
+          "name": "feedback_status",
+          "value": "\"node_feedback\".\"status\" IN ('pending','approved','hidden')"
+        }
+      }
+    },
+    "feedback_reports": {
+      "name": "feedback_reports",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "feedback_id": {
+          "name": "feedback_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "visitor": {
+          "name": "visitor",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created": {
+          "name": "created",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "one_report": {
+          "name": "one_report",
+          "columns": [
+            "feedback_id",
+            "visitor"
+          ],
+          "isUnique": true
+        },
+        "recent_reports": {
+          "name": "recent_reports",
+          "columns": [
+            "created"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "feedback_reports_feedback_id_node_feedback_id_fk": {
+          "name": "feedback_reports_feedback_id_node_feedback_id_fk",
+          "tableFrom": "feedback_reports",
+          "tableTo": "node_feedback",
+          "columnsFrom": [
+            "feedback_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}
