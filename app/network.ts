@@ -58,6 +58,7 @@ export const layout: Record<NodeId, Coordinates> = {
   "source-provenance": [69, 35.5, -13],
   "metric-impact": [59, 66.5, 3],
   "agent-review": [50.5, 31, 22],
+  "island-discoveries": [26, 61, 15],
   "fabric-transition": [47.5, 67.5, -11],
 };
 export const nodes = nodeIds.map((id) => ({ id, ...nodeInfo(id), position: layout[id] }));

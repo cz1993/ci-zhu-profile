@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { access, readFile, readdir, stat } from "node:fs/promises";
 import test from "node:test";
 import { findPath } from "../app/traversal.mjs";
 import { checkSurface, htmlText, loadConfig, normalize } from "../profile/check.mjs";
 
 const projectRoot = new URL("../", import.meta.url);
 
-async function render(pathname = "/", origin = "http://localhost") {
+async function render(pathname = "/", origin = "http://localhost", fetchAsset) {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}-${origin}-${pathname}`);
   const { default: worker } = await import(workerUrl.href);
@@ -17,7 +17,7 @@ async function render(pathname = "/", origin = "http://localhost") {
     }),
     {
       ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
+        fetch: fetchAsset ?? (async () => new Response("Not found", { status: 404 })),
       },
     },
     {
@@ -122,7 +122,7 @@ test("the theme preference loads before the site and the map has a static bluepr
   assert.match(head, /prefers-color-scheme: dark/);
   assert.match(html, /class="drawing-guides"/);
   assert.match(html, /class="drawing-caption"/);
-  assert.match(normalize(htmlText(html)), /55 nodes · 120 links/);
+  assert.match(normalize(htmlText(html)), /56 nodes · 125 links/);
 });
 
 test("five featured credentials agree with the visible profile and verification links", async () => {
@@ -227,7 +227,7 @@ test("publishes the canonical sitemap and keeps the existing public crawler acce
   assert.equal(sitemap.status, 200);
   assert.match(sitemap.headers.get("content-type"), /xml/);
   const urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  assert.deepEqual(urls.sort(), ["/", ...readingPaths].map(path => origin + path).sort());
+  assert.deepEqual(urls.sort(), ["/", "/viberoll/", ...readingPaths].map(path => origin + path).sort());
 });
 
 test("every public reading page has its own server HTML, metadata, author and crawlable link", async () => {
@@ -370,13 +370,56 @@ test("the initial spotlight contains only the outcome and its connected techniqu
   assert.deepEqual(vertices.filter(([, , , attrs]) => attrs.includes("data-lit")).map(([, id]) => id), [focus]);
 });
 
+test("VibeRoll follows VCRS and links to the installed game and public repository", async () => {
+  const html = (await (await render()).text()).split("</main>")[0];
+  const cards = [...html.matchAll(/<article class="project" id="([^"]+)">([\s\S]*?)<\/article>/g)];
+  assert.deepEqual(cards.map(([, id]) => id), ["mirrorarc", "metricgraph", "vcrs", "viberoll"]);
+  const card = cards[3][2];
+  const { config } = loadConfig({ overlay: false });
+  const project = config.projects.find(p => p.id === "viberoll");
+  assert.equal(project.url, "https://github.com/cz1993/viberoll");
+  assert.ok(card.includes('href="' + project.url + '"'));
+  assert.match(card, /href="\/viberoll\/">Play VibeRoll<\/a>/);
+  assert.match(card, /aria-label="VibeRoll [^"]+island\."/);
+  assert.match(html, /data-topic="island-discoveries" href="#viberoll"/);
+});
+
+test("the Worker ships the full game at its own path and keeps saves on the canonical host", async () => {
+  const game = new URL("dist/client/viberoll/", projectRoot);
+  const release = new URL("node_modules/viberoll-web/site/", projectRoot);
+  for (const path of await readdir(release, { recursive: true })) {
+    const file = new URL(path, release);
+    if ((await stat(file)).isFile()) {
+      assert.ok((await readFile(file)).equals(await readFile(new URL(path, game))), path);
+    }
+  }
+  const html = await readFile(new URL("index.html", game), "utf8");
+  assert.match(html, /rel="canonical" href="https:\/\/ci-zhu\.com\/viberoll\/"/);
+  assert.match(html, /src="\/viberoll\/assets\/[^"]+\.js"/);
+  assert.match(html, /href="\/viberoll\/assets\/[^"]+\.css"/);
+  for (const [, path] of html.matchAll(/(?:href|src)="(\/[^"]+)"/g)) {
+    assert.ok(path.startsWith("/viberoll/"), path);
+    await access(new URL("dist/client" + path, projectRoot));
+  }
+  const worker = JSON.parse(await readFile(new URL("dist/server/wrangler.json", projectRoot), "utf8"));
+  for (const path of ["/viberoll", "/viberoll/"]) {
+    assert.ok(worker.assets.run_worker_first.includes(path));
+    const requestPath = path + "?from=projects";
+    const redirected = await render(requestPath, "https://cz1993.com");
+    assert.equal(redirected.status, 308);
+    assert.equal(redirected.headers.get("location"), origin + requestPath);
+    const response = await render(requestPath, origin, request => new Response(request.url));
+    assert.equal(await response.text(), origin + requestPath);
+  }
+});
+
 test("work and project drawings include text alternatives and reproduce the case data", async () => {
   const html = (await (await render()).text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
   const work = html.slice(html.indexOf('id="work"'), html.indexOf('id="experience"'));
   const projects = html.slice(html.indexOf('id="projects"'), html.indexOf('id="now"'));
-  for (const section of [work, projects]) {
+  for (const [section, count] of [[work, 3], [projects, 4]]) {
     const drawings = [...section.matchAll(/<svg class="drawing"([^>]*)>/g)];
-    assert.equal(drawings.length, 3);
+    assert.equal(drawings.length, count);
     for (const [, attributes] of drawings) {
       assert.match(attributes, /role="img"/);
       assert.match(attributes, /aria-label="[^"]+"/);
@@ -395,10 +438,10 @@ test("work and project drawings include text alternatives and reproduce the case
 test("one connected graph and its full subject index are visible without JavaScript", async () => {
   const html = (await (await render()).text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
   const nodes = [...html.matchAll(/data-node="([^"]+)" data-type="([^"]+)"/g)];
-  assert.equal(nodes.length, 55);
+  assert.equal(nodes.length, 56);
   const vertices = new Map(nodes.map(([,id,kind]) => [id,kind]));
   assert.equal(vertices.size, nodes.length);
-  for (const [kind,count] of Object.entries({ Knowledge:12, Experience:29, Outcome:14 })) {
+  for (const [kind,count] of Object.entries({ Knowledge:12, Experience:29, Outcome:15 })) {
     assert.equal(nodes.filter(node => node[2] === kind).length,count);
   }
   const adjacency = new Map([...vertices.keys()].map(id => [id,new Set()]));
@@ -514,8 +557,9 @@ test("node shapes, relationship lines and outcome names agree with the three-col
       outcomes.set(id, label);
     }
   }
-  assert.equal(types.size, 55);
-  assert.equal(outcomes.size, 14);
+  assert.equal(types.size, 56);
+  assert.equal(outcomes.size, 15);
+  assert.equal(outcomes.get("island-discoveries"), "Island discoveries");
   assert.equal(outcomes.get("platform-savings"), "Lower platform costs");
   assert.equal(outcomes.get("reporting-time"), "Faster decisions");
   assert.equal(outcomes.get("release-time"), "Automated releases");
@@ -525,7 +569,7 @@ test("node shapes, relationship lines and outcome names agree with the three-col
     "Knowledge-Outcome": "dashed",
   };
   const edges = [...html.matchAll(/data-from="([^"]+)" data-to="([^"]+)" data-edge="(\w+)"/g)];
-  assert.equal(edges.length, 120);
+  assert.equal(edges.length, 125);
   for (const [, from, to, style] of edges) {
     assert.equal(style, styles[types.get(from) + "-" + types.get(to)], from + " → " + to);
   }

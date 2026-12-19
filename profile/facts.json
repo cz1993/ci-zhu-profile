@@ -58,7 +58,8 @@
   "projects": [
     { "id": "mirrorarc", "name": "MirrorArc", "url": "https://github.com/cz1993/MirrorArc", "status": "Open-source technical alpha", "boundary": "A public demonstration, not an enterprise deployment. Star counts change; write them as a floor such as '90+' and re-check before each use." },
     { "id": "metricgraph", "name": "MetricGraph", "url": "https://github.com/cz1993/MetricGraph", "status": "Working synthetic-data demo", "boundary": "The public demo has no live Fabric tenant connection and no live DAX execution." },
-    { "id": "vcrs", "name": "Vibe Coding Repository Standard", "url": "https://github.com/cz1993/vibe-coding-repository-standard", "status": "Open-source public preview", "boundary": "An independent community project with no vendor endorsement." }
+    { "id": "vcrs", "name": "Vibe Coding Repository Standard", "url": "https://github.com/cz1993/vibe-coding-repository-standard", "status": "Open-source public preview", "boundary": "An independent community project with no vendor endorsement." },
+    { "id": "viberoll", "name": "VibeRoll", "url": "https://github.com/cz1993/viberoll", "status": "Playable browser game", "boundary": "The game simulates fictional AI models. Progress is saved in the current browser." }
   ],
 
   "surfaces": [

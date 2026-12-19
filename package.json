@@ -40,6 +40,7 @@
     "react-server-dom-webpack": "19.2.6",
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3",
+    "viberoll-web": "https://github.com/cz1993/viberoll/releases/download/v0.1.1/viberoll-web-0.1.1.tgz",
     "vinext": "0.0.50",
     "vite": "8.0.13",
     "wrangler": "4.92.0"

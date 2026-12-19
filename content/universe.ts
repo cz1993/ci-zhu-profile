@@ -410,6 +410,26 @@ export const outcomes = [
     ],
   },
   {
+    id: "island-discoveries",
+    label: "Island discoveries",
+    title: "VibeRoll · Build an island one prompt at a time",
+    projectId: "viberoll",
+    detail:
+      "In my browser game, fictional AI models make discoveries and mistakes. Players decide when to spend tokens on more attempts and when to improve their checks.",
+    links: [
+      [
+        "validation",
+        "probability",
+        "The same starting seed and sequence of actions reproduce a game. Tests can then detect a change in the rules without a lucky draw masking it.",
+      ],
+      [
+        "heuristics",
+        "human-factors",
+        "The game reveals controls as players need them. The first lesson asks them to collect a discovery before they manage a squad.",
+      ],
+    ],
+  },
+  {
     id: "fabric-transition",
     label: "Reports during migration",
     title: "Move reporting in stages",
