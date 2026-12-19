@@ -536,6 +536,13 @@ test("the review screen stays out of search and contains no visitor records", as
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /name="robots" content="noindex,? ?nofollow"/);
-  assert.match(html, /Owner review key/);
+  assert.match(html, /<h1>Feedback review<\/h1>/);
   assert.doesNotMatch(html, /FEEDBACK_REVIEW_KEY|feedback_reports|node_feedback/);
+});
+
+test("the moderation key cannot be submitted through a native form before hydration", async () => {
+  const html = await (await render("/moderate")).text();
+  const initial = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  assert.doesNotMatch(initial, /<form\b|<input\b[^>]*type="password"/i);
+  assert.match(initial, /Enable JavaScript to review feedback/);
 });

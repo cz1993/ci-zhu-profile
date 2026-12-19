@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { nodeInfo, type NodeId } from "@/content/universe";
 import type { Comment } from "../node-feedback";
+import { useHydrated } from "../use-hydrated";
 
 type Entry = Pick<Comment, "id" | "created" | "name"> & {
   kind: "endorsement" | "comment";
@@ -13,6 +14,8 @@ type Entry = Pick<Comment, "id" | "created" | "name"> & {
 };
 
 export function Review() {
+  const hydrated = useHydrated();
+  const keyInput = useRef<HTMLInputElement>(null);
   const token = useRef("");
   const [filter, setFilter] = useState("reported");
   const [entries, show] = useState<Entry[]>();
@@ -46,6 +49,9 @@ export function Review() {
       wait(false);
     }
   }
+  // Only the client handler can send the key in the Authorization header.
+  // Keep it out of native form data even after hydration.
+  if (!hydrated) return <noscript>Enable JavaScript to review feedback.</noscript>;
   return (
     <div className="feedback">
       {entries ? (
@@ -103,14 +109,14 @@ export function Review() {
         <form
           onSubmit={(event) => {
             event.preventDefault();
-            token.current = String(new FormData(event.currentTarget).get("token"));
+            token.current = keyInput.current!.value;
             event.currentTarget.reset();
             load();
           }}
         >
           <label>
             Owner review key
-            <input type="password" required name="token" autoComplete="off" />
+            <input ref={keyInput} type="password" required autoComplete="off" />
           </label>
           <button className="button" disabled={busy}>
             Review feedback
