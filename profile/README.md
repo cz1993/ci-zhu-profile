@@ -11,6 +11,7 @@ figure changed in one place is caught everywhere else.
 |---|---|
 | `facts.json` | The record: roles and dates, education, each claim with its status and its wording limits, projects and their status, and the rules the check applies. Public facts only. |
 | `credentials.json` | Approved certificate titles, dates and available public verification details. The homepage and its structured data both read this file. |
+| `context.mjs` | Generates a short Markdown brief or a structured JSON reference from approved fields and public site content. |
 | `check.mjs` | The integrity check. Reads each surface, compares it with the record, prints what differs. Standard library only; GitHub is read through the GitHub CLI. |
 | `private.example.json` | The shape of the private overlay. |
 | `local.json` | Not committed. Points to the folder that holds the private overlay. |
@@ -35,6 +36,35 @@ without claiming current status.
 
 `local.json` contains one line, `{ "privateDir": "<folder>" }`. Without it the
 check runs on the public record alone.
+
+## Reuse the profile
+
+Use the brief to draft a bio, tailor a résumé or prepare for an interview.
+The JSON adds the underlying cases, reporting lines, limits on claims and
+links from academic definitions through practical techniques to outcomes.
+A case’s `relevantTraining` entries refer to `id` values in `certifications`.
+They identify related training. The examples explain how a concept applies
+without implying that Ci deployed every example in a project.
+
+Run these commands from the repository root to recreate the two shareable files.
+
+```bash
+mkdir -p outputs
+npm run --silent profile:context > outputs/Ci-Zhu-Profile-Context.md
+npm run --silent profile:context -- --json > outputs/Ci-Zhu-Profile-Context.json
+(cd outputs && zip -q - Ci-Zhu-Profile-Context.md Ci-Zhu-Profile-Context.json > Ci-Zhu-Profile-Context.zip)
+```
+
+The exporter disables the private overlay and checks both formats before
+writing to standard output. Share only these generated files. Keep the source
+records and the private folder separate. The date comes from `facts.json`.
+Update that record and rerun the export when the underlying facts change.
+
+The `context` section maps the website's Impact and Scale cards to claims.
+It groups six cases into three areas of selected work and keeps supporting
+commerce experience in career history. Keep the methods, measurement scope
+and publication limits with the relevant claim. Use `npm run test:profile`
+to verify the exported content and references.
 
 ## Run the check
 

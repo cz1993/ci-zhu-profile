@@ -14,6 +14,25 @@
     }
   },
 
+  "context": {
+    "summary": "I work with business and IT leaders to identify decisions that depend on better data. My teams build self-service analytics platforms, forecast demand and automate software delivery. I take responsibility for the engineering, rollout and adoption.",
+    "basis": "This reference draws on Ci Zhu’s interviews and published portfolio. Treat self-reported figures as owner estimates or reported results, even when they also appear on the website.",
+    "impact": { "cost": "platform-cost", "decision": "decision-time", "deployment": "deployment-cycles" },
+    "scale": { "team": "adoption", "systems": "shared-measures", "agents": "agent-delivery" },
+    "work": [
+      { "area": "Data platforms", "cases": ["fabric", "integration"], "facts": ["fabric-transition", "fabric-capacity", "metadata-integration"] },
+      { "area": "Decision science", "cases": ["forecast", "map-intelligence"], "facts": ["lg-forecast", "map-backtest"] },
+      { "area": "AI & engineering", "cases": ["rag", "agent-skills"], "facts": ["rag-pilot", "release-practice", "agent-workflows"] }
+    ],
+    "guidance": [
+      "Keep headline results and selected work employer-free. Name employers in the career history. Attribute team delivery, personal contributions and independent projects accurately.",
+      "Preserve ranges, estimates, minimums, dates and denominators. Do not convert elapsed time into labour or money, or a backtest into a business result.",
+      "Describe methods without naming private ventures, internal tools, clients, products or prices. Keep accounting and ERP integrations generic.",
+      "Define academic concepts precisely before giving applications. An illustrative example does not establish a course, deployment or measured result.",
+      "Use the recorded certificate titles, dates, numbers, IDs and issuer links where available. Check the issuer before claiming a renewal or current standing. A training link indicates relevance to a case. It cannot establish who delivered it."
+    ]
+  },
+
   "roles": [
     { "id": "enercare-sm", "employer": "Enercare", "title": "Senior Manager, Data Strategy and Analytics", "start": "2024", "end": "Present" },
     { "id": "lg-sm", "employer": "LG Electronics", "title": "Senior Manager, Digital Transformation and Data Science", "start": "2022", "end": "2023", "award": "LG Excellence Award" },
@@ -23,43 +42,44 @@
   ],
 
   "education": [
-    { "id": "queens", "school": "Smith School of Business", "credential": "Master of Management in Artificial Intelligence", "start": "2020", "end": "2021" },
-    { "id": "waterloo", "school": "University of Waterloo", "credential": "Honours Mathematics", "start": "2011", "end": "2015" }
+    { "id": "queens", "school": "Smith School of Business", "credential": "Master of Management in Artificial Intelligence", "start": "2020", "end": "2021", "university": "Queen’s University" },
+    { "id": "waterloo", "school": "University of Waterloo", "credential": "Honours Mathematics", "start": "2011", "end": "2015", "field": "Mathematical Optimization", "specialization": "Operations Research Specialization and Joint Honours Statistics" }
   ],
 
   "facts": [
-    { "id": "practices", "statement": "Hands-on experience with Apache Spark, medallion architecture, metadata-driven pipelines, MLOps, Nielsen’s usability heuristics and SOLID principles.", "status": "self-reported", "note": "These are skills. Associate a specific project result with a tool only when separately supported." },
-    { "id": "knowledge", "statement": "Graph theory studies included adjacency representations, BFS, DFS, shortest paths, trees, planarity, coloring, Eulerian and Hamiltonian problems, and applications to networks, routing, fleet optimization, infrastructure, scheduling and knowledge graphs. Other foundations include game theory and Markov chains.", "status": "self-reported", "note": "Describe related concepts without inferring course enrolments or specific model implementations." },
-    { "id": "experience-years", "statement": "About ten years in data; 5+ years leading teams.", "status": "confirmed" },
-    { "id": "enercare-team", "statement": "Enercare team of 8: 4 full-time engineers, 2 contractors, 2 dotted-line Power BI developers.", "status": "confirmed" },
-    { "id": "enercare-departments", "statement": "The Enercare team serves eight departments.", "status": "confirmed", "note": "An older resume said '5 business units' and listed six. Eight is the current figure." },
-    { "id": "platform-cost", "statement": "Average data platform savings of 20–25% through 2026 across Azure SQL, compute and Microsoft Fabric.", "status": "self-reported", "note": "Includes orchestration, database objects, queries, cloud sizing, reservation plans and legacy licence retirement. Keep the range." },
-    { "id": "licences-retired", "statement": "Approximately 600 legacy Power BI Pro licences retired.", "status": "self-reported" },
-    { "id": "deployment-cycles", "statement": "30% shorter deployment cycles from Azure DevOps pipelines and the standard release process.", "status": "self-reported", "note": "Measures cycle time. It predates the multi-agent work and must not be attributed to it." },
-    { "id": "agent-delivery", "statement": "A team of eight AI agents delivered more than 1,500 pull requests.", "status": "self-reported", "note": "Keep this separate from deployment cycle time. Pull request count does not establish merge count, delivery dates or defect rate." },
-    { "id": "fabric-transition", "statement": "Staged move to Microsoft Fabric designed to protect reporting continuity; orchestration and near-real-time work is a later, ongoing phase.", "status": "confirmed", "note": "Say 'protect reporting continuity'. Do not say 'zero disruption'." },
-    { "id": "fabric-capacity", "statement": "Led engineering implementation and validation. Built a layer over capacity metrics to guide Spark configuration, pipeline schedules, artifact selection and lakehouse file layout.", "status": "self-reported" },
-    { "id": "adoption", "statement": "At least 8× as many people used the shared data platform after self-service analytics and reporting became available.", "status": "self-reported", "note": "Use the conservative minimum. Omit the underlying user counts." },
-    { "id": "shared-measures", "statement": "A medallion architecture with a conformed master model reduced conflicting and redundant dashboard measures and KPIs by 70%.", "status": "self-reported" },
-    { "id": "metadata-integration", "statement": "Metadata-driven Azure Data Factory and Microsoft Fabric pipelines integrated 20+ source systems.", "status": "self-reported", "note": "Separate from the earlier SQL Server reporting workflow." },
-    { "id": "map-backtest", "statement": "In a four-week backtest, the highest-risk 10% of retailer–product pairs accounted for 35% of new exceptions, 3.5× the expected random baseline. Unscorable pairs accounted for 2% of new exceptions.", "status": "confirmed", "note": "Report aggregate validation results only. No operational impact was measured." },
-    { "id": "agent-workflows", "statement": "Independent engineering work with isolated tasks, reusable agent skills, explicit handoffs, tests and independent review.", "status": "self-reported" },
-    { "id": "rag-pilot", "statement": "Retrieval-based knowledge assistant on Azure AI Foundry and AI Search, deployed as a pilot with human review.", "status": "confirmed", "note": "A pilot, not a mature production success." },
-    { "id": "lg-team", "statement": "LG analytics team of 7: 3 direct developer reports and 4 dotted-line department analysts.", "status": "confirmed" },
-    { "id": "lg-integrations", "statement": "At LG: 20+ systems and platforms integrated, 100+ files processed daily.", "status": "self-reported" },
-    { "id": "career-integrations", "statement": "Across the career: 25+ systems and external platforms integrated.", "status": "self-reported", "note": "Career-wide. Keep it separate from the LG figure of 20+." },
-    { "id": "system-types", "statement": "Five categories of integrations include accounting, ERP, CRM, commerce and payments. Examples include Salesforce CRM, Shopify, Magento, PayPal, Adyen and Affirm.", "status": "self-reported", "note": "Keep accounting and ERP product names generic." },
-    { "id": "decision-time", "statement": "For recurring product reporting, the time from raw data to a decision fell to about 10% of the original duration.", "status": "self-reported", "note": "A 90% reduction in elapsed time. This is an estimate for the workflow, independent of person-hours." },
-    { "id": "lg-forecast", "statement": "Demand forecasting system with a reported MAPE of 10.8. It selects among XGBoost, LSTM and random forest models by retailer and product category. The MLOps workflow includes a feature store, tuning, drift monitoring and retraining.", "status": "self-reported" },
+    { "id": "practices", "statement": "I have used Apache Spark, medallion architecture, metadata-driven pipelines, MLOps, Nielsen’s usability heuristics and SOLID principles in practice.", "status": "self-reported", "note": "These are skills. Associate a specific project result with a tool only when separately supported." },
+    { "id": "knowledge", "statement": "At Waterloo I studied adjacency lists and matrices, breadth-first search (BFS), depth-first search (DFS), shortest paths, and proofs involving trees, planarity, colouring, and Eulerian and Hamiltonian problems. Applications include network and infrastructure design, fleet routing, scheduling and knowledge graphs. Other foundations include game theory and Markov chains.", "status": "self-reported", "note": "Describe related concepts without inferring course enrolments or specific model implementations." },
+    { "id": "experience-years", "statement": "I’ve worked in data for about a decade and led teams for 5+ years.", "status": "confirmed" },
+    { "id": "enercare-team", "statement": "At Enercare I set the data roadmap with business and IT leaders. I lead four full-time engineers, two contractors and two Power BI developers with dotted-line reporting. My team owns the platform from architecture through rollout.", "status": "confirmed" },
+    { "id": "enercare-departments", "statement": "The Enercare team serves eight departments.", "status": "confirmed", "note": "Use this for the scope of the role. Measure adoption by the change in platform users." },
+    { "id": "platform-cost", "statement": "Through 2026, I calculated average platform cost savings of 20–25% across Azure SQL, compute and Microsoft Fabric.", "status": "self-reported", "note": "The range covers all three services and all of these changes together.", "method": "We tuned orchestration, database objects and SQL queries, matched cloud capacity and reservations to demand, and retired legacy software licences." },
+    { "id": "licences-retired", "statement": "Approximately 600 legacy Power BI Pro licences retired.", "status": "self-reported", "note": "Historical detail. Omit the quantity and product from headline results, the website and reusable context." },
+    { "id": "deployment-cycles", "statement": "Deployment cycles were 30% shorter after I standardized releases in Azure DevOps.", "status": "self-reported", "note": "The improvement predates the work with AI agents. Only cycle time was quantified.", "method": "Reusable, versioned pipelines automated checks that engineers previously had to remember to run by hand." },
+    { "id": "agent-delivery", "statement": "I coordinated eight AI agents that delivered more than 1,500 pull requests for review.", "status": "self-reported", "note": "The count covers submissions for review. It cannot establish merge counts, time saved or defect rates.", "method": "I split independent engineering work across isolated workspaces and assigned each change an owner and an independent reviewer." },
+    { "id": "fabric-transition", "statement": "I led my engineering team through the design, implementation, validation and rollout of a phased Microsoft Fabric migration.", "status": "confirmed", "note": "Work on orchestration and near-real-time ingestion continues.", "method": "We used Azure SQL mirroring and lakehouse shortcuts. We ran Power BI workspaces in parallel, checked totals and access with report owners, and kept a fallback plan to protect reporting continuity." },
+    { "id": "fabric-capacity", "statement": "We built a layer over Fabric capacity metrics to separate billable and nonbillable compute by item, operation and time window.", "status": "self-reported", "method": "We could distinguish overlapping refreshes from a single costly job, then stagger pipeline runs, adjust Spark pools, choose a different Fabric artifact or reorganize lakehouse Parquet files." },
+    { "id": "adoption", "statement": "At least 8× as many people used the shared platform after we introduced self-service analytics and reporting.", "status": "self-reported", "note": "Keep this conservative minimum and omit the underlying user counts.", "method": "We gave business teams access to shared data and trained them to build their own reports." },
+    { "id": "shared-measures", "statement": "Dashboards had 70% fewer conflicting or redundant measures and KPIs.", "status": "self-reported", "method": "We preserved source records in bronze, validated and standardized them in silver, and published gold tables with a conformed master model. Authors could reuse one definition for each measure.", "note": "This reduction applies only to conflicting and redundant measures." },
+    { "id": "metadata-integration", "statement": "I built metadata-driven pipelines in Azure Data Factory and Microsoft Fabric for 20+ source systems.", "status": "self-reported", "note": "Keep this separate from the earlier SQL Server reporting workflow and the career-wide total.", "method": "Source, destination and load rules lived in metadata. We could add feeds without rebuilding the workflow, monitor each load and change shared rules in one place." },
+    { "id": "map-backtest", "statement": "I matched advertised prices to the policy in effect each day, grouped consecutive minimum advertised price (MAP) exceptions into episodes and compared activity before, during and after promotions.", "status": "confirmed", "note": "This backtest measures coverage at a fixed review budget. It cannot establish an improvement in compliance or revenue.", "method": "I reconciled daily totals and ranked retailer–product pairs using only information available at the start of each week. In four held-out weeks, reviewing the highest-risk 10% of pairs would have caught 35% of new exceptions, 3.5× the share expected at random. Unscorable pairs accounted for 2% of new exceptions." },
+    { "id": "release-practice", "statement": "I standardized release requests and reviews and moved recurring checks into reusable Azure DevOps pipelines. Engineers could change a check once and apply it across releases.", "status": "self-reported" },
+    { "id": "agent-workflows", "statement": "For independent projects I designed reusable agent skills and separated planning, implementation and review.", "status": "self-reported", "method": "I limited tools and file access by task, sequenced dependencies and required handoffs to identify the revision, tests and remaining uncertainty. A reviewer checked the change against the original request." },
+    { "id": "rag-pilot", "statement": "I led a customer service pilot using Azure AI Foundry and Azure AI Search for retrieval-augmented generation.", "status": "confirmed", "note": "The pilot did not measure service time or answer quality at enterprise scale.", "method": "Representatives could compare suggested answers with product guidance, campaign terms and process documents before deciding what applied." },
+    { "id": "lg-team", "statement": "At LG Electronics I progressed from SQL reporting to leading work in business intelligence, forecasting and commerce. I managed three developers directly and led four department analysts through dotted-line reporting.", "status": "confirmed" },
+    { "id": "lg-integrations", "statement": "At LG Electronics we integrated 20+ systems and platforms and processed 100+ files daily.", "status": "self-reported" },
+    { "id": "career-integrations", "statement": "I have integrated 25+ systems and external platforms.", "status": "self-reported", "note": "Career-wide. Keep it separate from the LG figure of 20+." },
+    { "id": "system-types", "statement": "My integrations include accounting and ERP systems, Salesforce CRM, commerce platforms such as Shopify and Magento, and payment services including PayPal, Adyen and Affirm.", "status": "self-reported", "note": "Keep accounting and ERP product names generic." },
+    { "id": "decision-time", "statement": "For recurring product reports, I estimate that the time from raw data to a decision fell by 90%.", "status": "self-reported", "note": "The full workflow took about one-tenth of its original elapsed time. This estimate cannot be converted to person-hours.", "method": "I used SQL Server Integration Services (SSIS) to process SAP BusinessObjects exports and automate reports for six product managers. The workflow handled 100+ files daily." },
+    { "id": "lg-forecast", "statement": "I built and deployed a demand forecasting system that selects among XGBoost, random forest and long short-term memory (LSTM) models for each retailer and product category.", "status": "self-reported", "method": "The system switches models as their measured performance changes. My MLOps workflow covered feature engineering, a shared feature store, hyperparameter tuning, evaluation, drift monitoring and retraining. Planners used the forecasts to balance shortages against excess stock. Reported mean absolute percentage error (MAPE) was 10.8.", "note": "MAPE measures the size of forecast errors. The system selects one model at a time for each retailer and category." },
     { "id": "lg-tuning", "statement": "Database tuning improved response time by a reported 30%.", "status": "self-reported" },
-    { "id": "lg-commerce", "statement": "Led BI for the 2020 Shopify employee and partner store; worked jointly with Online Business Solutions on the 2022 Magento consumer launch.", "status": "confirmed", "note": "Joint delivery, not sole ownership of the store." }
+    { "id": "lg-commerce", "statement": "I led business intelligence for a Shopify employee and partner store in 2020. In 2022 I worked with the commerce team on a Magento consumer launch, connecting orders and payments with marketing and customer activity.", "status": "confirmed", "note": "Joint delivery. My responsibility was the data behind the store." }
   ],
 
   "projects": [
     { "id": "mirrorarc", "name": "MirrorArc", "url": "https://github.com/cz1993/MirrorArc", "status": "Open-source technical alpha", "boundary": "A public demonstration, not an enterprise deployment. Star counts change; write them as a floor such as '90+' and re-check before each use." },
     { "id": "metricgraph", "name": "MetricGraph", "url": "https://github.com/cz1993/MetricGraph", "status": "Working synthetic-data demo", "boundary": "The public demo has no live Fabric tenant connection and no live DAX execution." },
     { "id": "vcrs", "name": "Vibe Coding Repository Standard", "url": "https://github.com/cz1993/vibe-coding-repository-standard", "status": "Open-source public preview", "boundary": "An independent community project with no vendor endorsement." },
-    { "id": "viberoll", "name": "VibeRoll", "url": "https://github.com/cz1993/viberoll", "status": "Playable browser game", "boundary": "The game simulates fictional AI models. Progress is saved in the current browser." }
+    { "id": "viberoll", "name": "VibeRoll", "description": "I built the game engine, island and strategy simulator for a browser game about making decisions under uncertainty. Players spend tokens on prompts and choose when to verify the results.", "url": "https://github.com/cz1993/viberoll", "status": "Playable browser game", "boundary": "The game simulates fictional AI models. Progress is saved in the current browser." }
   ],
 
   "surfaces": [
@@ -74,8 +94,8 @@
     "metrics": [
       { "id": "platform-cost", "label": "Platform cost reduction", "pattern": "(\\d+\\s*%?\\s*[–-]\\s*\\d+)\\s*%", "allowed": ["20–25"] },
       { "id": "licences-retired", "label": "Licences retired", "pattern": "(\\d[\\d,]*)\\+?\\s+(?:legacy\\s+)?(?:Power BI\\s+)?(?:Pro\\s+)?licen[cs]es", "allowed": ["600"] },
-      { "id": "deployment-cycles", "label": "Deployment cycle improvement", "pattern": "(\\d+)%\\s+(?:shorter|faster)\\s+(?:deployment|release)|deployment cycles by (?:a reported )?(\\d+)%", "allowed": ["30"] },
-      { "id": "lg-forecast", "label": "Forecast MAPE", "pattern": "MAPE of (\\d+(?:\\.\\d+)?)|(\\d+(?:\\.\\d+)?) MAPE", "allowed": ["10.8"] },
+      { "id": "deployment-cycles", "label": "Deployment cycle improvement", "pattern": "deployment cycles (?:were |are )?(\\d+)% shorter|(\\d+)%\\s+(?:shorter|faster)\\s+(?:deployment|release)|deployment cycles by (?:a reported )?(\\d+)%", "allowed": ["30"] },
+      { "id": "lg-forecast", "label": "Forecast MAPE", "pattern": "MAPE\\)? (?:of|was) (\\d+(?:\\.\\d+)?)|(\\d+(?:\\.\\d+)?) MAPE", "allowed": ["10.8"] },
       { "id": "decision-time", "label": "Time from data to decision", "pattern": "(\\d+)% less time from (?:raw )?data to (?:a )?decision|time from (?:raw )?data to (?:a )?decision fell by (\\d+)%", "allowed": ["90"] },
       { "id": "agent-delivery", "label": "Pull requests delivered", "pattern": "([\\d,]+)\\+? pull requests", "allowed": ["1500"] },
       { "id": "agent-team", "label": "AI agent team size", "pattern": "(\\d+|four|five|six|seven|eight|nine|ten) AI agents", "allowed": ["8", "eight"] },
@@ -95,9 +115,9 @@
     ],
     "forbid": [
       { "id": "zero-disruption", "pattern": "zero (?:business )?disruption", "why": "Replaced by 'protect reporting continuity'; an absolute claim cannot be supported." },
-      { "id": "old-scale-labels", "surfaces": ["site-source"], "pattern": "Departments on one data roadmap|Types of systems integrated", "why": "Show platform adoption and dashboard consistency under Scale." },
+      { "id": "old-scale-labels", "surfaces": ["site-source", "site-live", "profile-context"], "pattern": "Departments on one data roadmap|Types of systems integrated", "why": "Show platform adoption and dashboard consistency under Scale." },
       { "id": "annual-hours", "pattern": "3,?100\\+? hours", "why": "Annualized hours are unsupported." },
-      { "id": "superseded-site-metrics", "surfaces": ["site-source"], "pattern": "\\b(?:60 hours|[\\d,]+ (?:legacy )?(?:Power BI Pro )?licen[cs]es)\\b", "why": "Use elapsed time to decision and describe licence retirement without a count." },
+      { "id": "superseded-site-metrics", "surfaces": ["site-source", "site-live", "profile-context"], "pattern": "\\b(?:60 hours|[\\d,]+ (?:legacy )?(?:Power BI Pro )?licen[cs]es)\\b", "why": "Use elapsed time to decision and describe licence retirement without a count." },
       { "id": "cost-over-25", "pattern": "more than 25\\s*(?:%|per ?cent)", "why": "The average saving through 2026 is in the 20–25% range." }
     ]
   }
