@@ -133,6 +133,7 @@ export const audienceModes = [
 export const caseStudies = [
   {
     id: "fabric",
+    relevantTraining: ["fabric-analytics-engineer", "fabric-data-engineer"],
     title: "Moving reporting to Microsoft Fabric",
     tag: "Data platforms",
     summary: "I led my engineering team through the design, implementation and validation of a phased Fabric migration. Business teams gained the tools to build their own reports.",
@@ -150,6 +151,7 @@ export const caseStudies = [
   },
   {
     id: "rag",
+    relevantTraining: ["azure-ai-engineer"],
     title: "Checking AI answers and software releases",
     tag: "AI & engineering",
     summary: "I led a service assistant pilot and standardized software releases. In both workflows, I designed the checks around the decision a person had to make.",
@@ -165,6 +167,7 @@ export const caseStudies = [
   },
   {
     id: "integration",
+    relevantTraining: ["fabric-data-engineer", "azure-data-engineer"],
     title: "One pipeline design for 20+ source systems",
     tag: "Data engineering",
     summary: "I built metadata-driven pipelines in Azure Data Factory and Microsoft Fabric so the team could add sources without building a new workflow for every feed.",
@@ -181,6 +184,7 @@ export const caseStudies = [
   },
   {
     id: "commerce",
+    relevantTraining: [],
     title: "Connecting Shopify and Magento data",
     tag: "Commerce analytics",
     summary: "I led business intelligence for a Shopify employee and partner store. I later worked with the commerce team to launch a Magento store for consumers.",
@@ -196,6 +200,7 @@ export const caseStudies = [
   },
   {
     id: "forecast",
+    relevantTraining: ["smith-mlops"],
     title: "Choosing a demand model for each retailer",
     tag: "Decision science",
     summary: "I built and deployed a forecasting system that selects the best-performing model for each retail channel and product category as demand changes.",
@@ -212,6 +217,7 @@ export const caseStudies = [
   },
   {
     id: "map-intelligence",
+    relevantTraining: ["smith-mlops"],
     title: "MAP intelligence for weekly reviews",
     tag: "Decision science",
     summary: "I analysed minimum advertised price (MAP) exceptions to answer a practical question. If reviewers can check only a fraction of retailer–product pairs, where should they start?",
@@ -234,6 +240,7 @@ export const caseStudies = [
   },
   {
     id: "agent-skills",
+    relevantTraining: ["azure-ai-engineer", "smith-mlops"],
     title: "Coordinating a team of AI agents",
     tag: "Independent engineering",
     resultId: "agent-delivery",
