@@ -2,6 +2,7 @@ import {
   aiEngineering, education, experience, leadership, notesIndex, profile, projects, seo, skillGroups, workSection,
 } from "@/content/site";
 import certificates from "@/profile/credentials.json";
+import { AcademicIndex } from "./academic-notes";
 import { Icon } from "./icons";
 import { CapabilityMap, TopicIndex } from "./capability-map";
 import { connections, evidence, workAreas } from "@/content/connections";
@@ -128,9 +129,14 @@ function Career() {
                   <div><h4>{role.title}</h4><p>{role.summary}</p></div>
                 </div>
               ))}
-              <details>
+              <details open={job.id === "enercare"}>
                 <summary>Responsibilities and results</summary>
-                {job.paragraphs.map(text => <p key={text}>{text}</p>)}
+                {job.results.map(result => (
+                  <div className="career-result" key={result.title}>
+                    <h4><a href={result.href}>{result.title} <span aria-hidden="true">↗</span></a></h4>
+                    <p>{result.text}</p>
+                  </div>
+                ))}
                 {job.recognition.length > 0 && <p>{job.recognition.join(" · ")}</p>}
               </details>
             </article>
@@ -150,6 +156,7 @@ function Career() {
           <summary>Technical and leadership skills</summary>
           {skillGroups.map(item => <div key={item.title}><h4>{item.title}</h4><p>{item.items.join(" · ")}</p></div>)}
         </details>
+        <AcademicIndex />
       </div>
       <div id="education" className="education">
         <h3>Education</h3>

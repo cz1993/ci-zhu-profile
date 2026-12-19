@@ -23,7 +23,7 @@ export function Highlights() {
                 <a key={item.id} href={item.href}>
                   <div><Icon name={item.id} size={26}/><strong>{item.value}</strong></div>
                   <span>{item.label}</span>
-                  <small>{item.context}{"examples" in item && <span>{item.examples}</span>}</small>
+                  <small>{item.context}</small>
                 </a>
               ))}
             </div>

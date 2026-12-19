@@ -11,11 +11,11 @@ domain.
 
 ## Highlights
 
-- One searchable 3D network with 12 concepts, 25 tools and practices, and 10 outcomes
+- One searchable 3D network with 12 concepts, 29 tools and practices, and 14 outcomes
 - Public feedback on any node, with browser-based withdrawal and owner review
 - Separate views of business impact and operating scale
 - Leadership, engineering and business perspectives, including team composition
-- Three areas of work with six linked cases under `/work` and three field notes under `/notes`
+- Six featured cases across three areas, a further commerce case linked from the map and three field notes
 - Server-rendered articles, profile metadata and an XML sitemap
 - Leadership, change management, and four AI engineering capabilities
 - MirrorArc technical alpha, MetricGraph synthetic demo, and VCRS public preview
@@ -124,7 +124,8 @@ visitors to contribute.
 
 Edit the public copy in `content/site.ts`, the full cases in
 `content/case-details.ts`, the grouped work in `content/connections.ts` and the
-network in `content/universe.ts`. Use consistent case IDs across these files. Keep employer names in the employment history.
+network in `content/universe.ts`. The academic examples and further reading
+in `content/foundations.ts` appear in both the map and the server-rendered academic index. Use consistent case IDs across these files. Keep employer names in the employment history.
 Describe projects and results independently in the highlights and case studies.
 
 Keep editorial source packages out of Git and public
@@ -144,7 +145,12 @@ a hatched sphere (knowledge), a blue cube (experience) and a slate octahedron
 (outcome). Outcomes have twice the base diameter. Keep the result name on
 the graph and put figures, scope and qualifications in its searchable details.
 With JavaScript disabled, the SVG and topic index link to the underlying
-work. The map starts paused with reduced motion.
+cases, projects and academic entries. The map starts paused with reduced motion.
+
+Select Graph theory to compare BFS and DFS paths to Optimization. Both searches
+use the same neighbour order on the map’s undirected links. Each link counts
+as one step. The highlighted path shows the connections found by each search.
+It does not represent a delivery sequence or a causal relationship.
 
 The first visit follows the browser’s colour preference. The switch in the
 header and the expanded map saves a choice locally when storage is available.

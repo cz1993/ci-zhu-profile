@@ -1,7 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { connectionsFor, isNode, nodeIds, nodeInfo, outcomeLink, type NodeId } from "@/content/universe";
+import {
+  connectionsFor,
+  isKnowledge,
+  isNode,
+  nodeIds,
+  nodeInfo,
+  outcomeLink,
+  topicLink,
+  type NodeId,
+} from "@/content/universe";
+import { foundations } from "@/content/foundations";
+import { AcademicNotes } from "./academic-notes";
+import { findPath } from "./traversal.mjs";
 import { evidence, paths } from "@/content/connections";
 import { Icon } from "./icons";
 import { useHydrated } from "./use-hydrated";
@@ -29,18 +41,26 @@ const searchable = (s: string) =>
   s
     .toLowerCase()
     .replaceAll("–", "-")
+    .replaceAll("×", "x")
+    .replaceAll(/\bx(\d+)\b/g, "$1x")
+    .replaceAll("colour", "color")
     .replaceAll(/(?<=\d),(?=\d)|(?<=\d)\+/g, "")
     .trim();
+
+const searchIndex = nodeIds.map((id) => {
+  const { title, label, kind, detail } = nodeInfo(id);
+  const study = isKnowledge(id) ? foundations[id].sections.flat().join(" ") : "";
+  return { id, name: searchable(label), text: searchable([title, label, kind, id, detail, study].join(" ")) };
+});
 
 function Search({ choose }: { choose: (id: NodeId) => void }) {
   const [query, search] = useState("");
   const term = searchable(query);
   const results = term
-    ? nodeIds.filter((id) => {
-        const n = nodeInfo(id);
-        const text = [n.title, n.label, n.kind, id, n.kind === "Knowledge" ? "" : n.detail];
-        return searchable(text.join(" ")).includes(term);
-      })
+    ? searchIndex
+        .filter(({ text }) => text.includes(term))
+        .sort((a, b) => Number(b.name.includes(term)) - Number(a.name.includes(term)))
+        .map(({ id }) => id)
     : [];
   function pick(id: NodeId) {
     search("");
@@ -88,8 +108,9 @@ function ColorKey() {
     <details className="color-key">
       <summary>Why three colors?</summary>
       <p>
-        Each triangle connects a concept, a practice and an outcome. Each corner touches both others, so it needs
-        its own color. Those three colors work across the whole map.
+        A proper vertex coloring assigns different colors to adjacent vertices. Every edge on this map joins
+        different types, so three colors suffice. The map contains a triangle, which requires at least three
+        colors. Its chromatic number is therefore three.
       </p>
       <ul>
         <li>
@@ -161,6 +182,7 @@ function Details({
   const item = nodeInfo(selected);
   const routes = connectionsFor(selected);
   const outcome = item.kind === "Outcome" ? routes[0].outcome : undefined;
+  const delivery = selected === "agent-workflows" && routes.find((r) => r.outcome.id === "agent-delivery");
   const path = outcome && "caseId" in outcome ? paths.find((p) => p.id === outcome.caseId) : null;
   return (
     <>
@@ -169,21 +191,22 @@ function Details({
           {item.kind}
         </p>
         <h3>{item.title}</h3>
-        <p>{item.detail}</p>
+        {!isKnowledge(selected) && <p>{item.detail}</p>}
         {outcome && (
           <a className="text-link" onClick={close} href={outcomeLink(outcome)}>
             {"caseId" in outcome ? "Read the case study" : "View the public project"}
           </a>
         )}
-        {selected === "agent-workflows" && (
-          <a className="text-link" onClick={close} href="/work/agent-skills#agent-delivery">
+        {delivery && (
+          <a className="text-link" onClick={close} href={outcomeLink(delivery.outcome)}>
             How I coordinated eight AI agents
           </a>
         )}
       </div>
+      {isKnowledge(selected) && <AcademicNotes id={selected} />}
       {selected === "graph-theory" && <ColorKey />}
       <NodeFeedback key={selected} topic={selected} title={item.label} />
-      <h4>{outcome ? "Related skills and concepts" : "Where it applies"}</h4>
+      <h4>{outcome ? "Related skills and concepts" : "Connections to my work"}</h4>
       {routes.map(({ outcome, skill, idea, reason }) => (
         <div className="connection" key={outcome.id + "/" + skill}>
           <div>
@@ -217,6 +240,49 @@ function Details({
   );
 }
 
+const methods = ["BFS", "DFS"] as const;
+type Method = (typeof methods)[number];
+const toOptimization = (method: Method) =>
+  findPath(edges, nodeIds.indexOf("graph-theory"), nodeIds.indexOf("optimization"), method).map(
+    (index) => nodeIds[index],
+  );
+const pathsToOptimization = { BFS: toOptimization("BFS"), DFS: toOptimization("DFS") };
+
+function SearchExample({ method, change }: { method?: Method; change: (next?: Method) => void }) {
+  const path = method && pathsToOptimization[method];
+  return (
+    <div className="search-example" data-active={method || undefined}>
+      <div>
+        <strong>Graph theory → Optimization</strong>
+        <div className="switcher" role="group" aria-label="Compare graph searches">
+          <button aria-pressed={!method} onClick={() => change()}>
+            Overview
+          </button>
+          {methods.map((m) => (
+            <button key={m} aria-pressed={method === m} onClick={() => change(m)}>
+              {m}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div aria-live="polite">
+        {path && (
+          <p className="path-result">
+            {path.length - 1} links · {path.map((id) => nodeInfo(id).label).join(" → ")}
+          </p>
+        )}
+        <p>
+          {method === "BFS"
+            ? "Breadth-first search explores one layer at a time. With equal link weights, this path has the fewest links."
+            : method === "DFS"
+              ? "Depth-first search follows a branch before backtracking. Its first path depends on neighbour order and can be longer."
+              : "Both searches use the same neighbour order. Each undirected link counts as one step. The paths show conceptual connections."}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export function CapabilityMap() {
   const modal = useRef<HTMLDialogElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -224,8 +290,14 @@ export function CapabilityMap() {
   const [selected, setSelected] = useState<NodeId>();
   const [paused, pause] = useState(true);
   const [expanded, expand] = useState(false);
+  const [method, setMethod] = useState<Method>();
 
   function inspect(id?: NodeId) {
+    if (location.hash.startsWith("#map-")) {
+      const hash = id ? "#map-" + id : "";
+      history.replaceState(history.state, "", location.pathname + location.search + hash);
+    }
+    setMethod(undefined);
     setSelected(id);
     expand(true);
     if (!modal.current?.open) modal.current?.showModal();
@@ -312,8 +384,15 @@ export function CapabilityMap() {
           {expanded && (
             <div className="explorer">
               <div className="map-view">
-                <Graph selected={selected} expanded choose={inspect} paused={paused} />
+                <Graph
+                  selected={selected}
+                  expanded
+                  choose={inspect}
+                  paused={paused}
+                  path={method && pathsToOptimization[method]}
+                />
                 <Legend />
+                {selected === "graph-theory" && <SearchExample method={method} change={setMethod} />}
               </div>
               <div className="map-panel" ref={panel}>
                 {selected ? (
@@ -352,7 +431,7 @@ export function TopicIndex() {
                 <a
                   key={id}
                   data-topic={id}
-                  href={mounted ? "#map-" + id : outcomeLink(connectionsFor(id)[0].outcome)}
+                  href={mounted ? "#map-" + id : topicLink(id)}
                   aria-haspopup={mounted ? "dialog" : undefined}
                 >
                   {nodeInfo(id).label}

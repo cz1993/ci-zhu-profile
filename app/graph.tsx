@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
-import { connectionsFor, nodeInfo, outcomeLink, type NodeId } from "@/content/universe";
+import { connectionsFor, nodeInfo, topicLink, type NodeId } from "@/content/universe";
 import {
   drawingInk,
   drawNetwork,
@@ -23,16 +23,18 @@ type GraphProps = {
   paused: boolean;
   expanded?: boolean;
   selected?: NodeId;
+  path?: NodeId[];
   choose: (id: NodeId) => void;
 };
 
-function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId) {
+function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId, path?: NodeId[]) {
   const wrap = useRef<HTMLDivElement>(null);
   const [zoom, setZoom] = useState(1);
   const state = useRef({
     paused,
     active,
     selected,
+    path,
     update: () => {},
     changeZoom: (() => {}) as (delta: number) => void,
   });
@@ -41,8 +43,9 @@ function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId) {
     view.paused = paused;
     view.active = active;
     view.selected = selected;
+    view.path = path;
     view.update();
-  }, [paused, active, selected]);
+  }, [paused, active, selected, path]);
 
   useEffect(() => {
     const box = wrap.current!;
@@ -91,7 +94,7 @@ function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId) {
       }
       const points = nodes.map((n) => project(n.position, angle, width, height));
       if (refreshLabels) {
-        placeLabels(labels, symbols, points, view.active, width, height, camera.zoom);
+        placeLabels(labels, symbols, points, view.active, width, height, camera.zoom, view.path);
         refreshLabels = false;
       }
       markers.forEach((el, i) => {
@@ -99,7 +102,7 @@ function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId) {
         el.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0)";
         el.style.setProperty("--scale", markerScale(z, camera.zoom).toFixed(3));
       });
-      if (g) drawNetwork(g, points, view.active, time, ink, angle);
+      if (g) drawNetwork(g, points, view.active, time, ink, angle, view.path);
       if (moving) frame = requestAnimationFrame(paint);
     }
     function update() {
@@ -190,14 +193,15 @@ function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId) {
   return { wrap, zoom, changeZoom: (n: number) => state.current.changeZoom(n) };
 }
 
-export function Graph({ paused, expanded, selected, choose }: GraphProps) {
+export function Graph({ paused, expanded, selected, path, choose }: GraphProps) {
   const hydrated = useHydrated();
   const tipId = useId();
   const [hover, setHover] = useState<{ id: NodeId; left: boolean; top: boolean }>();
   const active = hover?.id ?? selected;
-  const { wrap, zoom, changeZoom } = useGraphCamera(paused || !!hover, active, selected);
-  const linked = new Set<NodeId>();
-  if (active)
+  const route = hover ? undefined : path;
+  const { wrap, zoom, changeZoom } = useGraphCamera(paused || !!hover, active, selected, route);
+  const linked = new Set<NodeId>(route);
+  if (active && !route)
     for (const { outcome, skill, idea } of connectionsFor(active)) {
       linked.add(skill);
       linked.add(idea);
@@ -256,7 +260,7 @@ export function Graph({ paused, expanded, selected, choose }: GraphProps) {
             data-node={id}
             data-type={kind}
             className="vertex"
-            href={outcomeLink(connectionsFor(id)[0].outcome)}
+            href={topicLink(id)}
             role={hydrated ? "button" : undefined}
             tabIndex={hydrated && current !== id ? -1 : 0}
             aria-label={label + ", " + kind}

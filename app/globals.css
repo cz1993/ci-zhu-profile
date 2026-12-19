@@ -173,6 +173,10 @@ svg { flex-shrink: 0; }
 .timeline article + article { margin-top: 52px; }
 .timeline h3 { margin: 8px 0; }
 .timeline h4 { font-size: 1.05rem; font-weight: 600; }
+.career-result { margin-top: 23px; }
+.career-result a { color: var(--accent); }
+.career-result a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.timeline .career-result p:not(.eyebrow) { margin-top: 5px; }
 .past-role { display: grid; grid-template-columns: 100px 1fr; gap: 16px; margin-top: 26px; }
 .past-role span, .education span, .note-list span { font-size: .9rem; color: var(--dim); }
 .timeline .past-role p:not(.eyebrow) { margin-top: 6px; }
@@ -241,6 +245,17 @@ footer span { margin-right: auto; }
 .reading .result { display: grid; grid-template-columns: auto 1fr; align-items: center; border-block: 1px solid var(--line); gap: 30px; padding-block: 28px; }
 .reading .result p { font-size: 1.08rem; line-height: 1.65; margin: 0; color: var(--white); }
 .reading .result h2 { color: var(--accent); font-size: 1.25rem; }
+.comparison { grid-column: 1 / -1; margin: 0; }
+.comparison figcaption { font-weight: 650; }
+.comparison > div { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin-top: 16px; font-size: .95rem; }
+.comparison strong { font-variant-numeric: tabular-nums; }
+.comparison-track { grid-column: 1 / -1; background: var(--line); }
+.comparison-track div { height: 12px; background: var(--accent); transform-origin: left; }
+.comparison > div:first-of-type .comparison-track div { background: var(--dim); }
+@media (prefers-reduced-motion: no-preference) {
+  .comparison-track div { animation: show-share .65s ease-out; }
+  @keyframes show-share { from { transform: scaleX(0); } }
+}
 .topics { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
 .topics li { padding: 6px 13px; border-radius: 9px; background: var(--panel); font-size: .92rem; }
 .related { border-top: 1px solid var(--line); margin-top: 54px; padding-top: 34px; }
@@ -402,7 +417,6 @@ footer span { margin-right: auto; }
 .highlight-row { display: flex; align-items: center; gap: 5%; }
 .metric-sets { min-width: 0; flex: 1; }
 .metric-list[hidden] { display: none; }
-.metric-list small span { display: block; margin-top: 3px; color: var(--muted); }
 .metric-list:not([hidden]) + .metric-list:not([hidden]) { border-top: 1px solid var(--line); }
 .highlight-row .switcher { flex-direction: column; align-items: stretch; border-radius: 23px; }
 .highlight-row .switcher button { min-width: 94px; }
@@ -602,3 +616,25 @@ body:has(dialog[open]) { overflow:hidden; }
 .color-key i { width:26px; flex-shrink:0; border-top:1.5px solid var(--ink); }
 .color-key li:nth-child(2) i { border-top:4px double var(--ink); }
 .color-key li:last-child i { border-top-style:dashed; }
+
+.academic-notes section, .academic-notes .reading-sources { margin-top: 18px; }
+.academic-notes h4, .map-panel .academic-notes h4 { font-size: 1rem; margin: 0 0 5px; }
+.academic-notes section p { font-size: .95rem; }
+.reading-sources a { display: block; margin-top: 6px; font-size: .9rem; color: var(--accent); }
+.reading-sources a:hover { text-decoration: underline; }
+#foundations > div { max-width: 820px; }
+#foundations details { margin: 0; border-bottom: 1px solid var(--line); }
+#foundations details summary { font-size: 1.05rem; padding: 14px 0; }
+#foundations [id] { scroll-margin-top: 60px; }
+.map-view:has(.search-example) { grid-template-rows: minmax(0,1fr) auto auto auto; }
+.search-example { padding: 13px 5% 0; border-top: 1px solid var(--line); }
+.search-example > div:first-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.search-example p { margin-top: 7px; font-size: .9rem; line-height: 1.5; }
+.search-example .path-result { color: var(--accent); font-weight: 650; }
+.search-example .switcher button { padding: 6px 13px; }
+@media (max-width: 820px), (max-height: 630px) {
+  .map-view:has(.search-example) { height: auto; grid-template-rows: clamp(318px, 72vw, 450px) auto auto auto; }
+}
+@media (max-width: 820px) {
+  .search-example:not([data-active]) > div[aria-live] { display: none; }
+}

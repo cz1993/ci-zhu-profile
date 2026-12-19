@@ -6,24 +6,27 @@ type Section = { id?: string; heading: string; paragraphs: string[] };
 export const caseDetails: Record<typeof caseStudies[number]["id"], Section[]> = {
   fabric: [
     {
-      heading: "Moving reports without losing access",
+      id: "self-service",
+      heading: "Opening reporting to business teams",
       paragraphs: [
-        "Several departments depended on Power BI reports during the move to Microsoft Fabric. I led the assessment, architecture, rollout sequence and business adoption. The engineering team implemented and validated the workloads.",
-        "We started with parallel Power BI workspaces. Teams could check their access and reports before switching. Training, communications and a fallback plan supported each transition.",
+        "Reporting used to depend on a small group of data specialists. I led my engineering team through the design, implementation, validation and rollout of Microsoft Fabric. We used Azure SQL mirroring and lakehouse shortcuts to make the data available to report authors.",
+        "We ran Power BI workspaces in parallel so people could compare totals and check access before switching. We trained teams to build their own reports and kept a fallback plan for each move. The platform reached at least 8× its original user base.",
+        "Work on orchestration and near-real-time ingestion continues.",
       ],
     },
     {
-      heading: "What moved first",
+      id: "capacity",
+      heading: "Tracing a capacity spike to a job",
       paragraphs: [
-        "We added Azure SQL mirroring and Lakehouse shortcuts, moved reporting workloads and tuned performance. We looked at Azure SQL, compute and Fabric together when assessing platform costs.",
-        "The move to near-real-time ingestion is still in progress.",
+        "A spike in capacity use could mean one expensive job or several refreshes running at once. We built a layer over Fabric capacity metrics that broke usage down by item, operation and time window. We separated billable from nonbillable compute and checked for overlapping runs.",
+        "That distinction changed what we did next. For overlapping loads, we could stagger pipeline schedules. For a costly job, we could adjust the Spark pool, select a different Fabric artifact or change how we organized Parquet files in the lakehouse.",
       ],
     },
     {
       heading: "Where the savings came from",
       paragraphs: [
-        "We changed how pipelines scheduled and coordinated work, then tuned database objects and SQL queries to use less compute. We also matched cloud resources to actual demand and adjusted reservation plans for workloads with predictable usage.",
-        "We retired legacy software licences as teams moved over. I calculated the average savings across the platform through 2026, including both the workload changes and the cost of provisioned resources.",
+        "We tuned orchestration, database objects and SQL queries, sized cloud resources to match demand and adjusted reservation plans for predictable workloads. We also retired legacy software licences.",
+        "I calculated savings across Azure SQL, compute and Fabric together so a lower bill for one service would not hide a higher bill elsewhere.",
       ],
     },
   ],
@@ -45,73 +48,112 @@ export const caseDetails: Record<typeof caseStudies[number]["id"], Section[]> = 
   ],
   integration: [
     {
-      heading: "Replacing recurring manual work",
-      paragraphs: [
-        "Product managers spent time collecting and preparing data from separate applications. I designed SQL databases, integration workflows and analytical models across four business units and seven departments.",
-        "SAP BusinessObjects exports flowed through SQL Server Integration Services (SSIS) into SQL Server. I built orchestration, monitoring and access rules around the file processing, then automated recurring reports for the product teams.",
-      ],
-    },
-    {
-      heading: "From databases to decisions",
-      paragraphs: [
-        "I built normalized and dimensional models and used SQL Server Analysis Services for customer clustering, segmentation and pricing analysis. Separate database tuning improved response time by a reported 30%.",
-      ],
-    },
-    {
       id: "business-systems",
-      heading: "Five types of business systems",
+      heading: "Adding a source without copying a pipeline",
       paragraphs: [
-        "Across my projects, I’ve integrated accounting and enterprise resource planning (ERP) systems, customer relationship management (CRM) tools, commerce platforms and payment services.",
-        "Examples include Salesforce CRM for customer records, Shopify and Magento for orders, and PayPal, Adyen and Affirm for payments.",
+        "I defined the source, destination and load rules for each feed in metadata. Azure Data Factory and Fabric pipelines read those definitions to run the same steps for many feeds. We could monitor individual loads and change a shared rule in one place.",
+        "Across my work, I’ve connected accounting and enterprise resource planning (ERP) systems, Salesforce CRM, commerce platforms such as Shopify and Magento, and payment services such as PayPal.",
+      ],
+    },
+    {
+      id: "shared-measures",
+      heading: "How we cut conflicting and duplicate measures by 70%",
+      paragraphs: [
+        "Two teams could start with the same data and still report different totals. We used a medallion architecture to keep the original records in bronze, standardize and validate them in silver, and publish reporting tables in gold.",
+        "A conformed master model gave those tables common business definitions. We brought equivalent calculations together and resolved competing definitions so dashboard authors could reuse a measure. That reduced conflicting and redundant dashboard measures and KPIs by 70%.",
+      ],
+    },
+    {
+      id: "reporting",
+      heading: "An earlier reporting workflow for six product managers",
+      paragraphs: [
+        "In an earlier SQL Server project, I used SQL Server Integration Services (SSIS) to process SAP BusinessObjects exports. Our workflows handled 100+ files daily. I automated recurring reports so product managers could start with the analysis instead of gathering the files.",
+        "I estimate that the time from raw data to a decision fell by 90%. That estimate covers elapsed time from collection through reporting to the decision in this earlier workflow.",
       ],
     },
   ],
   forecast: [
     {
-      heading: "The inventory decision",
+      heading: "When demand shifts differently by retailer",
       paragraphs: [
-        "During the pandemic, supply and demand changed sharply. Inventory and logistics teams had to decide where to send limited stock. Too little stock left customers waiting. Too much stock tied up inventory in the wrong products.",
-        "I built and deployed the demand forecasting model as part of our analytics roadmap. The forecasting work gave the team an estimate of demand to consider alongside the supply constraints it faced.",
+        "During supply disruptions, planners had to decide where limited stock would do the most good. A model that tracked one retailer well could miss a change in another channel or product category.",
+        "I built a system that evaluates XGBoost, random forest and long short-term memory (LSTM) models. For each retailer and category, the system selects the model with the best measured performance. The choice can change as new results come in.",
       ],
     },
     {
-      heading: "What the error measure tells you",
+      heading: "Keeping forecasts useful as demand changes",
       paragraphs: [
-        "Mean absolute percentage error compares the size of forecast errors with actual demand. It treats an overestimate and an underestimate of the same size equally.",
-        "Those two errors have different consequences for inventory. When reviewing a forecast, I also want to know which way the estimate missed and what that means for availability.",
+        "I built an MLOps workflow for feature engineering, hyperparameter tuning and model evaluation. A shared feature store kept input definitions consistent across models. I monitored changes in the inputs and in forecast errors to detect data and model drift and retrain when needed.",
+        "Mean absolute percentage error (MAPE) measures the size of the misses. I also checked the direction. Underestimating demand can leave a shelf empty, while overestimating can tie up stock that another retailer needs.",
+      ],
+    },
+  ],
+  "map-intelligence": [
+    {
+      heading: "Distinguishing a new exception from a repeat",
+      paragraphs: [
+        "An advertised price can stay out of line with policy for several days. Counting every observation as a new exception would give a persistent issue more weight simply because it lasted longer.",
+        "I matched each observation to the policy in force that day and grouped consecutive exceptions into episodes. I compared activity before, during and after promotions and reconciled the results with daily source totals.",
+      ],
+    },
+    {
+      heading: "Choosing what to review first",
+      paragraphs: [
+        "I ranked retailer–product pairs each week using signals such as the number of prior weeks with a new exception and whether a promotion was active. Each ranking used only information available at the start of that week.",
+        "I held out four weeks to test the rankings against what happened next. Random selection would be expected to find 10% of new exceptions with a 10% review budget. The ranked list would have found 35%.",
+      ],
+    },
+    {
+      heading: "Where the ranking could miss",
+      paragraphs: [
+        "Some pairs lacked a recent observation or an applicable policy. They accounted for 2% of new exceptions and could not receive a score. I kept that gap visible when assessing coverage.",
+        "The backtest estimates how many new exceptions a reviewer could find with a fixed workload. It did not measure a change in compliance after review.",
       ],
     },
   ],
   rag: [
     {
-      heading: "Finding the right information during a call",
+      heading: "What can a representative verify during a call?",
       paragraphs: [
-        "A customer-service representative may need product details, the terms of a campaign or the steps in a process while a conversation is still underway. The representative needs a way to check that the information applies to the customer.",
-        "I led development of a knowledge assistant using Azure AI Foundry and Azure AI Search. We used retrieval-augmented generation (RAG), which retrieves relevant source material and supplies it to the model as context for an answer.",
+        "I led a knowledge assistant pilot using Azure AI Foundry and Azure AI Search. Retrieval-augmented generation (RAG) brought the relevant product information, campaign terms and process documents into the answer.",
+        "The representative could compare the suggestion with those sources and decide what applied to the customer. We tested the review workflow in a pilot. We did not measure a change in service time or answer quality at enterprise scale.",
       ],
     },
     {
-      heading: "Where human judgment came in",
+      id: "release-controls",
+      heading: "Which release checks can run automatically?",
       paragraphs: [
-        "We designed the pilot around the representative’s workflow. A person reviewed the suggested answer against the available information before using it. That kept the decision about what to tell the customer with the representative.",
-        "The pilot tested this workflow. It did not establish a measured improvement in service time or answer quality at enterprise scale.",
+        "For engineering changes, I standardized release requests, reviews and deployment. I moved recurring steps into versioned Azure DevOps pipelines so engineers could update a check once and reuse it across releases.",
+        "Automated checks reduced manual work and made it harder to miss a step. Deployment cycles took 30% less time. We measured that improvement in the release process before introducing AI agents.",
+      ],
+    },
+    {
+      heading: "Making checks reusable",
+      paragraphs: [
+        "I took the same approach to recurring agent tasks such as documenting data transformations. I turned the instructions into versioned skills that specify the source material, the expected output and what a reviewer needs to check.",
       ],
     },
   ],
   "agent-skills": [
     {
-      heading: "Automating release checks",
+      heading: "One owner for each change",
       paragraphs: [
-        "I standardized how teams requested, reviewed and deployed changes. We put recurring steps and checks into versioned Azure DevOps pipelines so engineers could reuse them across releases.",
-        "The team could update a shared pipeline once and carry the change into future releases. Deployment cycles took 30% less time. We measured that change before introducing AI agents.",
+        "I split planning, implementation and review across roles. Each task starts with the intended result, the files and tools the agent can use, the checks it must pass and the conditions that require it to stop.",
+        "I give independent tasks separate workspaces and limit how many can run at once. When one task depends on another, the next agent waits for the input it needs.",
       ],
     },
     {
-      id: "agent-delivery",
-      heading: "Coordinating eight AI agents",
+      heading: "What the reviewer receives",
       paragraphs: [
-        "I coordinated a team of eight AI agents that delivered over 1,500 pull requests. I separated research, implementation and independent review so each change could be checked against the original task and its tests.",
-        "For recurring tasks such as building data catalogues and documenting transformations, I turned scattered instructions into reusable, versioned skills. The Vibe Coding Repository Standard shares my approach to review publicly.",
+        "Each handoff identifies the exact code revision, the tests that ran and any remaining uncertainty. A reviewer who did not write the change reads the original request, examines the code and checks the evidence. The author cannot approve its own work.",
+        "For example, an agent updating a data catalogue can describe a transformation. The reviewer can then compare that description with the source code and flag any unsupported claim.",
+      ],
+    },
+    {
+      heading: "What carries into the next task",
+      paragraphs: [
+        "I keep project context separate. When a lesson applies elsewhere, I strip out private details and have the reusable instructions reviewed before other agents use them.",
+        "The pull request count describes the volume of work submitted for review. It does not measure merges, releases or defect rates.",
       ],
     },
   ],

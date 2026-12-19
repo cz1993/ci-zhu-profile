@@ -2,55 +2,74 @@
 export const knowledge = {
   optimization: [
     "Optimization",
-    "Which combination of resources meets the requirements at the lowest cost? First separate the constraints from the objective.",
+    "Mathematical optimization seeks a feasible choice of decision variables that minimizes or maximizes an objective function. Constraints define the feasible set. A global optimum is at least as good as every other feasible choice.",
   ],
   "graph-theory": [
     "Graph theory",
-    "A graph shows how things connect. Follow the links from a data model to its reports to see who might be affected when a definition changes.",
+    "Graph theory studies adjacency, connectivity and other properties of discrete structures called graphs. In G = (V, E), V is the vertex set and E is the edge set. In a simple undirected graph each edge is an unordered pair of distinct vertices. A directed edge is an ordered pair.",
   ],
   "relational-algebra": [
     "Relational algebra",
-    "Operations such as selecting, joining and projecting rows explain how a query transforms its inputs.",
+    "Relational algebra is a formal language for querying relations. A relation is a set of tuples over named attributes. Every operation returns a relation, so its result can be an input to another operation.",
   ],
   probability: [
     "Probability",
-    "An estimate of demand becomes more useful when a planner can reason about the likelihood of a shortage.",
+    "Probability theory models uncertainty. A probability space consists of a sample space Ω, a σ-algebra of events and a measure P assigning each event a value in [0, 1]. P(Ω) = 1. For any countable family of pairwise disjoint events, the probability of their union equals the sum of their probabilities.",
   ],
   statistics: [
     "Statistics",
-    "Compare predictions with observations and investigate where the errors are concentrated.",
+    "Statistics studies how to collect, summarize and analyse data. Statistical inference uses a sampling design or a probability model to estimate unknown quantities, test hypotheses and quantify uncertainty about a population or process.",
   ],
   "operations-research": [
     "Operations research",
-    "Turn a decision about inventory, resources or timing into a model with constraints and trade-offs.",
+    "Operations research uses mathematical models to evaluate decisions in complex systems. It represents the available actions, resource constraints and performance criteria, then uses methods such as optimization, queueing theory and simulation to compare policies.",
   ],
   "markov-chains": [
     "Markov chains",
-    "A model of transitions between states. In a simple customer journey the next step depends on the current state, such as having an item in the cart.",
+    "A discrete-time Markov chain is a sequence of random variables for which the conditional distribution of the next state given the entire history depends only on the current state. This is the Markov property.",
   ],
   "game-theory": [
     "Game theory",
-    "When people respond to the same incentive, each person’s best decision can depend on what others do. A shared target can change how teams act.",
+    "Game theory studies strategic interactions in which each player’s payoff can depend on other players’ choices. A normal-form game specifies the players, each player’s available strategies and a payoff for each player under every strategy profile.",
   ],
   "information-retrieval": [
     "Information retrieval",
-    "Select and rank relevant sources for a question. The quality of the retrieved evidence limits the usefulness of the answer.",
+    "Information retrieval studies how to represent, index and retrieve items from a collection to satisfy an information need. A query expresses that need. A retrieval model scores or selects items by their estimated relevance.",
   ],
   "human-factors": [
     "Human factors",
-    "What does someone need to see to catch a mistake, understand a recommendation or undo a decision?",
+    "Human factors, or ergonomics, studies how people interact with tools, tasks, environments and organizations. It applies findings about human capabilities and limits to design systems for both human well-being and overall performance.",
   ],
-  logic: ["Logic", "Specific conditions turn an ambiguous requirement into something that can be checked."],
+  logic: [
+    "Logic",
+    "Logic studies valid inference. In classical logic, a conclusion follows semantically from a set of premises if every interpretation that makes all the premises true also makes the conclusion true.",
+  ],
   systems: [
     "Systems thinking",
-    "Follow a change through the people, services and data that depend on it. Look for failure modes at the handoffs.",
+    "Systems thinking studies how relationships among parts of a system produce behaviour over time. It makes the boundary of the system explicit and examines how interactions, feedback and delays generate patterns at the level of the whole.",
   ],
 } as const;
 
 export const experienceTopics = {
   "ms-fabric": [
     "Microsoft Fabric",
-    "I led a staged move to Fabric, including architecture, rollout sequencing and adoption. Engineers implemented and validated the workloads.",
+    "I led my engineering team through the design, implementation and validation of Fabric workloads. We moved reporting in stages and taught teams to build their own reports.",
+  ],
+  "capacity-monitoring": [
+    "Fabric capacity",
+    "We built a layer over Fabric capacity metrics to show consumption by item, operation and time window. It helped us distinguish a costly job from overlapping pipeline runs.",
+  ],
+  "azure-data-factory": [
+    "Azure Data Factory",
+    "I used Azure Data Factory and Microsoft Fabric to integrate 20+ source systems. Shared load rules let us add feeds without copying entire pipelines.",
+  ],
+  "master-model": [
+    "Conformed master model",
+    "I brought common business definitions into one model. A report author can reuse a measure instead of rebuilding the calculation in every dashboard.",
+  ],
+  "risk-ranking": [
+    "Risk ranking",
+    "For minimum advertised price (MAP) reviews, I ranked retailer–product pairs using past exceptions and current promotion status. I checked the rankings on four unseen weeks.",
   ],
   "azure-sql": [
     "Azure SQL",
@@ -71,7 +90,7 @@ export const experienceTopics = {
   ],
   spark: [
     "Apache Spark",
-    "I use Spark to distribute transformations across workers. Partitioning and data movement influence how much work each worker has to do.",
+    "I used Fabric capacity data to guide Spark pool sizing and changes to the layout of Parquet files in a lakehouse.",
   ],
   medallion: [
     "Medallion architecture",
@@ -79,15 +98,15 @@ export const experienceTopics = {
   ],
   mlops: [
     "MLOps",
-    "I use machine learning operations to make model runs reproducible, evaluate changes and track performance after deployment.",
+    "I built a feature store and an MLOps workflow for tuning model parameters, evaluating forecasts and retraining as data or model performance drifted.",
   ],
   forecasting: [
     "Forecasting",
-    "I built and deployed a demand model for inventory and logistics planning during supply disruptions.",
+    "I deployed a system that selects among XGBoost, LSTM and random forest models for each retailer and product category.",
   ],
   "model-evaluation": [
     "Model evaluation",
-    "I look at the size of a forecasting error and whether the model overestimated or underestimated demand.",
+    "For demand forecasts I check the size and direction of errors. For risk rankings I measure what share of new exceptions the team could find with a fixed review budget.",
   ],
   "commerce-analytics": [
     "Commerce analytics",
@@ -155,8 +174,9 @@ type OutcomeSpec = {
   title: string;
   detail: string;
   caseId?: string;
+  section?: string;
   projectId?: string;
-  links: readonly [Link, Link, Link];
+  links: readonly [Link, ...Link[]];
 };
 
 // These relationships describe relevance. A theory is not a claim that a
@@ -173,17 +193,17 @@ export const outcomes = [
       [
         "ms-fabric",
         "optimization",
-        "Match cloud capacity and reservations to workload demand while keeping reports available.",
+        "Cloud spend is the objective to minimize. The refresh deadlines and capacity needed to run concurrent workloads constrain the feasible choices.",
       ],
       [
         "power-bi",
         "graph-theory",
-        "A report can depend on several models. Following those connections helps teams decide what to move together.",
+        "Represent models and reports as two sets of vertices. Edges record which reports query each model. The neighbours of a model are the reports to check before retiring it.",
       ],
       [
         "azure-sql",
         "relational-algebra",
-        "Understanding joins and filters helps explain which queries consume capacity.",
+        "A selective filter before an inner join can reduce intermediate rows when the predicate depends on just one input.",
       ],
     ],
   },
@@ -192,23 +212,24 @@ export const outcomes = [
     label: "Faster decisions",
     title: "From raw data to a decision",
     caseId: "integration",
+    section: "reporting",
     detail:
       "I automated reporting for six product managers. I estimate that the time from raw data to a decision fell by 90%, to about a tenth of the original duration.",
     links: [
       [
         "pipelines",
         "systems",
-        "The workflows processed 100+ files daily. Monitoring the whole sequence mattered as much as loading each file.",
+        "The workflows processed 100+ files daily. A slow import could delay every dependent report. Tracking both arrival and completion times helps isolate the bottleneck.",
       ],
       [
         "sql-server",
         "relational-algebra",
-        "A reliable report starts with the right relationship between source records.",
+        "Joining two tables at different levels of detail can multiply rows. Check the join keys and reconcile totals before publishing the result.",
       ],
       [
         "metadata-pipelines",
         "graph-theory",
-        "A related design pattern is to describe dependencies in metadata so a pipeline can determine its next task.",
+        "A directed acyclic graph can represent load dependencies. A topological ordering puts every prerequisite before the task that needs it.",
       ],
     ],
   },
@@ -223,17 +244,17 @@ export const outcomes = [
       [
         "forecasting",
         "operations-research",
-        "The inventory decision combines a demand estimate with availability and delivery constraints.",
+        "A stock allocation model can minimize expected shortage and holding costs subject to inventory and shipping constraints.",
       ],
       [
         "model-evaluation",
         "statistics",
-        "The same absolute error can mean stockouts or excess stock. The direction matters.",
+        "Absolute error discards the sign. Mean signed error by channel can reveal systematic overforecasting or underforecasting.",
       ],
       [
         "mlops",
         "probability",
-        "A useful monitoring question is whether a sudden miss is isolated or the demand distribution has shifted.",
+        "A forecast distribution gives the probability of demand exceeding stock. A point forecast alone cannot provide that probability.",
       ],
     ],
   },
@@ -245,12 +266,20 @@ export const outcomes = [
     detail:
       "Representatives could inspect campaign, product and process information before using a suggested answer. The workflow was tested as a pilot with human review.",
     links: [
-      ["azure-search", "information-retrieval", "Search selects the passages available to the assistant."],
-      ["retrieval", "logic", "Does a source support the answer, and do the eligibility conditions apply?"],
+      [
+        "azure-search",
+        "information-retrieval",
+        "Search ranks candidate passages. If the governing document is missing from the retrieved set, the representative cannot verify an answer against it.",
+      ],
+      [
+        "retrieval",
+        "logic",
+        "If eligibility requires two conditions, evidence for only one cannot establish eligibility. A reviewer needs a source for each premise.",
+      ],
       [
         "human-review",
         "human-factors",
-        "Representatives need to see where an answer came from before they can use it.",
+        "Keeping the campaign terms in view while reading a suggestion reduces the working memory needed to compare them.",
       ],
     ],
   },
@@ -258,16 +287,25 @@ export const outcomes = [
     id: "release-time",
     label: "Automated releases",
     title: "Faster, repeatable releases",
-    caseId: "agent-skills",
+    caseId: "rag",
+    section: "release-controls",
     detail:
       "Reusable Azure DevOps pipelines shortened deployment cycles by 30%. Automated checks reduced manual work and helped prevent missed steps.",
     links: [
-      ["azure-devops", "systems", "One release process connected request, review and deployment."],
-      ["release-controls", "logic", "Explicit conditions make the release decision repeatable."],
+      [
+        "azure-devops",
+        "systems",
+        "A failed check sends a change back for correction. The delay before that feedback arrives affects the amount of work waiting for review.",
+      ],
+      [
+        "release-controls",
+        "logic",
+        "If approval requires passing tests, a failed test rules out approval. Passing tests alone cannot establish that every other requirement holds.",
+      ],
       [
         "human-review",
         "human-factors",
-        "Reviewers need a clear handoff and an understandable description of the change.",
+        "Displaying failed checks next to the proposed change reduces the number of places a reviewer must search before deciding whether to release it.",
       ],
     ],
   },
@@ -282,13 +320,17 @@ export const outcomes = [
       [
         "commerce-analytics",
         "markov-chains",
-        "One way to study a purchase journey is to model transitions between browsing, checkout and payment.",
+        "A first-order model of checkout assumes that two shoppers in the same state have the same next-step probabilities given the same time, regardless of how they arrived.",
       ],
-      ["customer-analytics", "statistics", "Comparing segments can reveal where customers behave differently."],
+      [
+        "customer-analytics",
+        "statistics",
+        "Comparing checkout completion rates across channels requires consistent denominators. A difference in the mix of returning shoppers can also change the observed rates.",
+      ],
       [
         "sql-server",
         "relational-algebra",
-        "Connect transactions and payment records without counting an order twice.",
+        "A single order can have several payments. Group payments by order ID before joining them to orders to avoid counting the same sale more than once.",
       ],
     ],
   },
@@ -300,16 +342,20 @@ export const outcomes = [
     detail:
       "My open-source technical alpha connects original files to derived notes. Readers can trace a claim back to a file and see when a summary needs another look.",
     links: [
-      ["source-tracing", "graph-theory", "A path from note to source makes the origin of a claim visible."],
+      [
+        "source-tracing",
+        "graph-theory",
+        "In a knowledge graph, a directed path through ‘derived from’ links can connect a summary to its source document.",
+      ],
       [
         "heuristics",
         "human-factors",
-        "Visibility of system status is a useful lens for asking whether someone can spot stale material.",
+        "Showing the source date next to a summary reduces the need to remember it while switching between views.",
       ],
       [
         "human-review",
         "information-retrieval",
-        "Finding a document is only the first step. The reader still needs to compare it with the summary.",
+        "A retrieved document can be relevant to the topic and still fail to support a specific claim. Trace each claim to the passage that supplies the evidence.",
       ],
     ],
   },
@@ -324,12 +370,12 @@ export const outcomes = [
       [
         "data-lineage",
         "graph-theory",
-        "Follow an edge from a measure to a report to see what a definition change could affect.",
+        "Reachability in a directed dependency graph identifies every report downstream of a measure, including reports connected through intermediate models.",
       ],
       [
         "metric-governance",
         "game-theory",
-        "Incentives can change how teams respond to a target. Who owns the definition and who is measured against it?",
+        "Two teams can each benefit from keeping a local definition even though a shared definition would reduce total reconciliation work. The payoff for adopting it depends on the other team’s choice.",
       ],
       [
         "power-bi",
@@ -351,11 +397,15 @@ export const outcomes = [
         "systems",
         "Separate the researcher, implementer and reviewer so each has a clear responsibility.",
       ],
-      ["solid", "logic", "Keep each rule focused enough to check independently."],
+      [
+        "solid",
+        "logic",
+        "A subtype must preserve the guarantees its callers rely on. A counterexample in which a valid input breaks a promised postcondition disproves substitutability.",
+      ],
       [
         "validation",
         "graph-theory",
-        "A repository is a network of dependencies. Checks can flag when a change crosses a boundary.",
+        "A depth-first search can detect a cycle in a directed dependency graph when it reaches a vertex still on the active search path.",
       ],
     ],
   },
@@ -365,18 +415,122 @@ export const outcomes = [
     title: "Move reporting in stages",
     caseId: "fabric",
     detail:
-      "I led the rollout plan and adoption work. Parallel workspaces, training and a fallback plan helped protect reporting continuity. Near-real-time ingestion is still in progress.",
+      "I led my team through migration and validation. Running workspaces in parallel let users check access and compare totals before switching. Near-real-time ingestion is still in progress.",
     links: [
       ["ms-fabric", "systems", "People, reports, access and data movement had to change in a workable order."],
       [
-        "medallion",
-        "relational-algebra",
-        "A related lakehouse pattern separates raw data from validated models and reporting tables.",
+        "capacity-monitoring",
+        "graph-theory",
+        "A conflict graph can join refreshes that must run at different times. A proper coloring assigns a different time slot to each pair of conflicting jobs.",
       ],
       [
         "spark",
         "optimization",
-        "A design question for distributed processing is how to reduce data movement without losing parallelism.",
+        "We used job-level consumption to decide when to adjust Spark pools or change the layout of lakehouse files.",
+      ],
+    ],
+  },
+  {
+    id: "self-service",
+    label: "Wider adoption",
+    title: "Self-service analytics across teams",
+    caseId: "fabric",
+    section: "self-service",
+    detail:
+      "At least 8× as many people used the shared data platform once business teams could analyse data and build their own reports.",
+    links: [
+      ["ms-fabric", "systems", "We combined the technical migration with user training and a fallback plan."],
+      [
+        "power-bi",
+        "graph-theory",
+        "Breadth-first search from a shared model can identify its direct consumers first, followed by reports that depend on them indirectly.",
+      ],
+      [
+        "master-model",
+        "relational-algebra",
+        "A common model gives report authors a consistent way to join records across sources.",
+      ],
+    ],
+  },
+  {
+    id: "shared-measures",
+    label: "Consistent KPIs",
+    title: "Fewer conflicting measures across dashboards",
+    caseId: "integration",
+    section: "shared-measures",
+    detail:
+      "A conformed master model in a medallion architecture cut conflicting and redundant dashboard measures and KPIs by 70%.",
+    links: [
+      [
+        "medallion",
+        "relational-algebra",
+        "Joining standardized customer keys lets several source tables refer to the same customer. A nonunique key in the master table could multiply rows and distort totals.",
+      ],
+      [
+        "azure-data-factory",
+        "systems",
+        "Shared ingestion rules let us add feeds without creating a new process for each source.",
+      ],
+      [
+        "master-model",
+        "graph-theory",
+        "Represent dashboards and measures as a bipartite graph. Shared neighbours reveal where several dashboards use the same definition.",
+      ],
+      [
+        "metadata-pipelines",
+        "graph-theory",
+        "A directed edge from each input to its output lets a traversal identify tables that depend on a failed feed.",
+      ],
+    ],
+  },
+  {
+    id: "map-risk",
+    label: "Targeted MAP reviews",
+    title: "Finding more exceptions with the same review budget",
+    caseId: "map-intelligence",
+    detail:
+      "In a four-week backtest for minimum advertised price (MAP) reviews, the highest-risk 10% of pairs accounted for 35% of new exceptions. That is 3.5× the random baseline.",
+    links: [
+      [
+        "risk-ranking",
+        "probability",
+        "Past exceptions and promotion status helped estimate which pairs were most likely to show a new exception.",
+      ],
+      [
+        "model-evaluation",
+        "statistics",
+        "I compared the ranked list with random selection at the same review volume on four held-out weeks.",
+      ],
+      [
+        "mlops",
+        "operations-research",
+        "With equal review costs, choosing the highest probabilities maximizes the expected number of exceptions found within the review limit.",
+      ],
+    ],
+  },
+  {
+    id: "agent-delivery",
+    label: "Multi-agent delivery",
+    title: "Coordinating independent engineering tasks",
+    caseId: "agent-skills",
+    section: "agent-delivery",
+    detail:
+      "I coordinated eight AI agents that delivered over 1,500 pull requests. I isolated tasks in separate workspaces and required independent review against the original request.",
+    links: [
+      [
+        "agent-workflows",
+        "systems",
+        "I let independent tasks run together and sequenced tasks that needed an earlier result.",
+      ],
+      [
+        "validation",
+        "logic",
+        "A single failing example can disprove a claim about every input. Passing a finite test suite only verifies the cases it covers.",
+      ],
+      [
+        "human-review",
+        "human-factors",
+        "A handoff that separates verified results from open questions helps the next reviewer direct attention to the changes that still need scrutiny.",
       ],
     ],
   },
@@ -390,7 +544,9 @@ export const nodeIds = [
   ...outcomes.map((s) => s.id),
 ] as NodeId[];
 export const isNode = (id: string): id is NodeId => nodeIds.some((key) => key === id);
-export const outcomeLink = (s: Outcome) => ("caseId" in s ? "/work/" + s.caseId : "#" + s.projectId);
+export const isKnowledge = (id: NodeId): id is keyof typeof knowledge => Object.hasOwn(knowledge, id);
+export const outcomeLink = (s: Outcome) =>
+  "caseId" in s ? "/work/" + s.caseId + ("section" in s ? "#" + s.section : "") : "#" + s.projectId;
 
 export const routes = outcomes.flatMap((outcome) =>
   outcome.links.map(([skill, idea, reason]) => ({
@@ -406,9 +562,12 @@ export const connectionsFor = (id: NodeId) =>
 export function nodeInfo(id: NodeId) {
   const result = outcomes.find((s) => s.id === id);
   if (result) return { kind: "Outcome", label: result.label, title: result.title, detail: result.detail } as const;
-  const academic = Object.hasOwn(knowledge, id);
-  const [label, detail] = academic
-    ? knowledge[id as keyof typeof knowledge]
-    : experienceTopics[id as keyof typeof experienceTopics];
+  const academic = isKnowledge(id);
+  const [label, detail] = academic ? knowledge[id] : experienceTopics[id as keyof typeof experienceTopics];
   return { kind: academic ? "Knowledge" : "Experience", label, title: label, detail } as const;
+}
+
+// Without JavaScript, take readers directly to the academic entry or supporting work.
+export function topicLink(id: NodeId) {
+  return isKnowledge(id) ? "#study-" + id : outcomeLink(connectionsFor(id)[0].outcome);
 }

@@ -4,52 +4,60 @@ import { nodeIds, nodeInfo, routes, type NodeId } from "@/content/universe";
 // the same place when visitors follow it across different projects.
 type Coordinates = readonly [number, number, number];
 export const layout: Record<NodeId, Coordinates> = {
-  optimization: [18, 31.5, 9],
-  "graph-theory": [44, 44.5, 26],
-  "relational-algebra": [35, 48.5, -20],
-  probability: [63, 89, 0],
-  statistics: [48.5, 76.5, 22],
-  "operations-research": [79, 81, 6],
+  optimization: [17, 31, 9],
+  "graph-theory": [45, 47, 26],
+  "relational-algebra": [35, 50.5, -20],
+  probability: [63.5, 89, 0],
+  statistics: [50, 75.5, 22],
+  "operations-research": [84, 83.5, 6],
   "markov-chains": [11, 78, 6],
   "game-theory": [36, 89, -15],
-  "information-retrieval": [83, 41.5, -13],
-  "human-factors": [69, 55, 16],
-  logic: [67.5, 28, -11],
-  systems: [49, 17, 10],
-  "ms-fabric": [32, 28.5, 25],
-  "azure-sql": [19, 46.5, -11],
-  "power-bi": [39.5, 35, 5],
-  "sql-server": [24, 54, 16],
+  "information-retrieval": [83, 40, -13],
+  "human-factors": [70.5, 56, 16],
+  logic: [69, 28.5, -11],
+  systems: [49.5, 15.5, 10],
+  "capacity-monitoring": [22, 21, 4],
+  "azure-data-factory": [28.5, 37.5, -21],
+  "master-model": [33.5, 41.5, 14],
+  "risk-ranking": [73, 90, 12],
+  "ms-fabric": [33.5, 27.5, 25],
+  "azure-sql": [17.5, 47.5, -11],
+  "power-bi": [37, 34, 5],
+  "sql-server": [17, 55, 16],
   pipelines: [46, 9, 1],
-  "metadata-pipelines": [40.5, 52.5, -16],
+  "metadata-pipelines": [41.5, 56, -16],
   spark: [38.5, 8, -4],
-  medallion: [7, 34.5, -3],
-  mlops: [70.5, 76, 24],
-  forecasting: [85, 66.5, -5],
-  "model-evaluation": [53, 89, -7],
+  medallion: [8.5, 31.5, -3],
+  mlops: [68.5, 78, 24],
+  forecasting: [86.5, 63, -5],
+  "model-evaluation": [55.5, 90, -7],
   "commerce-analytics": [24, 83, 13],
-  "customer-analytics": [37, 68, 6],
+  "customer-analytics": [36.5, 66.5, 6],
   "azure-search": [92.5, 38.5, 2],
   retrieval: [91.5, 55.5, 8],
-  "human-review": [68, 37.5, 18],
-  "azure-devops": [57.5, 7.5, 8],
+  "human-review": [69, 35.5, 18],
+  "azure-devops": [59, 7.5, 8],
   "release-controls": [84, 29, -15],
-  "source-tracing": [54.5, 59, -20],
-  "data-lineage": [58.5, 35, -16],
+  "source-tracing": [54, 60.5, -20],
+  "data-lineage": [59.5, 33.5, -16],
   "metric-governance": [46, 85, 6],
-  heuristics: [59, 66, 1],
-  "agent-workflows": [47.5, 29, 20],
+  heuristics: [59, 66.5, 1],
+  "agent-workflows": [50.5, 31, 20],
   solid: [63.5, 14, 10],
-  validation: [40.5, 28, -13],
+  validation: [42, 27.5, -13],
+  "self-service": [47.5, 38.5, 12],
+  "shared-measures": [8, 40, 21],
+  "map-risk": [81, 73.5, -10],
+  "agent-delivery": [58, 21.5, -14],
   "platform-savings": [14, 23, 12],
   "reporting-time": [10, 51, 2],
-  "inventory-planning": [60.5, 77, 14],
-  "service-evidence": [81.5, 55, 23],
+  "inventory-planning": [58.5, 80.5, 14],
+  "service-evidence": [82.5, 55.5, 23],
   "release-time": [79, 19, 13],
   "purchase-journey": [21, 73.5, -11],
-  "source-provenance": [73, 62.5, -13],
-  "metric-impact": [46, 66.5, 3],
-  "agent-review": [60, 46, 22],
+  "source-provenance": [75, 63, -13],
+  "metric-impact": [47.5, 67.5, 3],
+  "agent-review": [61.5, 45, 22],
   "fabric-transition": [33, 19.5, -11],
 };
 export const nodes = nodeIds.map((id) => ({ id, ...nodeInfo(id), position: layout[id] }));
@@ -158,13 +166,16 @@ export function drawNetwork(
   time: number,
   ink: ReturnType<typeof drawingInk>,
   view: Camera,
+  path?: NodeId[],
 ) {
   g.clearRect(0, 0, g.canvas.width, g.canvas.height);
   g.lineCap = "butt";
   const compact = g.canvas.clientWidth <= 510;
   for (let pass = 0; pass < (active ? 2 : 1); pass++) {
     edges.forEach(({ from, to, via, style }, i) => {
-      const lit = !!active && via.has(active);
+      const start = path?.indexOf(nodeIds[from]) ?? -1;
+      const end = path?.indexOf(nodeIds[to]) ?? -1;
+      const lit = path ? start >= 0 && end >= 0 && Math.abs(end - start) === 1 : !!active && via.has(active);
       if (Number(lit) !== pass) return;
       const a = points[from],
         b = points[to];
@@ -191,9 +202,15 @@ export function drawNetwork(
       if (dashed) g.setLineDash(compact ? [4, 4] : [6, 5]);
       g.stroke();
       if (dashed) g.setLineDash([]);
-      if (dashed || (active && !lit) || (!lit && i % 3)) return;
-      // Only solid and double edges carry a signal. Dashed edges express relevance.
-      const phase = (time * (0.108 + (i % 7) * 0.009) + i * 0.618) % 1;
+      if ((active && !lit) || (!path && (dashed || (!lit && i % 3)))) return;
+      // In search mode trace the reconstructed path in order, including edges
+      // traversed against their storage direction. Every link has unit weight.
+      let phase = (time * (0.108 + (i % 7) * 0.009) + i * 0.618) % 1;
+      if (path) {
+        phase = (time % (path.length - 1)) - Math.min(start, end);
+        if (phase < 0 || phase >= 1) return;
+        if (end < start) phase = 1 - phase;
+      }
       g.globalAlpha = Math.sin(phase * Math.PI);
       g.fillStyle = ink.accent;
       g.strokeStyle = ink.paper;
@@ -213,10 +230,13 @@ const featured: NodeId[] = [
   "platform-savings",
   "release-time",
   "graph-theory",
+  "self-service",
+  "map-risk",
   "ms-fabric",
   "agent-workflows",
   "mlops",
   "service-evidence",
+  "shared-measures",
   "statistics",
   "optimization",
   "power-bi",
@@ -247,18 +267,19 @@ export function placeLabels(
   width: number,
   height: number,
   zoom: number,
+  path?: NodeId[],
 ) {
   const compact = width <= 510;
   const limit = Math.round((compact ? 7 : width < 660 ? 11 : 15) * zoom);
-  const available = new Set<NodeId>();
-  if (active) {
+  const available = new Set<NodeId>(path);
+  if (active && !path) {
     available.add(active);
     for (const edge of edges)
       if (edge.via.has(active)) {
         available.add(nodes[edge.from].id);
         available.add(nodes[edge.to].id);
       }
-  } else {
+  } else if (!path) {
     for (const id of [...featured, ...nodeIds]) available.add(id);
   }
   const radii = symbols.map(

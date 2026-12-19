@@ -4,8 +4,8 @@ export const profile = {
   name: "Ci Zhu",
   role: "Data & AI Leader",
   location: "Greater Toronto Area, Canada",
-  intro: "I lead data and AI teams across business and IT. We build reporting platforms, forecast demand and automate software delivery.",
-  about: "I’ve spent about a decade working in data and 5+ years leading teams. I started as a business intelligence developer at LG Electronics. Today I lead a team of 8 at Enercare.",
+  intro: "I lead data and AI teams across business and IT. We build self-service data platforms, forecast demand and automate software delivery.",
+  about: "I’ve spent about a decade working in data and 5+ years leading teams. I started as a business intelligence developer at LG Electronics. Today I lead data strategy and analytics at Enercare.",
   links: {
     linkedin: "https://www.linkedin.com/in/ci-zhu/",
     github: "https://github.com/cz1993",
@@ -52,32 +52,31 @@ export const proof = [
     value: "90%",
     label: "Less time from data to decision",
     context: "Estimated after automating reports for six product managers",
-    href: "/work/integration"
+    href: "/work/integration#reporting"
   },
   {
     id: "deployment",
     value: "30%",
     label: "Shorter deployment cycles",
     context: "Reusable pipelines automate checks and cut manual steps",
-    href: "/work/agent-skills"
+    href: "/work/rag#release-controls"
   }
 ] as const;
 
 export const scope = [
   {
     id: "team",
-    value: "8",
-    label: "Departments on one data roadmap",
-    context: "Business and IT teams set priorities for reporting and AI",
-    href: "#experience"
+    value: "8×",
+    label: "Platform adoption",
+    context: "Minimum growth in users after we introduced self-service reporting",
+    href: "/work/fabric#self-service"
   },
   {
     id: "systems",
-    value: "5",
-    label: "Types of systems integrated",
-    context: "Accounting, ERP, CRM, commerce and payments",
-    examples: "Salesforce CRM, Shopify and PayPal",
-    href: "/work/integration#business-systems"
+    value: "70%",
+    label: "Fewer conflicting or duplicate KPIs",
+    context: "Teams reuse measures from a shared dashboard model",
+    href: "/work/integration#shared-measures"
   },
   {
     id: "agents",
@@ -92,7 +91,7 @@ export const audienceModes = [
   {
     label: "Leadership",
     headline: "Building a shared data team",
-    description: "I bring business and IT leaders together to set data priorities across eight departments. My team builds and validates the reporting and AI tools they use.",
+    description: "I work with business and IT leaders to choose which reports to move first, who owns each measure and how people will check the results. I lead the engineers and developers who put those decisions into practice.",
     team: [
       { count: 4, role: "Full-time engineers" },
       { count: 2, role: "Contractors" },
@@ -103,16 +102,16 @@ export const audienceModes = [
   },
   {
     label: "Engineering",
-    headline: "Connecting systems and making changes safer",
-    description: "I connect accounting, ERP and CRM data with sales and payments. I use reusable Azure DevOps pipelines so teams can run the same checks on every release.",
-    href: "#ai-engineering",
-    link: "How I work with AI"
+    headline: "One definition across dashboards",
+    description: "I use metadata to bring new sources into Azure Data Factory and Fabric. A shared model cut conflicting and duplicate dashboard measures by 70%.",
+    href: "/work/integration#shared-measures",
+    link: "How the model works"
   },
   {
     label: "Business",
     headline: "From raw data to a decision",
     description: "I automated recurring reports for six product managers. I estimate that the time from raw data to a decision fell by 90%.",
-    href: "/work/integration",
+    href: "/work/integration#reporting",
     link: "Read the automation case"
   }
 ];
@@ -120,47 +119,50 @@ export const audienceModes = [
 export const caseStudies = [
   {
     id: "fabric",
-    title: "Moving to Microsoft Fabric in stages",
+    title: "Moving reporting to Microsoft Fabric",
     tag: "Data platforms",
-    summary: "I led a phased move to Microsoft Fabric to protect reporting continuity while teams learned the new platform.",
-    outcome: "My calculation through 2026 shows average savings of 20–25% across Azure SQL, compute and Microsoft Fabric. We tuned workloads, adjusted cloud capacity and retired legacy software licences.",
+    summary: "I led my engineering team through the design, implementation and validation of a phased Fabric migration. Business teams gained the tools to build their own reports.",
+    outcome: "At least 8× as many people used the shared platform after we introduced self-service analytics. Through 2026, I calculated average cost savings of 20–25% across Azure SQL, compute and Microsoft Fabric.",
     related: "integration",
     stack: [
       "Microsoft Fabric",
-      "Azure SQL",
       "Power BI",
+      "Azure SQL",
+      "Fabric capacity metrics",
+      "Apache Spark",
       "Lakehouse",
-      "Azure DevOps"
+      "Parquet"
     ]
   },
   {
     id: "rag",
-    title: "A knowledge assistant for customer service",
-    tag: "Applied AI",
-    status: "Pilot with human review",
-    summary: "I led a pilot that used Azure AI Foundry and Azure AI Search to help service representatives check campaign, product and process information.",
-    outcome: "We deployed the assistant as a pilot with human review. Representatives could check the source material behind a suggested answer.",
+    title: "Checking AI answers and software releases",
+    tag: "AI & engineering",
+    summary: "I led a service assistant pilot and standardized software releases. In both workflows, I designed the checks around the decision a person had to make.",
+    outcome: "We deployed the assistant as a pilot with human review. Representatives could check each answer against its sources. In the separate release workflow, reusable Azure DevOps pipelines shortened deployment cycles by 30%.",
     related: "agent-skills",
     stack: [
       "Azure AI Foundry",
       "Azure AI Search",
       "Retrieval-augmented generation",
-      "AI agents"
+      "Azure DevOps",
+      "Automated testing"
     ]
   },
   {
     id: "integration",
-    title: "Automating reports for product managers",
+    title: "One pipeline design for 20+ source systems",
     tag: "Data engineering",
-    summary: "I automated the reporting workflow for six product managers, from collecting raw data to preparing the analysis they used to make decisions.",
-    outcome: "I estimate that the time from raw data to a decision fell by 90%. Gathering the data, preparing the report and acting on the findings took about a tenth of the original time.",
-    related: "commerce",
+    summary: "I built metadata-driven pipelines in Azure Data Factory and Microsoft Fabric so the team could add sources without building a new workflow for every feed.",
+    outcome: "We integrated 20+ source systems. A conformed master model gave dashboards a common set of definitions and cut conflicting and redundant measures by 70%.",
+    related: "fabric",
     stack: [
-      "SQL Server",
-      "SSIS",
-      "SSAS",
-      "SAP BusinessObjects",
-      "Tableau"
+      "Azure Data Factory",
+      "Microsoft Fabric",
+      "Metadata-driven pipelines",
+      "Medallion architecture",
+      "Dimensional modelling",
+      "Power BI"
     ]
   },
   {
@@ -180,31 +182,56 @@ export const caseStudies = [
   },
   {
     id: "forecast",
-    title: "Forecasting demand during supply disruptions",
-    tag: "Machine learning",
-    summary: "I built and deployed a demand forecasting model to help teams plan inventory and logistics during the COVID-19 pandemic.",
-    outcome: "The model had a reported MAPE of 10.8. It helped teams weigh the risks of shortages and excess stock.",
-    related: "integration",
+    title: "Choosing a demand model for each retailer",
+    tag: "Decision science",
+    summary: "I built and deployed a forecasting system that selects the best-performing model for each retail channel and product category as demand changes.",
+    outcome: "Planners used the forecasts to weigh the risk of shortages against the cost of excess stock. The system had a reported MAPE of 10.8.",
+    related: "map-intelligence",
     stack: [
       "Demand forecasting",
-      "Machine learning",
-      "Supply-chain analytics",
-      "Business intelligence"
+      "XGBoost",
+      "LSTM",
+      "Random forest",
+      "Feature store",
+      "MLOps"
+    ]
+  },
+  {
+    id: "map-intelligence",
+    title: "MAP intelligence for weekly reviews",
+    tag: "Decision science",
+    summary: "I analysed minimum advertised price (MAP) exceptions to answer a practical question. If reviewers can check only a fraction of retailer–product pairs, where should they start?",
+    outcome: "In a four-week backtest, checking the highest-risk 10% of pairs would have caught 35% of new exceptions. That is 3.5× the share expected from reviewing the same number at random.",
+    comparison: {
+      caption: "Share of new exceptions found by checking 10% of pairs",
+      rows: [
+        { label: "Random selection (expected)", percent: 10 },
+        { label: "Risk ranking (backtest)", percent: 35 }
+      ]
+    },
+    related: "forecast",
+    stack: [
+      "Risk ranking",
+      "Time series",
+      "Event detection",
+      "Backtesting",
+      "Model evaluation"
     ]
   },
   {
     id: "agent-skills",
-    title: "Release pipelines and reusable agent skills",
-    tag: "Engineering delivery",
-    summary: "I automated release checks with Azure DevOps and made the pipelines reusable. In a separate effort, I coordinated a team of eight AI agents.",
-    outcome: "Reusable Azure DevOps pipelines shortened deployment cycles by 30%. Automating the same checks on each release reduced manual work and made it harder to skip a step.",
+    title: "Coordinating a team of AI agents",
+    tag: "Independent engineering",
+    resultId: "agent-delivery",
+    summary: "I designed a multi-agent workflow for my own engineering projects. Each change has a clear owner, a testable goal and a reviewer who did not write the code.",
+    outcome: "I coordinated a team of eight AI agents that delivered over 1,500 pull requests. Reviewers could trace each change back to its original request and test results.",
     related: "rag",
     stack: [
+      "Multi-agent systems",
+      "Task planning",
       "Agent skills",
-      "Data catalogs",
-      "Relationship mapping",
-      "Azure DevOps",
-      "Git"
+      "Git",
+      "Independent review"
     ]
   }
 ] as const;
@@ -215,10 +242,33 @@ export const experience = [
     years: "2024–Present",
     company: "Enercare",
     role: "Senior Manager, Data Strategy and Analytics",
-    detail: "I align business and IT priorities across eight departments. My team is moving reporting workloads to Microsoft Fabric and testing how AI can help service representatives.",
-    paragraphs: [
-      "We started the Fabric transition with parallel Power BI workspaces, staff training and fallback plans. Orchestration and near-real-time ingestion are still in progress.",
-      "I also led a knowledge assistant pilot with human review. Separately, our Azure DevOps pipelines and standard release process shortened deployment cycles by a reported 30%."
+    detail: "I lead a team of eight across engineering and Power BI. I set the data roadmap with business and IT leaders and lead delivery from architecture through rollout.",
+    results: [
+      {
+        title: "Self-service analytics",
+        text: "I led the move to Microsoft Fabric. We ran Power BI workspaces side by side, checked reports with their owners and trained teams to build their own. At least 8× as many people now use the shared platform.",
+        href: "/work/fabric#self-service"
+      },
+      {
+        title: "Consistent reporting",
+        text: "We built metadata-driven pipelines in Azure Data Factory and Fabric for 20+ source systems. A conformed master model across our medallion architecture cut conflicting and duplicate dashboard measures by 70%.",
+        href: "/work/integration#shared-measures"
+      },
+      {
+        title: "Platform costs",
+        text: "We traced Fabric consumption to individual jobs, tuned Spark pools and queries, and adjusted cloud sizing and reservations. I calculated average platform savings of 20–25% through 2026.",
+        href: "/work/fabric#capacity"
+      },
+      {
+        title: "Software delivery",
+        text: "I standardized release requests and reviews. Reusable Azure DevOps pipelines automated recurring checks, reduced manual steps and shortened deployment cycles by 30%.",
+        href: "/work/rag#release-controls"
+      },
+      {
+        title: "Customer service",
+        text: "I led a knowledge assistant pilot with human review. Service representatives could check a suggested answer against campaign terms and product documents before using it on a call.",
+        href: "/work/rag"
+      }
     ],
     roles: [],
     recognition: []
@@ -228,32 +278,45 @@ export const experience = [
     years: "2017–2023",
     company: "LG Electronics",
     role: "From Business Intelligence Developer to Senior Manager",
-    detail: "I moved from building SQL and reporting systems to leading a team of 7 across analytics, commerce and demand forecasting.",
+    detail: "I started by building SQL reporting systems and went on to lead three developers and four department analysts across forecasting, commerce and business intelligence.",
     roles: [
       {
         years: "2022–2023",
         title: "Senior Manager, Digital Transformation and Data Science",
-        summary: "Led forecasting, commerce, marketing, retail-channel, and financial analytics."
+        summary: "Led demand forecasting and retail, marketing and financial analytics. Worked with the commerce team on the consumer store launch."
       },
       {
         years: "2021–2022",
         title: "Manager, Digital Transformation and Data Science",
-        summary: "Led the analytics team and aligned the roadmap with business and IT leaders."
+        summary: "Prioritized analytics projects with business and IT leaders as supply disruptions changed inventory decisions."
       },
       {
         years: "2018–2021",
         title: "Business Intelligence Architect",
-        summary: "Designed data models and integrations. Led BI for the employee and partner store."
+        summary: "Designed dimensional models, integrated business systems and led reporting for an employee and partner store."
       },
       {
         years: "2017–2018",
         title: "Business Intelligence Developer",
-        summary: "Built SQL, ETL, and reporting foundations."
+        summary: "Built SQL Server databases and monitored file imports that fed recurring product reports."
       }
     ],
-    paragraphs: [
-      "Three developers reported directly to me. Four department analysts worked with me through a dotted-line arrangement.",
-      "Our workflows processed 100+ files daily and automated recurring reports for product managers."
+    results: [
+      {
+        title: "Reporting automation",
+        text: "Our workflows processed 100+ files daily. I automated recurring reports for six product managers and estimate that the time from raw data to a decision fell by 90%.",
+        href: "/work/integration#reporting"
+      },
+      {
+        title: "Inventory planning",
+        text: "I deployed a forecasting system that compared XGBoost, LSTM and random forest models by retail channel and product category. The reported mean absolute percentage error (MAPE) was 10.8.",
+        href: "/work/forecast"
+      },
+      {
+        title: "Commerce analytics",
+        text: "I connected orders and payments to marketing activity so teams could follow the customer journey from campaign to purchase.",
+        href: "/work/commerce"
+      }
     ],
     recognition: [
       "LG Excellence Award",
@@ -269,11 +332,11 @@ export const leadership = [
   },
   {
     title: "Give the team clear ownership",
-    body: "I led the architecture and rollout plan for Microsoft Fabric. Engineers owned implementation and workload validation, while I worked with business teams on adoption."
+    body: "I led my engineering team through implementation and validation of the Fabric workloads. We checked each report with its business owner before switching workspaces."
   },
   {
     title: "Plan for the day after a change",
-    body: "For the Fabric transition, we ran workspaces in parallel, trained report users and kept a fallback plan in place. Those steps gave teams time to check their reports before switching."
+    body: "We kept a fallback plan during the migration and taught teams how to build their own reports. We also gave engineers a way to trace a spike in capacity use back to the job that caused it."
   }
 ];
 
@@ -283,6 +346,10 @@ export const skillGroups = [
     items: [
       "Microsoft Fabric",
       "Azure SQL / SQL Server",
+      "Azure Data Factory",
+      "Metadata-driven pipelines",
+      "Medallion architecture",
+      "Spark and Parquet",
       "Lakehouse and warehouse architecture",
       "ETL / ELT",
       "SSIS",
@@ -297,6 +364,9 @@ export const skillGroups = [
     items: [
       "Retail and e-commerce analytics",
       "Demand forecasting",
+      "XGBoost, LSTM and random forests",
+      "MLOps and feature stores",
+      "Risk ranking and backtesting",
       "Customer segmentation",
       "Marketing intelligence",
       "Financial and supply-chain reporting",
@@ -335,8 +405,8 @@ export const aiEngineering = [
     detail: "In the customer service pilot, Azure AI Search retrieved relevant material for customer-service questions. Representatives could review the evidence before using a suggested answer."
   },
   {
-    title: "Reusable agent skills",
-    detail: "I coordinated eight AI agents that delivered over 1,500 pull requests. I give each agent a defined task, the inputs it can use and a way to check its work."
+    title: "Multi-agent delivery",
+    detail: "I coordinated eight AI agents that delivered over 1,500 pull requests. I isolate each task, limit its tools and reuse tested instructions for common jobs such as documenting data transformations."
   },
   {
     title: "Independent review",
@@ -468,7 +538,7 @@ export const education = [
 
 export const seo = {
   title: "Ci Zhu | Data & AI Leader in Greater Toronto",
-  description: "Ci Zhu leads data and AI teams in Greater Toronto. Explore work in data architecture, reporting automation, demand forecasting and AI agents.",
+  description: "Ci Zhu leads data and AI teams in Greater Toronto. Explore Microsoft Fabric migrations, self-service analytics, demand forecasting and multi-agent engineering.",
   notesTitle: "Field notes on data platforms and applied AI",
   notesDescription: "Ci Zhu writes about Microsoft Fabric migration, knowledge governance and the decisions behind deploying AI in enterprise workflows."
 };
