@@ -41,7 +41,7 @@ function SelectedWork() {
       <h2>Selected work</h2>
       <div className="work-areas">
         {workAreas.map(area => (
-          <article id={area.id} key={area.id} style={{ "--tone": area.color } as React.CSSProperties}>
+          <article id={area.id} key={area.id}>
             <h3>{area.title}</h3>
             <p>{area.summary}</p>
             <div className="applications">

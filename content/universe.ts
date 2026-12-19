@@ -135,7 +135,7 @@ export const experienceTopics = {
   ],
   "agent-workflows": [
     "AI agents",
-    "I give agents bounded tasks with explicit inputs and review criteria. I separate exploration, implementation and independent review.",
+    "I coordinated eight AI agents that delivered over 1,500 pull requests. Each task had defined inputs and review criteria. I kept implementation and independent review separate.",
   ],
   solid: [
     "SOLID principles",
@@ -168,12 +168,12 @@ export const outcomes = [
     title: "Lower data platform costs",
     caseId: "fabric",
     detail:
-      "I reported 10–15% lower platform costs across Azure SQL, compute and Fabric. We retired about 600 legacy Power BI Pro licences during a phased migration.",
+      "Through 2026, platform savings averaged 20–25%. We optimized orchestration, database objects and queries, adjusted cloud sizing and reservations, and retired legacy licences.",
     links: [
       [
         "ms-fabric",
         "optimization",
-        "How do you lower operating costs while keeping reports available during a migration?",
+        "Match cloud capacity and reservations to workload demand while keeping reports available.",
       ],
       [
         "power-bi",
@@ -189,11 +189,11 @@ export const outcomes = [
   },
   {
     id: "reporting-time",
-    label: "Less manual reporting",
-    title: "More time for product decisions",
+    label: "Faster decisions",
+    title: "From raw data to a decision",
     caseId: "integration",
     detail:
-      "I automated recurring reports across more than 20 systems. I estimate this saved six product managers about 60 hours a week between them.",
+      "I automated reporting for six product managers. I estimate that the time from raw data to a decision fell by 90%, to about a tenth of the original duration.",
     links: [
       [
         "pipelines",
@@ -256,11 +256,11 @@ export const outcomes = [
   },
   {
     id: "release-time",
-    label: "Faster deployments",
-    title: "Shorter deployment cycles",
+    label: "Automated releases",
+    title: "Faster, repeatable releases",
     caseId: "agent-skills",
     detail:
-      "Deployment cycles were 30% shorter after I introduced Azure DevOps pipelines and standardized releases. This improvement came before my work on AI agents.",
+      "Reusable Azure DevOps pipelines shortened deployment cycles by 30%. Automated checks reduced manual work and helped prevent missed steps.",
     links: [
       ["azure-devops", "systems", "One release process connected request, review and deployment."],
       ["release-controls", "logic", "Explicit conditions make the release decision repeatable."],

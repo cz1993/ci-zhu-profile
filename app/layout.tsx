@@ -10,10 +10,23 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name, url: profile.links.website }],
 };
 
+// Resolve the preference before the browser paints any themed content.
+const themeScript = `(() => {
+  let theme;
+  try { theme = localStorage.getItem("cz-theme"); } catch {}
+  if (theme !== "light" && theme !== "dark") {
+    theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.dataset.theme = theme;
+})();`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-CA">
-      <head><link rel="icon" href="/mark.svg" type="image/svg+xml" /></head>
+    <html lang="en-CA" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+      </head>
       <body id="top">
         <a className="skip" href="#main">Skip to content</a>
         <Header />

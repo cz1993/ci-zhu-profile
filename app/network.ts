@@ -52,7 +52,6 @@ export const layout: Record<NodeId, Coordinates> = {
   "agent-review": [60, 46, 22],
   "fabric-transition": [33, 19.5, -11],
 };
-export const colors = { Knowledge: "#4ae6ff", Experience: "#ff6996", Outcome: "#ffc24c" };
 export const nodes = nodeIds.map((id) => ({ id, ...nodeInfo(id), position: layout[id] }));
 export type Point = { x: number; y: number; z: number };
 export type Camera = { yaw: number; pitch: number; zoom: number; dx: number; dy: number };
@@ -106,16 +105,62 @@ export function markerScale(depth: number, zoom: number) {
   return (1 + depth / 190) * Math.min(1.55, Math.sqrt(zoom));
 }
 
-// At every angle the three line styles describe the same three relationships.
-// A dashed line suggests a relevant concept, not proof of a causal link.
+// Read once for the initial frame and again on a theme change, even when paused.
+export function drawingInk(element: HTMLElement) {
+  const css = getComputedStyle(element);
+  return {
+    edge: css.getPropertyValue("--ink").trim(),
+    accent: css.getPropertyValue("--accent").trim(),
+    paper: css.getPropertyValue("--bg").trim(),
+  };
+}
+
+// The XYZ triad tracks the camera, starting with an isometric basis.
+function showAxes(width: number, height: number) {
+  return width >= 550 && height >= 400;
+}
+
+function drawAxes(g: CanvasRenderingContext2D, view: Camera, ink: string) {
+  const height = g.canvas.clientHeight;
+  if (!showAxes(g.canvas.clientWidth, height)) return;
+  g.save();
+  g.translate(57, height - 44);
+  g.font = "12px Menlo, monospace";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.strokeStyle = g.fillStyle = ink;
+  g.lineWidth = 1;
+  g.globalAlpha = 0.88;
+  const axes = [
+    ["X", -Math.SQRT1_2, 1 / Math.sqrt(6)],
+    ["Y", Math.SQRT1_2, 1 / Math.sqrt(6)],
+    ["Z", 0, -2 / Math.sqrt(6)],
+  ] as const;
+  for (const [name, u, v] of axes) {
+    const x = u * Math.cos(view.yaw) + Math.sin(view.yaw) / Math.sqrt(3);
+    const z = Math.cos(view.yaw) / Math.sqrt(3) - u * Math.sin(view.yaw);
+    const y = v * Math.cos(view.pitch) - z * Math.sin(view.pitch);
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.lineTo(x * 27, y * 27);
+    g.stroke();
+    const offset = 27 + 8 / Math.max(0.1, Math.hypot(x, y));
+    g.fillText(name, x * offset, y * offset);
+  }
+  g.restore();
+}
+
+// Paint the selected triangles last so they read cleanly at crossings.
 export function drawNetwork(
   g: CanvasRenderingContext2D,
   points: Point[],
   active: NodeId | undefined,
   time: number,
+  ink: ReturnType<typeof drawingInk>,
+  view: Camera,
 ) {
   g.clearRect(0, 0, g.canvas.width, g.canvas.height);
-  g.lineCap = "round";
+  g.lineCap = "butt";
   const compact = g.canvas.clientWidth <= 510;
   for (let pass = 0; pass < (active ? 2 : 1); pass++) {
     edges.forEach(({ from, to, via, style }, i) => {
@@ -129,8 +174,7 @@ export function drawNetwork(
       if (length < 1) return;
       const dashed = style === "dashed",
         double = style === "double";
-      const intensity = (active && !lit ? 0.24 : 1) * (0.88 + (a.z + b.z) * 0.003);
-      const gap = double ? (compact ? 1.05 : 1.45) : 0;
+      const gap = double ? (compact ? 1.15 : 1.65) : 0;
       const ox = (gap * dy) / length,
         oy = (-gap * dx) / length;
       g.beginPath();
@@ -140,40 +184,28 @@ export function drawNetwork(
         g.moveTo(a.x - ox, a.y - oy);
         g.lineTo(b.x - ox, b.y - oy);
       }
-      const gradient = g.createLinearGradient(a.x, a.y, b.x, b.y);
-      gradient.addColorStop(0, colors[nodes[from].kind]);
-      gradient.addColorStop(0.32, "#9ddaff");
-      gradient.addColorStop(0.72, "#a4d9ff");
-      gradient.addColorStop(1, colors[nodes[to].kind]);
-      g.strokeStyle = gradient;
-      if (dashed) g.setLineDash(compact ? [2, 4] : [4, 5]);
-      if (lit || !dashed) {
-        g.globalAlpha = (lit ? 0.18 : 0.058) * intensity;
-        g.lineWidth = lit ? 6 : 4;
-        g.stroke();
-      }
-      g.globalAlpha = (lit ? 1 : dashed ? 0.41 : double ? 0.66 : 0.72) * intensity;
-      g.lineWidth = (lit ? 1.95 : double ? 0.94 : 1.25) * (compact ? 0.84 : 1);
+      const depth = 0.78 + (a.z + b.z) * 0.004;
+      g.strokeStyle = lit ? ink.accent : ink.edge;
+      g.globalAlpha = lit ? 1 : active ? 0.1 : depth * (dashed ? 0.61 : double ? 0.73 : 0.9);
+      g.lineWidth = (lit ? 2 : double ? 1.05 : 1.7) * (compact ? 0.8 : 1);
+      if (dashed) g.setLineDash(compact ? [4, 4] : [6, 5]);
       g.stroke();
       if (dashed) g.setLineDash([]);
-      if (dashed || (active && !lit)) return;
-      // Stagger the signals travelling from knowledge through practice to outcome.
+      if (dashed || (active && !lit) || (!lit && i % 3)) return;
+      // Only solid and double edges carry a signal. Dashed edges express relevance.
       const phase = (time * (0.108 + (i % 7) * 0.009) + i * 0.618) % 1;
-      const x = a.x + phase * dx,
-        y = a.y + phase * dy;
-      g.globalAlpha = Math.sin(phase * Math.PI) * (lit ? 0.98 : 0.84);
-      g.fillStyle = "#efffff";
+      g.globalAlpha = Math.sin(phase * Math.PI);
+      g.fillStyle = ink.accent;
+      g.strokeStyle = ink.paper;
+      g.lineWidth = 1;
       g.beginPath();
-      g.arc(x, y, lit ? 2.1 : 1.32, 0, Math.PI * 2);
+      g.arc(a.x + phase * dx, a.y + phase * dy, lit ? 3.1 : 2.25, 0, 2 * Math.PI);
       g.fill();
-      g.globalAlpha *= 0.26;
-      g.fillStyle = "#80dfff";
-      g.beginPath();
-      g.arc(x, y, lit ? 4.5 : 3.3, 0, Math.PI * 2);
-      g.fill();
+      g.stroke();
     });
   }
   g.globalAlpha = 1;
+  drawAxes(g, view, ink.edge);
 }
 
 const featured: NodeId[] = [
@@ -236,6 +268,7 @@ export function placeLabels(
     const r = radii[i];
     return { x: x - r, y: y - r, w: 2 * r, h: 2 * r };
   });
+  if (showAxes(width, height)) reserved.push({ x: 13, y: height - 89, w: 91, h: 89 });
   const sizes = labels.map((label) => ({ w: label.offsetWidth, h: label.offsetHeight }));
   const locations = new Map<number, Rect>();
   for (const id of available) {

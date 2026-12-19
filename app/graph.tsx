@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { connectionsFor, nodeInfo, outcomeLink, type NodeId } from "@/content/universe";
 import {
-  colors,
+  drawingInk,
   drawNetwork,
   edges,
   firstLabels,
@@ -17,7 +17,7 @@ import {
 import { useHydrated } from "./use-hydrated";
 import { FeedbackPreview } from "./node-feedback";
 import { Icon } from "./icons";
-import { NodeMark } from "./network-symbols";
+import { DrawingGuides, NodeMark } from "./network-symbols";
 
 type GraphProps = {
   paused: boolean;
@@ -52,6 +52,7 @@ function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId) {
     const labels = markers.map((el) => el.querySelector("span")!);
     const symbols = markers.map((el) => el.querySelector("i")!);
     const view = state.current;
+    let ink = drawingInk(box);
     let camera = { ...home },
       width = 0,
       height = 0;
@@ -98,7 +99,7 @@ function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId) {
         el.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0)";
         el.style.setProperty("--scale", markerScale(z, camera.zoom).toFixed(3));
       });
-      if (g) drawNetwork(g, points, view.active, time);
+      if (g) drawNetwork(g, points, view.active, time, ink, angle);
       if (moving) frame = requestAnimationFrame(paint);
     }
     function update() {
@@ -160,6 +161,11 @@ function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId) {
       shown = entry.isIntersecting;
       update();
     });
+    const theme = new MutationObserver(() => {
+      ink = drawingInk(box);
+      update();
+    });
+    theme.observe(document.documentElement, { attributeFilter: ["data-theme"] });
     const size = new ResizeObserver(resize);
     size.observe(box);
     visibility.observe(box);
@@ -170,6 +176,7 @@ function useGraphCamera(paused: boolean, active?: NodeId, selected?: NodeId) {
     box.addEventListener("pointermove", move);
     box.addEventListener("lostpointercapture", up);
     return () => {
+      theme.disconnect();
       visibility.disconnect();
       size.disconnect();
       document.fonts.removeEventListener("loadingdone", update);
@@ -214,6 +221,7 @@ export function Graph({ paused, expanded, selected, choose }: GraphProps) {
         role="group"
         aria-label="3D capability network. Use arrow keys to browse nodes."
       >
+        <DrawingGuides />
         <canvas aria-hidden="true" />
         {!hydrated && (
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -232,11 +240,11 @@ export function Graph({ paused, expanded, selected, choose }: GraphProps) {
                     data-from={nodes[from].id}
                     data-to={nodes[to].id}
                     data-edge={style}
-                    stroke="#95d2fd"
+                    stroke="var(--ink)"
                     strokeWidth={style === "double" ? 3 : 1}
                     strokeDasharray={style === "dashed" ? "4 5" : undefined}
                   />
-                  {style === "double" && <line {...ends} stroke="#0b2039" strokeWidth="1.3" />}
+                  {style === "double" && <line {...ends} stroke="var(--bg)" strokeWidth="1.3" />}
                 </g>
               );
             })}
@@ -257,7 +265,7 @@ export function Graph({ paused, expanded, selected, choose }: GraphProps) {
             aria-haspopup={hydrated && !expanded ? "dialog" : undefined}
             data-dim={(active && !linked.has(id)) || undefined}
             data-featured={firstLabels.has(id) || undefined}
-            style={{ "--tone": colors[kind], "--u": position[0] + "%", "--v": position[1] + "%" } as CSSProperties}
+            style={{ "--u": position[0] + "%", "--v": position[1] + "%" } as CSSProperties}
             onPointerMove={(e) => {
               if (e.pointerType === "mouse" && hover?.id !== id) preview(e.currentTarget, id);
             }}
@@ -306,7 +314,7 @@ export function Graph({ paused, expanded, selected, choose }: GraphProps) {
             data-top={hover.top}
             key={hover.id}
           >
-            <strong style={{ color: colors[nodeInfo(hover.id).kind] }}>{nodeInfo(hover.id).label}</strong>
+            <strong data-kind={nodeInfo(hover.id).kind}>{nodeInfo(hover.id).label}</strong>
             <p>{nodeInfo(hover.id).detail}</p>
             <FeedbackPreview topic={hover.id} />
           </div>

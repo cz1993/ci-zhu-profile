@@ -7,21 +7,18 @@ export const workAreas = [
     label: "Platforms",
     title: "Data platforms",
     summary: "I design the move from disconnected systems to shared reporting. That includes deciding what to migrate first and how to check reports before switching.",
-    color: "#6bf0da",
   },
   {
     id: "decisions",
     label: "Decisions",
     title: "Decision science",
     summary: "I use forecasts and customer data to answer operating questions. How much stock should we carry? What happens between a campaign and a purchase?",
-    color: "#87bdff",
   },
   {
     id: "applied-ai",
     label: "Applied AI",
     title: "AI & engineering",
     summary: "I build ways for people to check an AI answer or a code change. My work spans a service pilot, release pipelines and reusable instructions for agents.",
-    color: "#b7a1ff",
   },
 ] as const;
 
@@ -62,7 +59,7 @@ export const paths: Path[] = [
     area: "platforms",
     need: "Modernize a data platform",
     example: "I led a staged move to Microsoft Fabric. Parallel workspaces gave teams a way to check their reports before switching.",
-    result: "We retired about 600 legacy licences. I reported 10–15% lower platform costs across SQL, compute and Fabric.",
+    result: "Average platform savings reached 20–25% through 2026. We tuned queries, adjusted cloud capacity and retired legacy software licences.",
     project: "metricgraph",
   },
   {
@@ -71,8 +68,8 @@ export const paths: Path[] = [
     credentials: ["fabric-data-engineer", "azure-data-engineer"],
     area: "platforms",
     need: "Automate recurring reports",
-    example: "I connected 20+ systems and built monitored pipelines that processed 100+ files daily.",
-    result: "I estimate that automation saved six product managers about 60 hours a week in total.",
+    example: "I built monitored pipelines that processed 100+ files daily and automated recurring reports for six product managers.",
+    result: "I estimate that the time from raw data to a decision fell by 90%.",
   },
   {
     id: "rag",
@@ -89,9 +86,9 @@ export const paths: Path[] = [
     label: "AI agents",
     credentials: ["azure-ai-engineer", "smith-mlops"],
     area: "applied-ai",
-    need: "Make agent work reviewable",
-    example: "I turned recurring data engineering tasks into versioned instructions with defined inputs and checks. I separate implementation from independent review.",
-    result: "Reviewers can trace a proposed change back to the task, the transformation rules and the tests.",
+    need: "Automate releases and coordinate AI agents",
+    example: "Reusable pipelines automated release checks and shortened deployment cycles by 30%.",
+    result: "In a separate effort, I coordinated eight AI agents that delivered over 1,500 pull requests.",
     project: "vcrs",
   },
 ];

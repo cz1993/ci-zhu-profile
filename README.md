@@ -20,7 +20,7 @@ domain.
 - Leadership, change management, and four AI engineering capabilities
 - MirrorArc technical alpha, MetricGraph synthetic demo, and VCRS public preview
 - University of Waterloo and Smith School of Business education and five professional certificates
-- Responsive layouts, accessible navigation, and reduced-motion support
+- Light and dark themes, responsive layouts, keyboard navigation and reduced-motion support
 
 ## Stack
 
@@ -140,11 +140,16 @@ was used on a project unless that information is documented.
 `app/network.ts` contains positions, projection and label placement. `app/graph.tsx`
 handles rotation, zoom and keyboard navigation. Visitors can start with any
 node and inspect its connections in `app/capability-map.tsx`. Each triangle joins
-a cyan sphere (knowledge), a pink cube (experience) and a gold octahedron
+a hatched sphere (knowledge), a blue cube (experience) and a slate octahedron
 (outcome). Outcomes have twice the base diameter. Keep the result name on
 the graph and put figures, scope and qualifications in its searchable details.
 With JavaScript disabled, the SVG and topic index link to the underlying
 work. The map starts paused with reduced motion.
+
+The first visit follows the browser’s colour preference. The switch in the
+header and the expanded map saves a choice locally when storage is available.
+The CSS variables in `app/globals.css` supply both the vector drawings and the
+canvas. Switching themes preserves the camera, selection and comment draft.
 
 For browser checks, use the arrows and Enter on a node. Search for graph
 theory and follow paths to several outcomes. Verify rotation, zoom, reset,

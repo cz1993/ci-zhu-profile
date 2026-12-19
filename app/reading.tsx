@@ -30,9 +30,9 @@ export function Byline({ note }: { note?: typeof notes[number] }) {
   );
 }
 
-export function Sections({ sections }: { sections: { heading: string; paragraphs: string[] }[] }) {
+export function Sections({ sections }: { sections: { id?: string; heading: string; paragraphs: string[] }[] }) {
   return sections.map(section => (
-    <section key={section.heading}>
+    <section key={section.heading} id={section.id}>
       <h2>{section.heading}</h2>
       {section.paragraphs.map(text => <p key={text}>{text}</p>)}
     </section>

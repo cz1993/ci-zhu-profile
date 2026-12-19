@@ -36,8 +36,8 @@ test("server-renders the complete public profile", async () => {
   const { config } = loadConfig({ overlay: false });
   const visible = normalize(htmlText(html));
   assert.deepEqual(checkSurface(config, config.live[0], visible).failures, []);
-  assert.match(visible, /I lead data strategy across eight departments/);
-  assert.match(visible, /30% Shorter deployment cycles After standardizing releases/);
+  assert.match(visible, /I lead data and AI teams across business and IT/);
+  assert.match(visible, /30% Shorter deployment cycles Reusable pipelines automate checks and cut manual steps/);
   assert.match(visible, /knowledge assistant pilot with human review/);
   assert.match(visible, /synthetic metadata/i);
   assert.match(visible, /no vendor endorsement/);
@@ -56,8 +56,7 @@ test("highlights and three work areas are employer-free and link to the six case
   const html = (await (await render()).text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
   const intro = html.slice(html.indexOf('class="hero"'), html.indexOf('id="experience"'));
   assert.doesNotMatch(intro, employers);
-  assert.match(intro, /About 600 legacy licences retired/);
-  assert.match(intro, /Estimate across six product managers/);
+  assert.doesNotMatch(intro, /10–15%|60 hours|600 legacy|Departments served|Systems connected/);
   const work = intro.slice(intro.indexOf('id="work"'));
   assert.equal(work.match(/<article\b/g)?.length, 3);
   const ids = ["fabric", "integration", "commerce", "forecast", "rag", "agent-skills"];
@@ -69,6 +68,40 @@ test("highlights and three work areas are employer-free and link to the six case
   }
   assert.match(html, /<h3>Enercare<\/h3>/);
   assert.match(html, /<h3>LG Electronics<\/h3>/);
+});
+
+test("both groups of highlights expose their measures, scope and supporting links before hydration", async () => {
+  const html = (await (await render()).text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  const highlights = html.slice(html.indexOf('id="highlights"'), html.indexOf('id="work"'));
+  const cards = [...highlights.matchAll(/<a href="([^"]+)">([\s\S]*?)<\/a>/g)];
+  assert.equal(cards.length, 6);
+  const expected = [
+    ["/work/fabric", /20–25% Average platform cost savings .*retired legacy licences/],
+    ["/work/integration", /90% Less time from data to decision .*six product managers/],
+    ["/work/agent-skills", /30% Shorter deployment cycles .*automate checks and cut manual steps/],
+    ["#experience", /8 Departments on one data roadmap Business and IT/],
+    ["/work/integration#business-systems", /5 Types of systems integrated Accounting, ERP, CRM, commerce and payments Salesforce CRM, Shopify and PayPal/],
+    ["/work/agent-skills#agent-delivery", /1,500\+ Pull requests delivered .*eight AI agents/],
+  ];
+  for (const [index, [, href, body]] of cards.entries()) {
+    assert.equal(href, expected[index][0]);
+    assert.match(normalize(htmlText(body)), expected[index][1]);
+    const [path, anchor] = href.split("#");
+    if (anchor) {
+      const target = path ? await (await render(path)).text() : html;
+      assert.ok(target.includes('id="' + anchor + '"'), href);
+    }
+  }
+});
+
+test("the theme preference loads before the site and the map has a static blueprint", async () => {
+  const html = await (await render()).text();
+  const head = html.split("</head>")[0];
+  assert.match(head, /localStorage\.getItem\("cz-theme"\)/);
+  assert.match(head, /prefers-color-scheme: dark/);
+  assert.match(html, /class="drawing-guides"/);
+  assert.match(html, /class="drawing-caption"/);
+  assert.match(normalize(htmlText(html)), /47 nodes · 88 links/);
 });
 
 test("five featured credentials agree with the visible profile and verification links", async () => {
@@ -232,8 +265,22 @@ test("every public reading page has its own server HTML, metadata, author and cr
       assert.deepEqual(checkSurface(config, {id: path}, visible).failures, []);
       if (path.startsWith("/work/")) assert.doesNotMatch(html, employers, path);
       if (path === "/work/rag") assert.match(visible, /deployed the assistant as a pilot with human review/);
-      if (path === "/work/agent-skills") assert.match(visible, /30% shorter deployment cycles after introducing Azure DevOps pipelines and the standard release process/);
-      if (path === "/work/fabric") assert.match(visible, /approximately 600 legacy Power BI Pro licences/);
+      assert.doesNotMatch(visible, /10–15%|60 hours|600 legacy/);
+      if (path === "/work/agent-skills") {
+        assert.match(visible, /Reusable Azure DevOps pipelines shortened deployment cycles by 30%/);
+        assert.match(visible, /eight AI agents that delivered over 1,500 pull requests/);
+        assert.doesNotMatch(visible, /1,500 (?:merged|approved)/);
+      }
+      if (path === "/work/fabric") {
+        assert.match(visible, /through 2026 shows average savings of 20–25%/);
+        assert.match(visible, /database objects and SQL queries/);
+        assert.match(visible, /adjusted reservation plans/);
+      }
+      if (path === "/work/integration") {
+        assert.match(visible, /time from raw data to a decision fell by 90%/);
+        assert.match(visible, /a tenth of the original time/);
+        assert.match(visible, /Salesforce CRM for customer records/);
+      }
     }
   }
 });
@@ -313,8 +360,8 @@ test("node shapes, relationship lines and outcome names agree with the three-col
   assert.equal(types.size, 47);
   assert.equal(outcomes.size, 10);
   assert.equal(outcomes.get("platform-savings"), "Lower platform costs");
-  assert.equal(outcomes.get("reporting-time"), "Less manual reporting");
-  assert.equal(outcomes.get("release-time"), "Faster deployments");
+  assert.equal(outcomes.get("reporting-time"), "Faster decisions");
+  assert.equal(outcomes.get("release-time"), "Automated releases");
   const styles = {
     "Knowledge-Experience": "solid",
     "Experience-Outcome": "double",

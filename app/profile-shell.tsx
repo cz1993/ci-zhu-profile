@@ -15,13 +15,18 @@ export function Highlights() {
           <button type="button" aria-pressed={!scale} onClick={() => setScale(false)}>Impact</button>
           <button type="button" aria-pressed={scale} onClick={() => setScale(true)}>Scale</button>
         </div>}
-        <div className="metric-list" aria-live="polite">
-          {(scale ? scope : proof).map(item => (
-            <a key={item.id} href={item.href}>
-              <div><Icon name={item.id} size={26}/><strong>{item.value}</strong></div>
-              <span>{item.label}</span>
-              <small>{item.context}</small>
-            </a>
+        <div className="metric-sets" aria-live="polite">
+          {[proof, scope].map((items, i) => (
+            <div key={i} className="metric-list" role="group" aria-label={i ? "Scale" : "Impact"}
+              hidden={mounted && (i === 1) !== scale}>
+              {items.map(item => (
+                <a key={item.id} href={item.href}>
+                  <div><Icon name={item.id} size={26}/><strong>{item.value}</strong></div>
+                  <span>{item.label}</span>
+                  <small>{item.context}{"examples" in item && <span>{item.examples}</span>}</small>
+                </a>
+              ))}
+            </div>
           ))}
         </div>
       </div>

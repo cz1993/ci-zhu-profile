@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { navigation, profile } from "@/content/site";
+import { ThemeToggle } from "./theme-toggle";
 import { Icon } from "./icons";
 
 export function Header() {
@@ -34,12 +35,18 @@ export function Header() {
     <header className="topbar">
       <div className="container bar-inner">
         <a className="brand" href={path === "/" ? "#top" : "/"} aria-label="Ci Zhu home" onClick={closeMenu}>
-          <img alt="" width="56" height="34" src="/mark.svg" />
+          <svg width="56" height="34" aria-hidden="true" viewBox="0 0 60 36">
+            <path fill="currentColor" d="M33 2H18a16 16 0 0 0 0 32h6l5-7H18a9 9 0 0 1 0-18h10Z"/>
+            <path fill="var(--accent)" d="M36 2h23L38 27h19l-5 7H24L46 9H31Z"/>
+          </svg>
         </a>
         <nav aria-label="Main" className="desktop-links">{links}</nav>
-        <a className="contact-link" href={profile.links.linkedin} onClick={closeMenu}>
-          <Icon name="message" size={17}/>Let’s connect
-        </a>
+        <div className="header-actions">
+          <ThemeToggle />
+          <a className="contact-link" href={profile.links.linkedin} onClick={closeMenu}>
+            <Icon name="message" size={17}/>Let’s connect
+          </a>
+        </div>
         <details className="mobile-menu" ref={menu} onKeyDown={(event) => {
           if (event.key === "Escape") {
             closeMenu();

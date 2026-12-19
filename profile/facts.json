@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15",
+  "updated": "2026-12-18",
   "about": "The one record of Ci Zhu's public profile facts. The site content, live site, resume and GitHub are checked against it by profile/check.mjs. LinkedIn is not checked: it trails the resume by design. Only approved public information belongs here. Featured qualifications are in credentials.json.",
 
   "identity": {
@@ -33,15 +33,17 @@
     { "id": "experience-years", "statement": "About ten years in data; 5+ years leading teams.", "status": "confirmed" },
     { "id": "enercare-team", "statement": "Enercare team of 8: 4 full-time engineers, 2 contractors, 2 dotted-line Power BI developers.", "status": "confirmed" },
     { "id": "enercare-departments", "statement": "The Enercare team serves eight departments.", "status": "confirmed", "note": "An older resume said '5 business units' and listed six. Eight is the current figure." },
-    { "id": "platform-cost", "statement": "10–15% lower data-platform cost across Azure SQL, compute and Microsoft Fabric.", "status": "self-reported", "note": "A range, never a single figure and never a dollar amount." },
+    { "id": "platform-cost", "statement": "Average data platform savings of 20–25% through 2026 across Azure SQL, compute and Microsoft Fabric.", "status": "self-reported", "note": "Includes orchestration, database objects, queries, cloud sizing, reservation plans and legacy licence retirement. Keep the range." },
     { "id": "licences-retired", "statement": "Approximately 600 legacy Power BI Pro licences retired.", "status": "self-reported" },
     { "id": "deployment-cycles", "statement": "30% shorter deployment cycles from Azure DevOps pipelines and the standard release process.", "status": "self-reported", "note": "Measures cycle time. It predates the multi-agent work and must not be attributed to it." },
+    { "id": "agent-delivery", "statement": "A team of eight AI agents delivered more than 1,500 pull requests.", "status": "self-reported", "note": "Keep this separate from deployment cycle time. Pull request count does not establish merge count, delivery dates or defect rate." },
     { "id": "fabric-transition", "statement": "Staged move to Microsoft Fabric designed to protect reporting continuity; orchestration and near-real-time work is a later, ongoing phase.", "status": "confirmed", "note": "Say 'protect reporting continuity'. Do not say 'zero disruption'." },
     { "id": "rag-pilot", "statement": "Retrieval-based knowledge assistant on Azure AI Foundry and AI Search, deployed as a pilot with human review.", "status": "confirmed", "note": "A pilot, not a mature production success." },
     { "id": "lg-team", "statement": "LG analytics team of 7: 3 direct developer reports and 4 dotted-line department analysts.", "status": "confirmed" },
     { "id": "lg-integrations", "statement": "At LG: 20+ systems and platforms integrated, 100+ files processed daily.", "status": "self-reported" },
     { "id": "career-integrations", "statement": "Across the career: 25+ systems and external platforms integrated.", "status": "self-reported", "note": "Career-wide. Keep it separate from the LG figure of 20+." },
-    { "id": "lg-hours", "statement": "Reporting automation recovered approximately 60 hours a week across six product managers.", "status": "self-reported", "note": "Do not convert to annual hours or to dollars." },
+    { "id": "system-types", "statement": "Five categories of integrations include accounting, ERP, CRM, commerce and payments. Examples include Salesforce CRM, Shopify, Magento, PayPal, Adyen and Affirm.", "status": "self-reported", "note": "Keep accounting and ERP product names generic." },
+    { "id": "decision-time", "statement": "For recurring product reporting, the time from raw data to a decision fell to about 10% of the original duration.", "status": "self-reported", "note": "A 90% reduction in elapsed time. This is an estimate for the workflow, independent of person-hours." },
     { "id": "lg-forecast", "statement": "Demand forecasting model with a reported MAPE of 10.8.", "status": "self-reported" },
     { "id": "lg-tuning", "statement": "Database tuning improved response time by a reported 30%.", "status": "self-reported" },
     { "id": "lg-commerce", "statement": "Led BI for the 2020 Shopify employee and partner store; worked jointly with Online Business Solutions on the 2022 Magento consumer launch.", "status": "confirmed", "note": "Joint delivery, not sole ownership of the store." }
@@ -63,11 +65,13 @@
 
   "checks": {
     "metrics": [
-      { "id": "platform-cost", "label": "Platform cost reduction", "pattern": "(\\d+\\s*%?\\s*[–-]\\s*\\d+)\\s*%", "allowed": ["10–15"] },
+      { "id": "platform-cost", "label": "Platform cost reduction", "pattern": "(\\d+\\s*%?\\s*[–-]\\s*\\d+)\\s*%", "allowed": ["20–25"] },
       { "id": "licences-retired", "label": "Licences retired", "pattern": "(\\d[\\d,]*)\\+?\\s+(?:legacy\\s+)?(?:Power BI\\s+)?(?:Pro\\s+)?licen[cs]es", "allowed": ["600"] },
       { "id": "deployment-cycles", "label": "Deployment cycle improvement", "pattern": "(\\d+)%\\s+(?:shorter|faster)\\s+(?:deployment|release)|deployment cycles by (?:a reported )?(\\d+)%", "allowed": ["30"] },
       { "id": "lg-forecast", "label": "Forecast MAPE", "pattern": "MAPE of (\\d+(?:\\.\\d+)?)|(\\d+(?:\\.\\d+)?) MAPE", "allowed": ["10.8"] },
-      { "id": "lg-hours", "label": "Hours recovered weekly", "pattern": "(\\d+) hours (?:per|a) week|(\\d+) hours recovered weekly", "allowed": ["60"] },
+      { "id": "decision-time", "label": "Time from data to decision", "pattern": "(\\d+)% less time from (?:raw )?data to (?:a )?decision|time from (?:raw )?data to (?:a )?decision fell by (\\d+)%", "allowed": ["90"] },
+      { "id": "agent-delivery", "label": "Pull requests delivered", "pattern": "([\\d,]+)\\+? pull requests", "allowed": ["1500"] },
+      { "id": "agent-team", "label": "AI agent team size", "pattern": "(\\d+|four|five|six|seven|eight|nine|ten) AI agents", "allowed": ["8", "eight"] },
       { "id": "lg-files", "label": "Files processed daily", "pattern": "(\\d+)\\+? (?:data )?files daily", "allowed": ["100"] },
       { "id": "integrations", "label": "Systems integrated", "pattern": "(\\d+)\\+ (?:systems|internal|siloed)", "allowed": ["20", "25"] },
       { "id": "team-size", "label": "Team size", "pattern": "teams? of (\\d+(?:[–-]\\d+)?)", "allowed": ["7", "8", "7–8"] },
@@ -78,8 +82,9 @@
     ],
     "forbid": [
       { "id": "zero-disruption", "pattern": "zero (?:business )?disruption", "why": "Replaced by 'protect reporting continuity'; an absolute claim cannot be supported." },
-      { "id": "annual-hours", "pattern": "3,?100\\+? hours", "why": "A derived estimate; only the weekly figure is reported." },
-      { "id": "cost-over-15", "pattern": "more than 15\\s*(?:%|per ?cent)", "why": "The reported saving is the 10–15% range." }
+      { "id": "annual-hours", "pattern": "3,?100\\+? hours", "why": "Annualized hours are unsupported." },
+      { "id": "superseded-site-metrics", "surfaces": ["site-source"], "pattern": "\\b(?:60 hours|[\\d,]+ (?:legacy )?(?:Power BI Pro )?licen[cs]es)\\b", "why": "Use elapsed time to decision and describe licence retirement without a count." },
+      { "id": "cost-over-25", "pattern": "more than 25\\s*(?:%|per ?cent)", "why": "The average saving through 2026 is in the 20–25% range." }
     ]
   }
 }

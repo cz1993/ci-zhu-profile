@@ -7,6 +7,8 @@ import { Icon } from "./icons";
 import { useHydrated } from "./use-hydrated";
 import { NodeFeedback } from "./node-feedback";
 import { Graph } from "./graph";
+import { ThemeToggle } from "./theme-toggle";
+import { edges } from "./network";
 import { NetworkSymbols, NodeMark } from "./network-symbols";
 
 const kinds = ["Knowledge", "Experience", "Outcome"] as const;
@@ -23,14 +25,21 @@ function Legend() {
   );
 }
 
+const searchable = (s: string) =>
+  s
+    .toLowerCase()
+    .replaceAll("–", "-")
+    .replaceAll(/(?<=\d),(?=\d)|(?<=\d)\+/g, "")
+    .trim();
+
 function Search({ choose }: { choose: (id: NodeId) => void }) {
   const [query, search] = useState("");
-  const term = query.toLowerCase().trim();
+  const term = searchable(query);
   const results = term
     ? nodeIds.filter((id) => {
         const n = nodeInfo(id);
-        const text = [n.title, n.label, n.kind, id, n.kind === "Outcome" ? n.detail : ""];
-        return text.join(" ").toLowerCase().includes(term);
+        const text = [n.title, n.label, n.kind, id, n.kind === "Knowledge" ? "" : n.detail];
+        return searchable(text.join(" ")).includes(term);
       })
     : [];
   function pick(id: NodeId) {
@@ -84,13 +93,28 @@ function ColorKey() {
       </p>
       <ul>
         <li>
-          <i />A concept behind a practice
+          <span>
+            <NodeMark kind="Knowledge" />
+            <i />
+            <NodeMark kind="Experience" />
+          </span>
+          A concept behind a practice
         </li>
         <li>
-          <i />A practice related to a result
+          <span>
+            <NodeMark kind="Experience" />
+            <i />
+            <NodeMark kind="Outcome" />
+          </span>
+          A practice related to a result
         </li>
         <li>
-          <i />A way to think about the result
+          <span>
+            <NodeMark kind="Outcome" />
+            <i />
+            <NodeMark kind="Knowledge" />
+          </span>
+          A way to think about the result
         </li>
       </ul>
     </details>
@@ -148,8 +172,12 @@ function Details({
         <p>{item.detail}</p>
         {outcome && (
           <a className="text-link" onClick={close} href={outcomeLink(outcome)}>
-            {"caseId" in outcome ? "Read the case study" : "View the public project"}{" "}
-            <Icon name="next" size={15} />
+            {"caseId" in outcome ? "Read the case study" : "View the public project"}
+          </a>
+        )}
+        {selected === "agent-workflows" && (
+          <a className="text-link" onClick={close} href="/work/agent-skills#agent-delivery">
+            How I coordinated eight AI agents
           </a>
         )}
       </div>
@@ -236,6 +264,12 @@ export function CapabilityMap() {
   return (
     <div className="map" aria-label="Explore knowledge, experience and outcomes" role="region">
       <NetworkSymbols />
+      <div className="drawing-caption">
+        <span>Capability map</span>
+        <span>
+          {nodeIds.length} nodes · {edges.length} links
+        </span>
+      </div>
       <Graph paused={paused || expanded} choose={inspect} />
       <div className="map-controls">
         <Legend />
@@ -269,6 +303,7 @@ export function CapabilityMap() {
               Capability map
             </h2>
             <Search choose={inspect} />
+            <ThemeToggle />
             {toggle}
             <button className="pause close-map" aria-label="Close map" onClick={close}>
               <Icon name="close" />

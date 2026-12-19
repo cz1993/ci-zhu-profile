@@ -4,7 +4,7 @@ export const profile = {
   name: "Ci Zhu",
   role: "Data & AI Leader",
   location: "Greater Toronto Area, Canada",
-  intro: "I lead data strategy across eight departments. My work spans reporting platforms, demand forecasts and AI assistants that show the sources behind an answer.",
+  intro: "I lead data and AI teams across business and IT. We build reporting platforms, forecast demand and automate software delivery.",
   about: "I’ve spent about a decade working in data and 5+ years leading teams. I started as a business intelligence developer at LG Electronics. Today I lead a team of 8 at Enercare.",
   links: {
     linkedin: "https://www.linkedin.com/in/ci-zhu/",
@@ -42,23 +42,23 @@ export const navigation = [
 export const proof = [
   {
     id: "cost",
-    value: "10–15%",
-    label: "Lower data platform costs",
-    context: "About 600 legacy licences retired",
+    value: "20–25%",
+    label: "Average platform cost savings",
+    context: "We optimized cloud workloads and retired legacy licences",
     href: "/work/fabric"
   },
   {
-    id: "hours",
-    value: "60 hours",
-    label: "Saved each week on reporting",
-    context: "Estimate across six product managers",
+    id: "decision",
+    value: "90%",
+    label: "Less time from data to decision",
+    context: "Estimated after automating reports for six product managers",
     href: "/work/integration"
   },
   {
     id: "deployment",
     value: "30%",
     label: "Shorter deployment cycles",
-    context: "After standardizing releases",
+    context: "Reusable pipelines automate checks and cut manual steps",
     href: "/work/agent-skills"
   }
 ] as const;
@@ -67,23 +67,24 @@ export const scope = [
   {
     id: "team",
     value: "8",
-    label: "Departments served",
-    context: "One shared data team of 8",
+    label: "Departments on one data roadmap",
+    context: "Business and IT teams set priorities for reporting and AI",
     href: "#experience"
   },
   {
     id: "systems",
-    value: "20+",
-    label: "Systems connected",
-    context: "100+ files daily in one integration program",
-    href: "/work/integration"
+    value: "5",
+    label: "Types of systems integrated",
+    context: "Accounting, ERP, CRM, commerce and payments",
+    examples: "Salesforce CRM, Shopify and PayPal",
+    href: "/work/integration#business-systems"
   },
   {
-    id: "licences",
-    value: "≈600",
-    label: "Legacy licences retired",
-    context: "Power BI Pro during a staged migration",
-    href: "/work/fabric"
+    id: "agents",
+    value: "1,500+",
+    label: "Pull requests delivered",
+    context: "I coordinated a team of eight AI agents",
+    href: "/work/agent-skills#agent-delivery"
   }
 ] as const;
 
@@ -91,7 +92,7 @@ export const audienceModes = [
   {
     label: "Leadership",
     headline: "Building a shared data team",
-    description: "I set the roadmap and lead adoption across eight departments. The team implements and validates each workload.",
+    description: "I bring business and IT leaders together to set data priorities across eight departments. My team builds and validates the reporting and AI tools they use.",
     team: [
       { count: 4, role: "Full-time engineers" },
       { count: 2, role: "Contractors" },
@@ -103,14 +104,14 @@ export const audienceModes = [
   {
     label: "Engineering",
     headline: "Connecting systems and making changes safer",
-    description: "I’ve integrated 25+ systems and external platforms, from ERP and CRM software to payments and third-party data feeds. I use Azure DevOps pipelines to give releases a consistent path to production.",
+    description: "I connect accounting, ERP and CRM data with sales and payments. I use reusable Azure DevOps pipelines so teams can run the same checks on every release.",
     href: "#ai-engineering",
     link: "How I work with AI"
   },
   {
     label: "Business",
-    headline: "Giving product managers their time back",
-    description: "Six product managers spent hours preparing recurring reports. Automating that work recovered approximately 60 hours a week across the group.",
+    headline: "From raw data to a decision",
+    description: "I automated recurring reports for six product managers. I estimate that the time from raw data to a decision fell by 90%.",
     href: "/work/integration",
     link: "Read the automation case"
   }
@@ -122,7 +123,7 @@ export const caseStudies = [
     title: "Moving to Microsoft Fabric in stages",
     tag: "Data platforms",
     summary: "I led a phased move to Microsoft Fabric to protect reporting continuity while teams learned the new platform.",
-    outcome: "I reported 10–15% lower data-platform costs across Azure SQL, compute and Microsoft Fabric. We retired approximately 600 legacy Power BI Pro licences.",
+    outcome: "My calculation through 2026 shows average savings of 20–25% across Azure SQL, compute and Microsoft Fabric. We tuned workloads, adjusted cloud capacity and retired legacy software licences.",
     related: "integration",
     stack: [
       "Microsoft Fabric",
@@ -151,8 +152,8 @@ export const caseStudies = [
     id: "integration",
     title: "Automating reports for product managers",
     tag: "Data engineering",
-    summary: "I connected 20+ systems and platforms and automated recurring reports for six product managers.",
-    outcome: "The workflows processed 100+ files daily. I estimate that reporting automation recovered approximately 60 hours a week across six product managers.",
+    summary: "I automated the reporting workflow for six product managers, from collecting raw data to preparing the analysis they used to make decisions.",
+    outcome: "I estimate that the time from raw data to a decision fell by 90%. Gathering the data, preparing the report and acting on the findings took about a tenth of the original time.",
     related: "commerce",
     stack: [
       "SQL Server",
@@ -195,8 +196,8 @@ export const caseStudies = [
     id: "agent-skills",
     title: "Release pipelines and reusable agent skills",
     tag: "Engineering delivery",
-    summary: "I introduced Azure DevOps pipelines and a standard release process. Later, I developed reusable agent skills for data engineering and review.",
-    outcome: "I reported 30% shorter deployment cycles after introducing Azure DevOps pipelines and the standard release process. This result predates the multi-agent work. The later agent skills gave reviewers a shared set of inputs and checks for recurring tasks.",
+    summary: "I automated release checks with Azure DevOps and made the pipelines reusable. In a separate effort, I coordinated a team of eight AI agents.",
+    outcome: "Reusable Azure DevOps pipelines shortened deployment cycles by 30%. Automating the same checks on each release reduced manual work and made it harder to skip a step.",
     related: "rag",
     stack: [
       "Agent skills",
@@ -214,7 +215,7 @@ export const experience = [
     years: "2024–Present",
     company: "Enercare",
     role: "Senior Manager, Data Strategy and Analytics",
-    detail: "I lead data strategy, platform design and adoption for eight departments. My team is moving reporting workloads to Microsoft Fabric and testing how AI can help service representatives.",
+    detail: "I align business and IT priorities across eight departments. My team is moving reporting workloads to Microsoft Fabric and testing how AI can help service representatives.",
     paragraphs: [
       "We started the Fabric transition with parallel Power BI workspaces, staff training and fallback plans. Orchestration and near-real-time ingestion are still in progress.",
       "I also led a knowledge assistant pilot with human review. Separately, our Azure DevOps pipelines and standard release process shortened deployment cycles by a reported 30%."
@@ -252,7 +253,7 @@ export const experience = [
     ],
     paragraphs: [
       "Three developers reported directly to me. Four department analysts worked with me through a dotted-line arrangement.",
-      "Our workflows integrated 20+ systems and platforms and processed 100+ files daily at LG Electronics."
+      "Our workflows processed 100+ files daily and automated recurring reports for product managers."
     ],
     recognition: [
       "LG Excellence Award",
@@ -335,7 +336,7 @@ export const aiEngineering = [
   },
   {
     title: "Reusable agent skills",
-    detail: "I give agents a defined task, the inputs they can use and a way to check the output. I version these instructions for data catalogues, relationship maps and transformations."
+    detail: "I coordinated eight AI agents that delivered over 1,500 pull requests. I give each agent a defined task, the inputs it can use and a way to check its work."
   },
   {
     title: "Independent review",
