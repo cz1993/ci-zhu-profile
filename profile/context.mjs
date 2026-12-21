@@ -77,6 +77,7 @@ function brief() {
     lines.push(`### ${area}`, ...claims.map(c => describe(c)),
       examples.map(e => `[${e.title}](${e.url})`).join(" · "));
   }
+  lines.push("## How I lead", ...leadership.map(({ title, body }) => `**${title}**\n\n${body}`));
   lines.push("## Career history");
   for (const { company, team } of reference.career.responsibilities) {
     const history = roles.filter(r => r.employer === company);

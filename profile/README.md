@@ -40,7 +40,9 @@ check runs on the public record alone.
 ## Reuse the profile
 
 Use the brief to draft a bio, tailor a résumé or prepare for an interview.
-The JSON adds the underlying cases, reporting lines, limits on claims and
+Both formats include the leadership examples and the current team by function.
+Keep the mix of direct and dotted-line reports at team level.
+The JSON adds the underlying cases, limits on claims and
 links from academic definitions through practical techniques to outcomes.
 A case’s `relevantTraining` entries refer to `id` values in `certifications`.
 They identify related training. The examples explain how a concept applies

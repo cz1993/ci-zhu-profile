@@ -90,12 +90,12 @@ export const scope = [
 export const audienceModes = [
   {
     label: "Leadership",
-    headline: "Building a shared data team",
-    description: "I work with business and IT leaders to choose which reports to move first, who owns each measure and how people will check the results. I lead the engineers and developers who put those decisions into practice.",
+    headline: "Leading a data and AI team",
+    description: "Following team changes in 2026, I now lead eight engineers across three functions. My team includes a mix of direct and dotted-line reports.",
     team: [
-      { count: 4, role: "Full-time engineers" },
-      { count: 2, role: "Contractors" },
-      { count: 2, role: "Dotted-line Power BI developers" },
+      { count: 3, role: "Data Engineers" },
+      { count: 3, role: "Data Analytical Engineers" },
+      { count: 2, role: "AI Engineers" },
     ],
     href: "#leadership",
     link: "How I lead"
@@ -263,7 +263,7 @@ export const experience = [
     years: "2024–Present",
     company: "Enercare",
     role: "Senior Manager, Data Strategy and Analytics",
-    detail: "I lead a team of eight across engineering and Power BI. I set the data roadmap with business and IT leaders and lead delivery from architecture through rollout.",
+    detail: "I set the data roadmap with business and IT leaders. I lead a team of eight across data engineering, analytics and AI. We own the platform from architecture through rollout.",
     results: [
       {
         title: "Self-service analytics",
@@ -348,16 +348,20 @@ export const experience = [
 
 export const leadership = [
   {
-    title: "Set priorities with the people using the data",
-    body: "I worked with business and IT leaders to decide which analytics problems to solve first. Demand forecasting gave inventory teams a way to weigh shortages against overstock."
+    title: "Lead through influence",
+    body: "I ask the people affected by a change to help shape it, even when I have the authority to decide. Business and IT leaders helped choose which reports to move first and who would own each measure."
   },
   {
-    title: "Give the team clear ownership",
-    body: "I led my engineering team through implementation and validation of the Fabric workloads. We checked each report with its business owner before switching workspaces."
+    title: "Make decisions transparent",
+    body: "I explain what’s changing and why. I value the same openness from my team, especially when someone spots a risk. Before switching to Fabric, we compared the old and new reports with their owners and kept a fallback plan."
   },
   {
-    title: "Plan for the day after a change",
-    body: "We kept a fallback plan during the migration and taught teams how to build their own reports. We also gave engineers a way to trace a spike in capacity use back to the job that caused it."
+    title: "Give people a say in the work",
+    body: "I find that people are more motivated when they can put their ideas into practice. I invite team members to identify what slows them down and help decide what to improve."
+  },
+  {
+    title: "Share knowledge",
+    body: "I enjoy sharing what I learn. My team taught business users to build their own reports and showed engineers how to trace a spike in capacity use to the job that caused it."
   }
 ];
 

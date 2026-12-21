@@ -226,9 +226,38 @@ test("selection and headlines are anonymous and preserve the limits of each case
   }
 });
 
+test("the current team is grouped by function with reporting lines qualified for the whole team", () => {
+  const { team } = reference.career.responsibilities.find(r => r.company === "Enercare");
+  assert.match(team.statement, /2026.*3 Data Engineers, 3 Data Analytical Engineers and 2 AI Engineers/);
+  assert.match(team.statement, /all eight.*direct and dotted-line reporting/);
+  assert.ok(brief.includes(team.statement));
+  assert.doesNotMatch(brief + JSON.stringify(reference), /full-time engineers|contractors|Power BI developers/i);
+  const source = config.surfaces.find(s => s.id === "site-source");
+  for (const text of [readSurface(source), brief, JSON.stringify(reference)]) {
+    const { seen } = checkSurface(config, plain, text);
+    assert.deepEqual(seen["data-engineers"], ["3"]);
+    assert.deepEqual(seen["data-analytical-engineers"], ["3"]);
+    assert.deepEqual(seen["ai-engineers"], ["2"]);
+  }
+  for (const claim of ["4 Data Engineers", "2 Data Analytical Engineers", "3 AI Engineers"]) {
+    assert.equal(checkSurface(config, plain, claim).failures.length, 1, claim);
+  }
+});
+
+test("the brief and reference share the four leadership practices", () => {
+  const section = brief.split("## How I lead\n")[1].split("## Career history")[0];
+  const { leadership } = reference.career;
+  assert.deepEqual(leadership.map(item => item.title), [
+    "Lead through influence", "Make decisions transparent", "Give people a say in the work", "Share knowledge",
+  ]);
+  for (const { title, body } of leadership) {
+    assert.ok(section.includes(title) && section.includes(body), title);
+  }
+  assert.match(section, /motivated.*improve/);
+});
+
 test("career, credentials and public projects match the public record", () => {
   assert.deepEqual(reference.career.roles, config.roles);
-  assert.match(brief, /four full-time engineers, two contractors and two Power BI developers with dotted-line reporting/);
   assert.match(brief, /three developers directly and led four department analysts through dotted-line reporting/);
   assert.deepEqual(reference.education, config.education);
   assert.match(brief, /Mathematical Optimization.*Operations Research Specialization and Joint Honours Statistics/);

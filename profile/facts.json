@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-19",
+  "updated": "2026-12-21",
   "about": "The one record of Ci Zhu's public profile facts. The site content, live site, resume and GitHub are checked against it by profile/check.mjs. LinkedIn is not checked: it trails the resume by design. Only approved public information belongs here. Featured qualifications are in credentials.json.",
 
   "identity": {
@@ -50,7 +50,7 @@
     { "id": "practices", "statement": "I have used Apache Spark, medallion architecture, metadata-driven pipelines, MLOps, Nielsen’s usability heuristics and SOLID principles in practice.", "status": "self-reported", "note": "These are skills. Associate a specific project result with a tool only when separately supported." },
     { "id": "knowledge", "statement": "At Waterloo I studied adjacency lists and matrices, breadth-first search (BFS), depth-first search (DFS), shortest paths, and proofs involving trees, planarity, colouring, and Eulerian and Hamiltonian problems. Applications include network and infrastructure design, fleet routing, scheduling and knowledge graphs. Other foundations include game theory and Markov chains.", "status": "self-reported", "note": "Describe related concepts without inferring course enrolments or specific model implementations." },
     { "id": "experience-years", "statement": "I’ve worked in data for about a decade and led teams for 5+ years.", "status": "confirmed" },
-    { "id": "enercare-team", "statement": "At Enercare I set the data roadmap with business and IT leaders. I lead four full-time engineers, two contractors and two Power BI developers with dotted-line reporting. My team owns the platform from architecture through rollout.", "status": "confirmed" },
+    { "id": "enercare-team", "statement": "At Enercare, I set the data roadmap with business and IT leaders. My team changed in 2026 and now includes 3 Data Engineers, 3 Data Analytical Engineers and 2 AI Engineers. I lead all eight through a mix of direct and dotted-line reporting. We own the platform from architecture through rollout.", "status": "confirmed", "note": "Describe the current team by function. Keep reporting lines at team level because the number of direct reports is unspecified." },
     { "id": "enercare-departments", "statement": "The Enercare team serves eight departments.", "status": "confirmed", "note": "Use this for the scope of the role. Measure adoption by the change in platform users." },
     { "id": "platform-cost", "statement": "Through 2026, I calculated average platform cost savings of 20–25% across Azure SQL, compute and Microsoft Fabric.", "status": "self-reported", "note": "The range covers all three services and all of these changes together.", "method": "We tuned orchestration, database objects and SQL queries, matched cloud capacity and reservations to demand, and retired legacy software licences." },
     { "id": "licences-retired", "statement": "Approximately 600 legacy Power BI Pro licences retired.", "status": "self-reported", "note": "Historical detail. Omit the quantity and product from headline results, the website and reusable context." },
@@ -108,6 +108,9 @@
       { "id": "lg-files", "label": "Files processed daily", "pattern": "(\\d+)\\+? (?:data )?files daily", "allowed": ["100"] },
       { "id": "integrations", "label": "Systems integrated", "pattern": "(\\d+)\\+ (?:systems|internal|siloed)", "allowed": ["20", "25"] },
       { "id": "team-size", "label": "Team size", "pattern": "teams? of (\\d+(?:[–-]\\d+)?)", "allowed": ["7", "8", "7–8"] },
+      { "id": "data-engineers", "label": "Data Engineers", "pattern": "\\b(\\d+)(?:, role: \"| )Data Engineers\\b", "allowed": ["3"] },
+      { "id": "data-analytical-engineers", "label": "Data Analytical Engineers", "pattern": "\\b(\\d+)(?:, role: \"| )Data Analytical Engineers\\b", "allowed": ["3"] },
+      { "id": "ai-engineers", "label": "AI Engineers", "pattern": "\\b(\\d+)(?:, role: \"| )AI Engineers\\b", "allowed": ["2"] },
       { "id": "business-units", "label": "Business units (LG databases)", "pattern": "(\\d+|two|three|four|five|six) business units", "allowed": ["4", "four"] },
       { "id": "departments", "label": "Departments (Enercare 8, LG 7)", "pattern": "(\\d+|five|six|seven|eight|nine|ten) departments", "allowed": ["8", "eight", "7", "seven"] },
       { "id": "experience-years", "label": "Years of experience", "pattern": "(\\d+)\\+? years", "allowed": ["10", "5"] },
