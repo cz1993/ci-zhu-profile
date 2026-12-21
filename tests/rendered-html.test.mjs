@@ -75,6 +75,16 @@ test("highlights and three work areas are employer-free and link to the six case
   assert.match(html, /<h3>LG Electronics<\/h3>/);
 });
 
+test("the leadership view shows the current team by function and explains how Ci leads", async () => {
+  const html = await (await render()).text();
+  const experience = normalize(htmlText(html.slice(html.indexOf('id="experience"'), html.indexOf('id="education"'))));
+  assert.match(experience, /team changes in 2026.*eight engineers.*mix of direct and dotted-line reports/);
+  assert.match(experience, /3 Data Engineers 3 Data Analytical Engineers 2 AI Engineers/);
+  assert.match(experience, /Enercare.*team of eight across data engineering, analytics and AI/);
+  assert.doesNotMatch(experience, /full-time engineers|contractors|Power BI developers/i);
+  assert.match(experience, /How I lead.*influence.*transparent.*motivated.*Share knowledge/);
+});
+
 test("career entries link each result to its evidence and expand only the current role by default", async () => {
   const html = (await (await render()).text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
   const career = html.slice(html.indexOf('class="timeline"'), html.indexOf('class="expertise"'));

@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { deflateRawSync } from "node:zlib";
 
@@ -167,5 +169,129 @@ test("flags GitHub drift: another website, a star floor not met, a missing repos
 test("the site content in this repository agrees with the record", () => {
   for (const surface of config.surfaces) {
     assert.deepEqual(checkSurface(config, surface, readSurface(surface)).failures, []);
+  }
+});
+
+const contextScript = fileURLToPath(new URL("../profile/context.mjs", import.meta.url));
+const exportContext = (...options) => execFileSync(process.execPath,
+  ["--experimental-strip-types", contextScript, ...options], { encoding: "utf8" });
+const brief = exportContext();
+const reference = JSON.parse(exportContext("--json"));
+
+test("the portable context preserves the six results, attribution and evidence links", () => {
+  const results = [...reference.impact, ...reference.scale];
+  assert.deepEqual(results.map(r => [r.id, r.value, new URL(r.url).pathname]), [
+    ["platform-cost", "20–25%", "/work/fabric"],
+    ["decision-time", "90%", "/work/integration"],
+    ["deployment-cycles", "30%", "/work/rag"],
+    ["adoption", "8×", "/work/fabric"],
+    ["shared-measures", "70%", "/work/integration"],
+    ["agent-delivery", "1,500+", "/work/agent-skills"],
+  ]);
+  for (const r of results) {
+    assert.ok(brief.includes(r.statement) && brief.includes(r.method) && brief.includes(r.note));
+    assert.ok(r.statement.replaceAll(",", "").includes(r.value.replaceAll(",", "").replace("+", "")));
+  }
+  const [cost, time, release, users, measures, agents] = results;
+  assert.match(cost.statement, /2026.*average/);
+  assert.match(time.statement, /estimate.*raw data to a decision/);
+  assert.match(time.method, /SSIS.*six product managers/);
+  assert.match(release.statement, /Azure DevOps/);
+  assert.doesNotMatch(release.statement + release.method, /agents/i);
+  assert.match(users.statement, /At least 8×.*self-service/);
+  assert.match(measures.method, /conformed master model/);
+  assert.match(agents.statement, /eight AI agents.*pull requests for review/);
+});
+
+test("selection and headlines are anonymous and preserve the limits of each case", () => {
+  assert.deepEqual(reference.selectedWork.map(w => w.examples.map(e => e.id)), [
+    ["fabric", "integration"], ["forecast", "map-intelligence"], ["rag", "agent-skills"],
+  ]);
+  const anonymous = brief.split("## Career history")[0] +
+    JSON.stringify([reference.impact, reference.scale, reference.selectedWork]);
+  for (const { employer } of config.roles) assert.ok(!anonymous.includes(employer));
+  assert.doesNotMatch(anonymous, /\bLG\b/);
+  assert.match(brief, /improvement predates the work with AI agents/);
+  assert.match(brief, /Work on orchestration and near-real-time ingestion continues/);
+  assert.match(anonymous, /20\+ source systems/);
+  assert.match(anonymous, /four held-out weeks.*10%.*would have caught 35%.*3\.5×/);
+  assert.match(anonymous, /pilot.*Azure AI Search/);
+  assert.match(anonymous, /XGBoost.*random forest.*LSTM.*retailer and product category/);
+  for (const output of [brief, JSON.stringify(reference)]) {
+    assert.doesNotMatch(output, /privateDir|private\.json|(?:^|[\s"])\/Users\/|\b\d+\+? users\b|Power BI Pro|60 hours|10–15%/i);
+  }
+  for (const field of ["surfaces", "checks", "facts", "live", "open"]) assert.ok(!(field in reference));
+  for (const id of ["profile-context", "site-live"]) {
+    assert.ok(checkSurface(config, { id }, "Retired 600 legacy licences").failures.length);
+  }
+});
+
+test("the current team is grouped by function with reporting lines qualified for the whole team", () => {
+  const { team } = reference.career.responsibilities.find(r => r.company === "Enercare");
+  assert.match(team.statement, /2026.*3 Data Engineers, 3 Data Analytical Engineers and 2 AI Engineers/);
+  assert.match(team.statement, /all eight.*direct and dotted-line reporting/);
+  assert.ok(brief.includes(team.statement));
+  assert.doesNotMatch(brief + JSON.stringify(reference), /full-time engineers|contractors|Power BI developers/i);
+  const source = config.surfaces.find(s => s.id === "site-source");
+  for (const text of [readSurface(source), brief, JSON.stringify(reference)]) {
+    const { seen } = checkSurface(config, plain, text);
+    assert.deepEqual(seen["data-engineers"], ["3"]);
+    assert.deepEqual(seen["data-analytical-engineers"], ["3"]);
+    assert.deepEqual(seen["ai-engineers"], ["2"]);
+  }
+  for (const claim of ["4 Data Engineers", "2 Data Analytical Engineers", "3 AI Engineers"]) {
+    assert.equal(checkSurface(config, plain, claim).failures.length, 1, claim);
+  }
+});
+
+test("the brief and reference share the four leadership practices", () => {
+  const section = brief.split("## How I lead\n")[1].split("## Career history")[0];
+  const { leadership } = reference.career;
+  assert.deepEqual(leadership.map(item => item.title), [
+    "Lead through influence", "Make decisions transparent", "Give people a say in the work", "Share knowledge",
+  ]);
+  for (const { title, body } of leadership) {
+    assert.ok(section.includes(title) && section.includes(body), title);
+  }
+  assert.match(section, /motivated.*improve/);
+});
+
+test("career, credentials and public projects match the public record", () => {
+  assert.deepEqual(reference.career.roles, config.roles);
+  assert.match(brief, /three developers directly and led four department analysts through dotted-line reporting/);
+  assert.deepEqual(reference.education, config.education);
+  assert.match(brief, /Mathematical Optimization.*Operations Research Specialization and Joint Honours Statistics/);
+  assert.deepEqual(reference.certifications, config.certifications);
+  for (const { title, issued, expires, number, credentialId, url } of reference.certifications) {
+    for (const value of [title, issued, expires, number, credentialId, url].filter(Boolean)) {
+      assert.ok(brief.includes(value), title);
+    }
+  }
+  const training = new Set(reference.certifications.map(c => c.id));
+  for (const study of reference.selectedWork.flatMap(w => w.examples)) {
+    assert.ok(study.relevantTraining.length && study.relevantTraining.every(id => training.has(id)));
+  }
+  assert.deepEqual(reference.career.commerce.relevantTraining, []);
+  const project = ({ id, name, url, status }) => ({ id, name, url, status });
+  assert.deepEqual(reference.projects.map(project), config.projects.map(project));
+  for (const p of reference.projects) assert.ok(brief.includes(p.url) && brief.includes(p.boundary));
+});
+
+test("the reference distinguishes academic definitions, practical methods and applied examples", () => {
+  const knowledge = new Map(reference.knowledge.map(k => [k.id, k]));
+  const techniques = new Set(reference.techniques.map(t => t.id));
+  const cases = new Set(reference.selectedWork.flatMap(w => w.examples.map(e => e.id)));
+  cases.add(reference.career.commerce.id);
+  const projects = new Set(reference.projects.map(p => p.id));
+  const graph = knowledge.get("graph-theory");
+  assert.match(graph.definition, /vertex set.*edge set/);
+  assert.match(JSON.stringify(graph.sections), /breadth-first search.*depth-first search/);
+  for (const k of knowledge.values()) assert.ok(k.definition && k.sections.length && k.reading.length);
+  for (const o of reference.outcomes) {
+    assert.ok(o.caseId ? cases.has(o.caseId) : projects.has(o.projectId));
+    assert.ok(o.connections.length);
+    for (const { techniqueId, knowledgeId, application } of o.connections) {
+      assert.ok(knowledge.has(knowledgeId) && techniques.has(techniqueId) && application);
+    }
   }
 });
