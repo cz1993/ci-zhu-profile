@@ -129,6 +129,13 @@ static site to Vite, which copies the game into `dist/client/viberoll/`.
 The Worker redirects visitors arriving on other domains before loading the
 game so their browser saves stay on one origin.
 
+The homepage preview in `app/viberoll-preview.tsx` uses the game's
+`art/valley.webp` backdrop and three sprite strips in `public/viberoll-preview/`.
+The traveller and fox poses come from the VibeRoll 0.1.4 title screen and the
+fire frames from its pixelfx campfire. Each PNG stores one horizontal row of
+frames. Keep its frame count in sync with the corresponding `Sprite` element.
+The preview pauses offscreen and shows a still campsite with reduced motion.
+
 To upgrade, install the new GitHub release archive with
 `npm install --save-dev --save-exact <archive-url>`. Check the archive digest
 against the release. Run the tests and preview the built Worker. Follow
@@ -169,8 +176,9 @@ title to inspect the result, or use Explore map to browse all topics. Hovering
 over a node, keyboard focus, dragging, opening the explorer or scrolling the
 map out of view suspends the tour. Manual pause persists while browsing the map.
 
-The diagrams in `app/illustrations.tsx` explain the three work areas and four
-public projects. The backtest graphic and the case use the same data. The
+The diagrams in `app/illustrations.tsx` explain the three work areas and the
+first three projects. The fourth project shows the VibeRoll preview described
+above. The backtest graphic and the case use the same data. The
 Experience comparisons show what remains as a percentage of the original
 count or duration. On supported browsers, scrolling moves the diagrams, the
 career timeline and the reading progress bar in either direction. Reduced

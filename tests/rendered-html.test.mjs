@@ -394,6 +394,29 @@ test("VibeRoll follows VCRS and links to the installed game and public repositor
   assert.match(html, /data-topic="island-discoveries" href="#viberoll"/);
 });
 
+test("the VibeRoll preview ships a readable still scene and complete animation frames", async () => {
+  const html = (await (await render()).text()).split("</main>")[0];
+  const preview = html.match(/<figure class="vibe-preview"[^>]*>[\s\S]*?<\/figure>/)?.[0];
+  assert.ok(preview);
+  assert.match(preview, /data-running="false"/);
+  assert.doesNotMatch(preview, /<button|<iframe/);
+  assert.match(normalize(htmlText(preview)), /Prompt Verify Discover/);
+  assert.match(preview, /<img [^>]*loading="lazy"[^>]*>/);
+  assert.ok(preview.includes('src="/viberoll/art/valley.webp"'));
+  await access(new URL("dist/client/viberoll/art/valley.webp", projectRoot));
+
+  const strips = [...preview.matchAll(/<image [^>]*href="(\/viberoll-preview\/[^"]+)"[^>]*>/g)];
+  assert.equal(strips.length, 3);
+  for (const [tag, path] of strips) {
+    const png = await readFile(new URL("dist/client" + path, projectRoot));
+    const frames = Number(tag.match(/steps\((\d+)\)/)?.[1]);
+    assert.ok(frames > 1 && png.readUInt32BE(16) % frames === 0, path);
+    const width = Number(tag.match(/width="(\d+)"/)?.[1]);
+    const height = Number(tag.match(/height="(\d+)"/)?.[1]);
+    assert.equal(width / height, png.readUInt32BE(16) / png.readUInt32BE(20), path);
+  }
+});
+
 test("VibeRoll opts into profile navigation before the external stylesheet loads", async () => {
   const html = await readFile(new URL("dist/client/viberoll/index.html", projectRoot), "utf8");
   const head = html.split("</head>")[0].split(/<link[^>]+rel="stylesheet"/)[0];
