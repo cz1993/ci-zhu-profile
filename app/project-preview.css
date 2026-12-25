@@ -1,0 +1,55 @@
+.project-preview {
+  margin: 20px 0 0;
+  max-width: 456px;
+  container-type: inline-size;
+}
+
+.preview-scene { position: relative; overflow: hidden; border-radius: 10px; }
+.preview-scene > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.project-preview .preview-scene .drawing { position: relative; margin: 0; width: 100%; max-width: none; background: none; }
+.preview-scene button {
+  display: none;
+  position: absolute;
+  inset: 6px auto auto 6px;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  color: #fff;
+  background: #090e32bf;
+  border: 1px solid #c5d9ff80;
+  border-radius: 5px;
+}
+.preview-scene button:hover { background: #292f77; }
+.preview-scene button:focus-visible { outline-color: #fff; outline-offset: 2px; }
+.project-preview figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: clamp(.75rem, 4cqw, .94rem);
+  font-weight: 650;
+  color: var(--muted);
+}
+.project-preview figcaption > svg { color: var(--dim); }
+.project-preview span { display: flex; align-items: center; gap: 5px; --step-color: var(--glow); }
+.project-preview span svg { color: var(--step-color); }
+@container (width < 310px) {
+  .project-preview span { gap: 3px; }
+  .project-preview span svg { width: 13px; }
+  .project:not(#viberoll) .preview-scene button { width: 28px; height: 28px; inset: 4px auto auto 4px; }
+  .project:not(#viberoll) .preview-scene button::after { content: ""; position: absolute; inset: -4px; }
+}
+@container (width < 220px) {
+  .project-preview figcaption > svg { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .preview-scene button { display: grid; }
+  .project-preview span { animation: preview-label 6s ease-out both infinite; }
+  .project-preview[data-running="false"] * { animation-play-state: paused !important; }
+
+  @keyframes preview-label {
+    0%, 33%, 100% { color: var(--muted); }
+    5%, 27% { color: var(--step-color); }
+  }
+}

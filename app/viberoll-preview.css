@@ -1,11 +1,5 @@
-.vibe-preview {
-  margin: 20px 0 0;
-  max-width: 456px;
-  container-type: inline-size;
-}
-
-.vibe-scene {
-  position: relative;
+#viberoll .preview-scene {
+  border-radius: 0;
   background: #12184b;
   clip-path: polygon(0 9px, 4px 9px, 4px 4px, 9px 4px, 9px 0, calc(100% - 9px) 0,
     calc(100% - 9px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 9px, 100% 9px,
@@ -14,51 +8,17 @@
     4px calc(100% - 4px), 4px calc(100% - 9px), 0 calc(100% - 9px));
 }
 
-.vibe-scene > img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.vibe-preview .vibe-scene .drawing { position: relative; margin: 0; width: 100%; max-width: none; background: none; }
-.vibe-scene image { image-rendering: pixelated; transform-box: fill-box; }
-.vibe-scene .vibe-cue, .vibe-scene button { display: none; }
-.vibe-scene button {
-  position: absolute;
-  inset: 6px auto auto 6px;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  color: #fff;
-  background: #090e32bf;
-  border: 1px solid #c5d9ff80;
-  border-radius: 5px;
-}
-.vibe-scene button:hover { background: #292f77; }
-.vibe-scene button:focus-visible { outline-color: #fff; outline-offset: 2px; }
-.vibe-preview figcaption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 12px;
-  font-size: clamp(.75rem, 4cqw, .94rem);
-  font-weight: 650;
-  color: var(--muted);
-}
-.vibe-preview figcaption > svg { color: var(--dim); }
-.vibe-preview span { display: flex; align-items: center; gap: 5px; --step-color: var(--accent); }
-.vibe-preview span:nth-of-type(2) { --step-color: light-dark(#08654b, #77ecc1); }
-.vibe-preview span:last-child { --step-color: light-dark(#955000, #ffda61); }
-.vibe-preview span svg { color: var(--step-color); }
-@container (width < 310px) {
-  .vibe-preview span { gap: 3px; }
-  .vibe-preview span svg { width: 13px; }
-}
+#viberoll .preview-scene image { image-rendering: pixelated; transform-box: fill-box; }
+#viberoll .preview-scene .vibe-cue { display: none; }
+#viberoll .project-preview span:nth-of-type(2) { --step-color: light-dark(#08654b, #77ecc1); }
+#viberoll .project-preview span:last-child { --step-color: light-dark(#955000, #ffda61); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .vibe-scene button { display: grid; }
-  .vibe-scene .campfire { animation: vibe-frames 1.28s infinite; }
-  .vibe-scene .traveller { animation: vibe-frames 2.4s infinite; }
-  .vibe-scene .fox { animation: vibe-frames 3.6s infinite; }
-  .vibe-scene .glint { animation: vibe-glint 3.4s steps(5) infinite; transform-box: fill-box; transform-origin: center; }
-  .vibe-scene .vibe-cue { display: inline; animation: vibe-cue 6s ease-out both infinite; }
-  .vibe-preview span { animation: vibe-label 6s ease-out both infinite; }
-  .vibe-preview[data-running="false"] * { animation-play-state: paused; }
+  #viberoll .preview-scene .campfire { animation: vibe-frames 1.28s infinite; }
+  #viberoll .preview-scene .traveller { animation: vibe-frames 2.4s infinite; }
+  #viberoll .preview-scene .fox { animation: vibe-frames 3.6s infinite; }
+  #viberoll .preview-scene .glint { animation: vibe-glint 3.4s steps(5) infinite; transform-box: fill-box; transform-origin: center; }
+  #viberoll .preview-scene .vibe-cue { display: inline; animation: vibe-cue 6s ease-out both infinite; }
 
   @keyframes vibe-frames { to { transform: translateX(-100%); } }
   @keyframes vibe-glint {
@@ -69,9 +29,5 @@
     0%, 33%, 100% { opacity: 0; transform: translateY(6px) scale(.85); }
     5% { opacity: 1; transform: translateY(-2px) scale(1.06); }
     8%, 27% { opacity: 1; transform: none; }
-  }
-  @keyframes vibe-label {
-    0%, 33%, 100% { color: var(--muted); }
-    5%, 27% { color: var(--step-color); }
   }
 }

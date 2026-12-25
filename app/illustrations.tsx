@@ -1,9 +1,12 @@
 import type { ReactNode } from "react";
+import { MirrorArcPreview } from "./mirrorarc-preview";
+import { MetricGraphPreview } from "./metricgraph-preview";
+import { VcrsPreview } from "./vcrs-preview";
 import { VibeRollPreview } from "./viberoll-preview";
 import type { workAreas } from "@/content/connections";
 import { caseStudies, type projects } from "@/content/site";
 
-// All the drawings share a coordinate system and inherit the section's ink.
+// The work diagrams share a coordinate system and inherit the section's ink.
 function Drawing({ title, children }: { title: string; children: ReactNode }) {
   return (
     <svg
@@ -190,70 +193,9 @@ function Review({ x, y }: { x: number; y: number }) {
   );
 }
 
-function Provenance() {
-  return (
-    <Drawing title="MirrorArc links an original file to Markdown and derived notes.">
-      <Flow d="M58 77H159M201 77H254Q267 77 267 64V52Q267 39 280 39H302M201 77H254Q267 77 267 90V102Q267 115 280 115H302" />
-      <path d="M310 18Q180-6 43 52" strokeDasharray="3 5" opacity=".56" />
-      <path d="M48 43 43 52 53 54" />
-      <Document x={44} y={77} />
-      <path d="M164 56h32l13 21-13 21h-32l-13-21Z" className="paper" />
-      <path d="M165 84V69l7 9 7-9v15m10-14v14m-5-5 5 5 5-5" strokeWidth="2.3" />
-      <Document x={310} y={39} />
-      <Document x={310} y={115} />
-      <Caption x={44}>Source</Caption>
-      <Caption x={180}>Markdown</Caption>
-      <Caption x={310}>Notes</Caption>
-    </Drawing>
-  );
-}
-
-function Dependencies() {
-  return (
-    <Drawing title="MetricGraph traces a KPI definition to its calculation and the reports that use it.">
-      <Flow d="M68 78H153M200 78H243Q255 78 255 66V41Q255 29 267 29H291M200 78H291M200 78H243Q255 78 255 90V115Q255 127 267 127H291" />
-      <g className="paper">
-        <circle cx="51" cy="78" r="25" />
-        <path d="M40 88 54 63Q57 60 60 66L50 82M40 88H62" />
-        <rect x="154" y="54" width="48" height="48" rx="8" />
-        <path d="M185 67h-15l10 11-10 11h15" strokeWidth="2.6" />
-      </g>
-      {[29, 78, 127].map((y) => (
-        <Dashboard x={311} y={y} key={y} />
-      ))}
-      <Caption x={52}>Definition</Caption>
-      <Caption x={178}>Calculation</Caption>
-      <Caption x={310}>Reports</Caption>
-    </Drawing>
-  );
-}
-
-function IndependentReview() {
-  return (
-    <Drawing title="The author develops and tests a change on a branch. An independent reviewer checks it before integration.">
-      <path d="M25 50H335" opacity=".38" strokeDasharray="4 5" />
-      <Flow d="M45 50H56Q79 50 79 73V80Q79 106 104 106H245Q272 106 272 79V76Q272 50 298 50H321" />
-      {[45, 314].map((x) => (
-        <circle key={x} cx={x} cy="50" r="9" className="paper" />
-      ))}
-      <rect className="paper" x="87" y="85" width="54" height="42" rx="6" />
-      <path d="m105 100-7 6 7 6m18-12 7 6-7 6m-6-9-6 18" strokeWidth="2.3" />
-      <Review x={222} y={106} />
-      <Caption x={48} y={31}>
-        Task
-      </Caption>
-      <Caption x={114}>Author</Caption>
-      <Caption x={222}>Review</Caption>
-      <Caption x={308} y={31}>
-        Integrate
-      </Caption>
-    </Drawing>
-  );
-}
-
 export function ProjectDrawing({ project }: { project: (typeof projects)[number]["id"] }) {
-  if (project === "mirrorarc") return <Provenance />;
-  if (project === "metricgraph") return <Dependencies />;
+  if (project === "mirrorarc") return <MirrorArcPreview />;
+  if (project === "metricgraph") return <MetricGraphPreview />;
   if (project === "viberoll") return <VibeRollPreview />;
-  return <IndependentReview />;
+  return <VcrsPreview />;
 }

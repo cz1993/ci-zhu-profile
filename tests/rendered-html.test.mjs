@@ -380,11 +380,15 @@ test("the initial spotlight contains only the outcome and its connected techniqu
   assert.deepEqual(vertices.filter(([, , , attrs]) => attrs.includes("data-lit")).map(([, id]) => id), [focus]);
 });
 
-test("VibeRoll follows VCRS and links to the installed game and public repository", async () => {
-  const html = (await (await render()).text()).split("</main>")[0];
+function projectCards(html) {
   const cards = [...html.matchAll(/<article class="project" id="([^"]+)">([\s\S]*?)<\/article>/g)];
   assert.deepEqual(cards.map(([, id]) => id), ["mirrorarc", "metricgraph", "vcrs", "viberoll"]);
-  const card = cards[3][2];
+  return Object.fromEntries(cards.map(([, id, card]) => [id, card]));
+}
+
+test("VibeRoll follows VCRS and links to the installed game and public repository", async () => {
+  const html = (await (await render()).text()).split("</main>")[0];
+  const card = projectCards(html).viberoll;
   const { config } = loadConfig({ overlay: false });
   const project = config.projects.find(p => p.id === "viberoll");
   assert.equal(project.url, "https://github.com/cz1993/viberoll");
@@ -394,13 +398,42 @@ test("VibeRoll follows VCRS and links to the installed game and public repositor
   assert.match(html, /data-topic="island-discoveries" href="#viberoll"/);
 });
 
-test("the VibeRoll preview ships a readable still scene and complete animation frames", async () => {
+test("each project renders an accessible still preview with self-contained artwork", async () => {
   const html = (await (await render()).text()).split("</main>")[0];
-  const preview = html.match(/<figure class="vibe-preview"[^>]*>[\s\S]*?<\/figure>/)?.[0];
-  assert.ok(preview);
-  assert.match(preview, /data-running="false"/);
-  assert.doesNotMatch(preview, /<button|<iframe/);
-  assert.match(normalize(htmlText(preview)), /Prompt Verify Discover/);
+  const captions = {
+    mirrorarc: "Source Markdown Trace",
+    metricgraph: "KPI Measure Reports",
+    vcrs: "Code Review Merge",
+    viberoll: "Prompt Verify Discover",
+  };
+  const ids = new Set();
+  for (const [project, card] of Object.entries(projectCards(html))) {
+    const preview = card.match(/<figure class="project-preview"[^>]*>[\s\S]*?<\/figure>/)?.[0];
+    assert.ok(preview, project);
+    assert.match(preview, /data-running="false"/);
+    assert.doesNotMatch(preview, /<button|<iframe/);
+    assert.match(preview, /<svg [^>]*role="img"[^>]*aria-label="[^"]+"/);
+    assert.equal(normalize(htmlText(preview)), captions[project]);
+    const local = new Set();
+    for (const [, id] of preview.matchAll(/\bid="([^"]+)"/g)) {
+      assert.ok(!ids.has(id), "Duplicate SVG ID " + id);
+      ids.add(id);
+      local.add(id);
+    }
+    for (const [, id] of preview.matchAll(/(?:url\(#|href="#)([\w-]+)/g)) {
+      assert.ok(local.has(id), project + " is missing " + id);
+    }
+    if (project === "mirrorarc") {
+      assert.match(preview, /<img [^>]*loading="lazy"/);
+      assert.ok(preview.includes('src="/mirrorarc-reflection.jpg"'));
+      await access(new URL("dist/client/mirrorarc-reflection.jpg", projectRoot));
+    }
+  }
+});
+
+test("the VibeRoll preview ships its backdrop and complete animation frames", async () => {
+  const html = (await (await render()).text()).split("</main>")[0];
+  const preview = projectCards(html).viberoll;
   assert.match(preview, /<img [^>]*loading="lazy"[^>]*>/);
   assert.ok(preview.includes('src="/viberoll/art/valley.webp"'));
   await access(new URL("dist/client/viberoll/art/valley.webp", projectRoot));

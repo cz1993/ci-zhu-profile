@@ -1,0 +1,32 @@
+#metricgraph .project-preview span:first-child { --step-color: light-dark(#087165, #61eada); }
+#metricgraph .project-preview span:last-child { --step-color: var(--tertiary); }
+@media (prefers-reduced-motion: no-preference) {
+  .mg-kpi { animation: mg-target 6s ease-in-out infinite; }
+  .mg-input, .mg-output { stroke-dasharray: .18 1; animation: mg-in 6s linear infinite; }
+  .mg-output { animation-name: mg-out; }
+  .mg-cube { animation: mg-lift 6s ease-in-out infinite; }
+  .mg-scan { animation: mg-scan 6s ease-in-out infinite; }
+  .mg-bar { animation: mg-rise 6s ease-in-out infinite; }
+  .mg-donut { animation: mg-ring 6s ease-in-out infinite; }
+  @keyframes mg-target {
+    0%, 22%, 100% { transform: scale(1); }
+    12% { transform: scale(1.4); fill: #bffff4; }
+  }
+  @keyframes mg-in { 0%, 9% { stroke-dashoffset: .18; } 32%, 100% { stroke-dashoffset: -1; } }
+  @keyframes mg-out { 0%, 51% { stroke-dashoffset: .18; } 74%, 100% { stroke-dashoffset: -1; } }
+  @keyframes mg-lift {
+    0%, 28%, 83%, 100% { transform: translateY(3px); }
+    43%, 59% { transform: translateY(-9px); }
+  }
+  @keyframes mg-scan {
+    0%, 30%, 65%, 100% { opacity: 0; }
+    34% { transform: translateY(0); opacity: 1; }
+    56% { transform: translateY(36px); opacity: 1; }
+  }
+  @keyframes mg-rise {
+    0%, 54%, 92%, 100% { transform: scaleY(1); }
+    66% { transform: scaleY(.22); }
+    80% { transform: scaleY(1.13); }
+  }
+  @keyframes mg-ring { 0%, 64% { transform: rotate(0); } 94%, 100% { transform: rotate(360deg); } }
+}

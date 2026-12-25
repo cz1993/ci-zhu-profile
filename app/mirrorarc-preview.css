@@ -1,0 +1,48 @@
+#mirrorarc .preview-scene { background: #fbf7ef; }
+#mirrorarc .preview-scene > img { object-fit: cover; object-position: 69% 50%; }
+#mirrorarc .preview-scene button { background: #242e48; }
+#mirrorarc .preview-scene button:hover { background: #924121; }
+#mirrorarc .preview-scene button:focus-visible { outline-color: #ac3816; }
+.ma-trace { opacity: .65; }
+.ma-point { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ma-crane { animation: ma-flight 6s ease-in-out infinite; }
+  .ma-wing, .ma-far-wing { transform-origin: 0 7px; animation: ma-flap 1.5s ease-in-out infinite; }
+  .ma-far-wing { animation-delay: -.12s; }
+  .ma-ripple { animation: ma-ripple 3s ease-out infinite; transform-origin: 294px 175px; }
+  .ma-leaf { animation: ma-turn 6s ease-in-out infinite; }
+  .ma-lines { stroke-dasharray: 1; animation: ma-write 6s ease-in-out infinite; }
+  .ma-source { stroke-dasharray: 1; animation: ma-mark 6s ease-out infinite; }
+  .ma-trace { animation: ma-return 6s linear infinite; }
+  .ma-point { animation: ma-follow 6s ease-in-out infinite; }
+  @keyframes ma-flight {
+    0%, 100% { transform: translate(-31px, 1px) rotate(-6deg); }
+    45% { transform: translate(10px,-7px) rotate(4deg); }
+    69% { transform: translate(27px, 1px) rotate(8deg); }
+  }
+  @keyframes ma-flap {
+    0%, 100% { transform: skewX(0deg) scaleY(1); }
+    55% { transform: skewX(20deg) scaleY(.24); }
+  }
+  @keyframes ma-ripple { from { transform: scale(.1); opacity: 1; } to { transform: scale(1.7); opacity: 0; } }
+  @keyframes ma-turn {
+    0%, 28%, 58%, 100% { opacity: 0; }
+    28%, 32% { transform: none; }
+    32%, 54% { opacity: 1; }
+    43% { transform: scaleX(.05) skewY(-32deg); }
+    54%, 58% { transform: scaleX(-1); }
+  }
+  @keyframes ma-write { 0%, 30%, 60%, 100% { stroke-dashoffset: 0; } 33%, 40% { stroke-dashoffset: 1; } }
+  @keyframes ma-mark { 0%, 4% { stroke-dashoffset: 1; } 24%, 96% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+  @keyframes ma-return {
+    0%, 59%, 100% { opacity: 0; }
+    65%, 92% { opacity: .85; }
+    59% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -.33; }
+  }
+  @keyframes ma-follow {
+    0%, 65%, 99%, 100% { opacity: 0; }
+    66% { stroke-dashoffset: 0; opacity: 1; }
+    94% { stroke-dashoffset: -.999; opacity: 1; }
+  }
+}

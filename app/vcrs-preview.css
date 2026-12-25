@@ -1,0 +1,42 @@
+#vcrs .project-preview span:nth-of-type(2) { --step-color: var(--secondary); }
+#vcrs .project-preview span:last-child { --step-color: light-dark(#087158, #67f2c7); }
+.vc-approval, .vc-scan, .vc-sparks { opacity: 0; }
+.vc-eyes { transform-origin: 22px 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .vc-author { animation: vc-nod 6s ease-in-out infinite; }
+  .vc-reviewer { animation: vc-nod 6s 2s ease-in-out infinite; }
+  .vc-eyes { animation: vc-blink 3s ease-out infinite; }
+  .vc-lens { animation: vc-look 6s ease-in-out infinite; }
+  .vc-weld { animation: vc-reach 6s ease-in-out infinite; }
+  .vc-inspect { animation: vc-reach 6s 2s ease-in-out both infinite; }
+  .vc-sparks { animation: vc-weld 6s steps(1) infinite; }
+  .vc-scan { animation: vc-scan 6s ease-in-out infinite; }
+  .vc-approval { stroke-dasharray: 1; animation: vc-approve 6s ease-in-out infinite; }
+  .vc-code { animation: vc-code 6s ease-in-out infinite; }
+  .vc-transport { animation: vc-travel 6s ease-in-out infinite; }
+
+  @keyframes vc-nod { 0%, 32%, 100% { transform: none; } 10%, 23% { transform: translateY(3px) rotate(6deg); } }
+  @keyframes vc-blink { 0%, 85%, 93%, 100% { transform: scaleY(1); } 89% { transform: scaleY(.05); } }
+  @keyframes vc-look { 0%, 28%, 76%, 100% { transform: none; } 44%, 60% { transform: translate(1px,3px); } }
+  @keyframes vc-reach {
+    0%, 32%, 100% { transform: rotate(-22deg); }
+    9%, 23% { transform: rotate(-3deg); }
+    16% { transform: rotate(2deg); }
+  }
+  @keyframes vc-weld { 0%, 14%, 20%, 100% { opacity: 0; } 12%, 16% { opacity: 1; } }
+  @keyframes vc-scan {
+    0%, 37%, 61%, 100% { opacity: 0; }
+    40%, 58% { opacity: 1; transform: translateY(0); }
+    49% { transform: translateY(31px); }
+  }
+  @keyframes vc-code { 0%, 58%, 100% { opacity: 1; } 62%, 94% { opacity: 0; } }
+  @keyframes vc-approve {
+    0%, 60%, 100% { stroke-dashoffset: 1; opacity: 0; }
+    63% { opacity: 1; } 71%, 92% { stroke-dashoffset: 0; opacity: 1; }
+  }
+  @keyframes vc-travel {
+    0%, 73% { transform: translateX(0); }
+    98%, 100% { transform: translateX(260px); }
+  }
+}

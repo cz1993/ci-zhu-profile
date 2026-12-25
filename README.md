@@ -176,9 +176,17 @@ title to inspect the result, or use Explore map to browse all topics. Hovering
 over a node, keyboard focus, dragging, opening the explorer or scrolling the
 map out of view suspends the tour. Manual pause persists while browsing the map.
 
-The diagrams in `app/illustrations.tsx` explain the three work areas and the
-first three projects. The fourth project shows the VibeRoll preview described
-above. The backtest graphic and the case use the same data. The
+`app/illustrations.tsx` pairs each project with its own six-second scene.
+MirrorArc's journal uses the public catalog artwork from
+`MirrorArc/src/mirrorarc/catalog_assets/reflection.jpg`, copied to
+`public/mirrorarc-reflection.jpg`. MetricGraph's cube and VCRS's robots are
+inline SVGs. The VibeRoll sprites are described above. The shared controls
+in `app/project-preview.tsx` pause each scene when it leaves the viewport
+and preserve manual pauses. Each preview has a still version for reduced
+motion and browsers without JavaScript.
+
+The work diagrams in `app/illustrations.tsx` explain the three work areas.
+The backtest graphic and the case use the same data. The
 Experience comparisons show what remains as a percentage of the original
 count or duration. On supported browsers, scrolling moves the diagrams, the
 career timeline and the reading progress bar in either direction. Reduced
